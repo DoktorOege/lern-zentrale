@@ -234,6 +234,30 @@ main{position:relative}header{position:sticky;top:0;z-index:20}
 
 .inst{display:flex;align-items:center;gap:12px}.inst img{border-radius:14px;box-shadow:0 3px 0 #0002}
 
+.heroimg{width:84px;height:auto;image-rendering:pixelated;flex:0 0 auto;filter:drop-shadow(0 4px 0 #7b2ff733);animation:bob 2.6s ease-in-out infinite}
+.hoopimg{width:110px;flex:0 0 auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 10px #7b2ff733)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (max-width:480px){.hoopimg{display:none}.heroimg{width:72px}}
+.buddy{position:fixed;left:12px;bottom:12px;z-index:88;display:flex;align-items:flex-end;gap:8px;max-width:min(440px,calc(100vw - 24px));animation:budin .6s cubic-bezier(.3,1.6,.5,1) both;cursor:pointer}
+.buddy.out{animation:budout .4s ease-in forwards}
+@keyframes budin{from{transform:translate(-130%,30px) rotate(-8deg)}to{transform:none}}
+@keyframes budout{to{transform:translate(-130%,0);opacity:0}}
+.bud-fig{position:relative;flex:0 0 auto}
+.bud-fig>img:first-child{width:112px;height:auto;image-rendering:pixelated;display:block;animation:hop 1.2s ease-in-out infinite;filter:drop-shadow(0 6px 0 #2a125033)}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+.bud-ball{position:absolute;width:30px;right:-8px;top:-18px;image-rendering:pixelated;animation:spin 1s linear infinite}
+.bud-heart{position:absolute;right:-6px;top:-14px;font-size:26px;animation:wig 1s ease-in-out infinite}
+.bud-bubble{position:relative;background:#fff;border:3px solid #2a1250;border-radius:18px;padding:10px 14px;margin-bottom:46px;box-shadow:0 5px 0 #ff3d9a;font-weight:600;font-size:16px;line-height:1.35}
+.bud-bubble:before{content:"";position:absolute;left:-12px;bottom:14px;border:9px solid transparent;border-right-color:#2a1250}
+.bud-bubble b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#ff3d9a}
+.buddy.papa .bud-bubble{box-shadow:0 5px 0 #7b2ff7}.buddy.papa .bud-bubble b{color:#7b2ff7}
+.buddy.modal{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);animation:none;cursor:default;flex-direction:column;align-items:center;text-align:center}
+.buddy.modal:after{content:"";position:fixed;inset:-100vmax;background:#2a125088;z-index:-1}
+.buddy.modal .bud-fig>img:first-child{width:150px}.buddy.modal .bud-bubble{margin:0;font-size:19px}.buddy.modal .bud-bubble:before{display:none}
+.buddy.modal .bigbtn{margin-top:10px}
+textarea{font-family:inherit}
+.lite .buddy,.lite .bud-fig>img,.lite .heroimg,.lite .hoopimg{animation:none!important}
+
 </style>
 </head>
 <body>
@@ -302,7 +326,7 @@ async function syncNow(){
   const changed=JSON.stringify([m.custom,m.prog,m.cfg])!==JSON.stringify([D.custom,D.prog,D.cfg]);
   D.custom=m.custom;D.prog=m.prog;if(m.cfg)D.cfg=Object.assign(DEF().cfg,m.cfg);saveLocal();
   syncState='✅ synchron ('+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+')';
-  if(changed&&cur.refresh)cur.refresh();
+  if(changed&&cur.refresh&&!$('#inp')&&!$('#pmsg'))cur.refresh();setTimeout(checkMessages,500);
   return true;
  }catch(e){syncState='⚠️ gerade nicht erreichbar – Lernstand bleibt auf diesem Gerät gespeichert';return false}
  finally{syncing=false}
@@ -330,15 +354,45 @@ const starsFor=pct=>pct>=95?5:pct>=85?4:pct>=70?3:pct>=50?2:1;
 let cur={};
 function screen(html,{back=null,refresh=null,gear=false}={}){app.innerHTML=html;$('#gear').hidden=!gear;cur={back,refresh};$('#score').textContent=totalStars();{const L=level(totalStars());$('#lvl').textContent=L.e+' '+L.n}$('#hello').textContent=D.cfg.name?('Hi '+D.cfg.name+'!'):'';scrollTo(0,0);if(kbd)focusFirst()}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
-function confetti(n=70){if(LITE)return hoop();const cs=['#ff3d9a','#ffd166','#7b2ff7','#ff7a1a','#4f8bff','#17c08a'],em=['🏀','💖','⭐','✨','🏆'];for(let i=0;i<n;i++){const d=document.createElement('i');d.className='conf'+(i%6===0?' e':'');if(i%6===0)d.textContent=em[i%em.length];d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animationDelay=Math.random()*.7+'s';d.style.animationDuration=1.8+Math.random()*1.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}hoop()}
+function confetti(n=70){if(LITE)return;const cs=['#ff3d9a','#ffd166','#7b2ff7','#ff7a1a','#4f8bff','#17c08a'],em=['🏀','💖','⭐','✨','🏆'];for(let i=0;i<n;i++){const d=document.createElement('i');d.className='conf'+(i%6===0?' e':'');if(i%6===0)d.textContent=em[i%em.length];d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animationDelay=Math.random()*.7+'s';d.style.animationDuration=1.8+Math.random()*1.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}}
 function popText(t,bad){if(LITE)return;document.querySelectorAll('.pop').forEach(x=>x.remove());const d=document.createElement('div');d.className='pop'+(bad?' bad':'');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1150)}
 const SWISH=['SWISH! 🏀','Korb! 💖','Treffer! ⭐','Nothing but net! ✨','Wow! 🌟','Super Wurf! 🎯'];
-function cheer(G,right){if(right){G.combo=(G.combo||0)+1;popText(G.combo>=3?`🔥 ${G.combo}er-Serie!`:SWISH[Math.floor(Math.random()*SWISH.length)]);if(G.combo%5===0)confetti(30)}else{G.combo=0;popText('Rebound! 💪',1)}}
+function cheer(G,right){if(right){G.miss=0;G.combo=(G.combo||0)+1;if([3,6,10].includes(G.combo))setTimeout(()=>buddy('mathilda',pickL('combo'),{ms:2600}),700);popText(G.combo>=3?`🔥 ${G.combo}er-Serie!`:SWISH[Math.floor(Math.random()*SWISH.length)]);if(G.combo%5===0)confetti(30)}else{G.combo=0;G.miss=(G.miss||0)+1;if(G.miss===2)setTimeout(()=>buddy('mathilda',pickL('miss'),{ms:3200}),700);popText('Rebound! 💪',1)}}
 function hoop(){const h=$('#hoop');h.innerHTML='<span>🏀</span>';h.hidden=false;setTimeout(()=>h.hidden=true,950)}
 function speak(t,lang){try{const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,''));u.lang=lang;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 window.LZspeak=(b)=>speak(b.dataset.t,b.dataset.l);
 const sayBtn=(t,lang)=>lang?`<button class="say" data-t="${esc(t)}" data-l="${lang}" onclick="event.stopPropagation();LZspeak(this)" aria-label="Anhören">🔊</button>`:'';
 
+/* ===== Mathilda & Papa als Pixelfiguren ===== */
+const LINES={
+ hi:['Hi! Bereit für ein paar Körbe? 🏀','Los geht\'s – heute wird trainiert! 💪','Ich glaub an dich! ✨','Ein Fach, ein paar Minuten – Let\'s go!','Champions trainieren auch, wenn keiner zuguckt. 👟'],
+ subj:['Gute Wahl! Das packen wir. 🏀','Warm-up läuft – du schaffst das!','Fokus an, Handy-Modus aus. 😎'],
+ combo:['On fire! 🔥 Weiter so!','Swish, swish, swish! 🏀','Du bist heute nicht zu stoppen! 💥','MVP-Vibes! 👑','Genau so geht das! ✨'],
+ miss:['Kein Ding – Fehler sind nur Rebounds! 💪','Durchatmen, nächster Wurf sitzt! 🏀','Auch Profis treffen nicht immer. Weiter!'],
+ win5:['WOW! Perfektes Spiel! 👑','Volle Punktzahl – Slam Dunk! 🏆'],
+ win4:['Mega stark! Fast perfekt! 💖','Das war richtig gut! 🏀'],
+ win3:['Gut gemacht! Nochmal und es sitzt. 💪'],
+ win1:['Training zahlt sich aus – nochmal! 🏀','Morgen klappt es schon besser. Dranbleiben! 💪']};
+const pickL=k=>LINES[k][Math.floor(Math.random()*LINES[k].length)];
+let budT=null;
+function buddy(who,text,opt={}){
+ const old=document.getElementById('buddy');if(old)old.remove();clearTimeout(budT);
+ const d=document.createElement('div');d.id='buddy';d.className='buddy '+who+(opt.modal?' modal':'');
+ d.innerHTML=`<div class="bud-fig"><img src="img/${who==='papa'?'papa':'mathilda'}.png" alt="${who==='papa'?'Papa':'Mathilda'}">${who==='papa'?'<span class="bud-heart">💖</span>':'<img class="bud-ball" src="img/ball.svg" alt="">'}</div>
+  <div class="bud-bubble"><b>${who==='papa'?'Papa':'Mathilda'}</b><div>${esc(text)}</div>${opt.btn?`<button class="bigbtn" id="budok">${opt.btn}</button>`:''}</div>`;
+ document.body.appendChild(d);
+ const close=()=>{d.classList.add('out');setTimeout(()=>d.remove(),400)};
+ if(opt.btn){$('#budok').onclick=()=>{close();opt.onOk&&opt.onOk()};setTimeout(()=>$('#budok')&&$('#budok').focus(),300)}
+ else{d.onclick=close;budT=setTimeout(close,opt.ms||4200)}
+}
+const isPapaDevice=()=>{try{return localStorage.getItem('lz-geraet')==='papa'}catch(e){return false}};
+function checkMessages(){
+ if(isPapaDevice())return;
+ const m=Object.values(D.custom).filter(x=>x.kind==='msg'&&!x.read&&!x.del).sort((a,b)=>a.ts-b.ts)[0];
+ if(!m||document.getElementById('buddy'))return;
+ buddy('papa',m.text,{modal:1,btn:'❤️ Danke, Papa!',onOk:()=>{D.custom[m.id]=Object.assign({},m,{read:Date.now(),ts:Date.now()});save();confetti(40);
+  D.outbox.push({title:'💌 Mathilda hat deine Nachricht gelesen',message:`„${m.text}“\n✅ gelesen ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`,tags:['love_letter']});saveLocal();flushOutbox();setTimeout(checkMessages,800)}});
+}
 /* ===== Installieren ===== */
 let instEvt=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -347,13 +401,14 @@ addEventListener('appinstalled',()=>{instEvt=null;confetti(60);toast('Lern-Zentr
 function installCard(){if(standalone()||LITE)return '';if(!instEvt&&!isIOS)return '';
  return `<div class="card inst"><img src="icon-192.png" alt="" width="56" height="56"><div style="flex:1"><b>Als App installieren</b><br><span class="mini">${isIOS&&!instEvt?'Tippe unten auf <b>Teilen ⬆️</b> und dann auf <b>„Zum Home-Bildschirm“</b>.':'Dann startet die Lern-Zentrale wie eine richtige App vom Startbildschirm.'}</span></div>${instEvt?'<button class="bigbtn" id="inst">📲 Installieren</button>':''}</div>`}
 /* ===== Startbildschirm ===== */
-function home(){
+let greeted=false;
+function home(){setTimeout(()=>{checkMessages();if(!greeted&&!document.getElementById('buddy')){greeted=true;buddy('mathilda',pickL('hi'))}},900);
  const subs=Object.keys(SUBJ).filter(isActive);
  const tiles=subs.map(s=>{const us=unitsOf(s),S=SUBJ[s],newest=us[0];const isNew=newest&&newest.date>=new Date(Date.now()-7*864e5).toISOString().slice(0,10)&&!P(newest.id).runs;
   return `<button class="tile ${S.c}" data-s="${s}">${isNew?'<span class="new">NEU</span>':''}<span class="ic">${tileIc(s)}</span><b>${S.n}</b><small>${us.length} Lerneinheit${us.length===1?'':'en'}</small></button>`}).join('');
  const L=level(totalStars()),pr=L.next?Math.round((totalStars()-L.from)/(L.next-L.from)*100):100;
- screen(`<div class="card hero"><div style="flex:1"><h1>Hi ${esc(D.cfg.name||'Champion')}! 💖</h1><p class="muted" style="margin:0">Was trainierst du heute? Tipp auf ein Fach – die neueste Einheit steht immer oben.</p></div>
-  <svg class="court" viewBox="0 0 120 120" aria-hidden="true"><rect x="40" y="4" width="70" height="44" rx="5" fill="#fff" stroke="#ff3d9a" stroke-width="3"/><rect x="62" y="20" width="26" height="18" fill="none" stroke="#ff3d9a" stroke-width="2.5"/><g class="net"><path d="M44 34h32l-5 26H49z" fill="none" stroke="#7b2ff7" stroke-width="2" stroke-dasharray="3 2"/><path d="M48 34l6 26M56 34l3 26M64 34l-3 26M72 34l-6 26" stroke="#b9a3f5" stroke-width="1.5"/></g><rect x="40" y="31" width="40" height="5" rx="2.5" fill="#ff7a1a"/><g class="ball"><circle cx="60" cy="24" r="11" fill="#ff7a1a"/><path d="M49 24h22M60 13v22M52 16c5 4 5 12 0 16M68 16c-5 4-5 12 0 16" stroke="#2a1250" stroke-width="1.4" fill="none"/></g></svg></div>
+ screen(`<div class="card hero"><img class="heroimg" src="img/mathilda.png" alt="Mathilda"><div style="flex:1"><h1>Hi ${esc(D.cfg.name||'Champion')}! 💖</h1><p class="muted" style="margin:0">Was trainierst du heute? Tipp auf ein Fach – die neueste Einheit steht immer oben.</p></div>
+  <img class="hoopimg" src="img/hoop.svg" alt=""></div>
   <div class="card lvlcard"><span class="em">${L.e}</span><div style="flex:1"><b>Level: ${L.n}</b> <span class="muted">· ${totalStars()} ⭐</span><div class="lvlbar"><i style="width:${pr}%"></i></div><span class="mini">${L.next?`Noch ${L.next-totalStars()} ⭐ bis ${LV[L.i+1][2]} ${LV[L.i+1][1]}`:'Du bist MVP! 👑'}</span></div></div>
   <div class="tiles">${tiles}</div>${installCard()}`,{refresh:home,gear:true});
  if($('#inst'))$('#inst').onclick=async()=>{if(!instEvt)return;instEvt.prompt();await instEvt.userChoice.catch(()=>{});instEvt=null;home()};
@@ -361,7 +416,7 @@ function home(){
 }
 
 /* ===== Fach ===== */
-function subject(s){
+function subject(s){if(Math.random()<.3)setTimeout(()=>buddy('mathilda',pickL('subj'),{ms:2600}),500);
  const S=SUBJ[s],us=unitsOf(s);
  const row=(u,i)=>{const p=P(u.id);const n=u.kind==='voc'?`${u.words.length} Wörter`:u.kind==='quiz'?'Erklärung + 12 Fragen':u.kind==='app'?(u.subj==='mu'?'Extra-App':'Großes Prüfungstraining'):'20 Aufgaben mit Rechenweg';
   return `<button class="unit ${i===0?'top':''}" data-u="${esc(u.id)}"><span class="ui">${KIND_IC[u.kind]||'📘'}</span><span><b>${esc(u.name)}${i===0?'<span class="badge">NEUESTE</span>':''}</b><small>${n} · ${fmtD(u.date)}${p.runs?` · ${p.runs}× geübt`:''}</small></span><span class="st">${starStr(p.best)}</span></button>`};
@@ -525,7 +580,7 @@ function finish(G){
   ${badL.length?`<div class="card"><h3 style="margin-top:0">⚠️ Das üben wir nochmal</h3><div class="wl">${badL.map(k=>`<span class="bad">${esc(lbl(k))}</span>`).join('')}</div></div>`:''}
   ${okL.length?`<div class="card"><h3 style="margin-top:0">✅ Das klappt schon</h3><div class="wl">${okL.map(k=>`<span class="ok">${esc(G.math?k:k)}</span>`).join('')}</div></div>`:''}
   <div class="card"><button class="bigbtn full" id="again">🔁 Nochmal</button>${badL.length&&!G.math&&!G.quiz?'<button class="bigbtn alt full" id="errs">Nur die Fehler üben</button>':''}<button class="bigbtn alt full" id="back">Zurück zu ${S.n}</button></div>`,{back:()=>subject(u.subj)});
- delete p.__old;confetti(st>=4?110:50);if(level(totalStars()).i>lvBefore){const L=level(totalStars());setTimeout(()=>{popText(`${L.e} Neues Level: ${L.n}!`);confetti(80)},1600)}
+ delete p.__old;confetti(st>=4?110:50);setTimeout(()=>buddy('mathilda',pickL(st>=5?'win5':st>=4?'win4':st>=3?'win3':'win1'),{ms:4500}),1200);if(level(totalStars()).i>lvBefore){const L=level(totalStars());setTimeout(()=>{popText(`${L.e} Neues Level: ${L.n}!`);confetti(80)},1600)}
  $('#again').onclick=()=>G.math?mathRun(u):G.quiz?quizRun(u):vocRun(u);if($('#errs'))$('#errs').onclick=()=>vocRun(u,u.words.filter(w=>badL.includes(w.f)));$('#back').onclick=()=>subject(u.subj);
  const now=new Date();
  const lines=[`👤 ${D.cfg.name||'Mathilda'} · Lern-Zentrale`,`📚 Fach: ${S.n}`,`📘 Einheit: ${u.name}`,`📊 Ergebnis: ${G.ok} von ${G.total} beim ersten Versuch richtig (${pct} %)`,`${'⭐'.repeat(st)} ${st} von 5 Sternen`];
@@ -559,7 +614,7 @@ let pinKeys=null;
 /* ===== Einstellungen ===== */
 function settings(){
  const subs=Object.keys(SUBJ);
- const custom=Object.values(D.custom).filter(u=>!u.del).sort((a,b)=>b.ts-a.ts);
+ const custom=Object.values(D.custom).filter(u=>!u.del&&u.kind!=='msg'&&SUBJ[u.subj]).sort((a,b)=>b.ts-a.ts);
  screen(`<div class="card"><h2>⚙️ Einstellungen</h2>
   <h3>Fächer</h3>${subs.map(s=>{const S=SUBJ[s],n=unitsOf(s).length;return `<div class="sw"><span>${S.ic} ${S.n} <small class="mini">(${n} Einheiten)</small></span><button data-s="${s}" class="${isActive(s)?'on':''}" ${S.fixed?'disabled':''}>${S.fixed?'immer an':isActive(s)?'an':'aus'}</button></div>`}).join('')}
   <p class="mini">Ausgeschaltete Fächer verschwinden vom Startbildschirm. Lernstand und Einheiten bleiben gespeichert.</p></div>
@@ -568,6 +623,10 @@ function settings(){
   <button class="bigbtn alt" id="stest" style="margin-top:10px">Test-Nachricht senden</button> <span class="mini" id="sres"></span></div>
   <div class="card"><h3 style="margin-top:0">🔄 Handy ⇄ Raspberry Pi</h3><p class="mini">Alle Geräte mit dem gleichen Sync-Code haben denselben Lernstand und dieselben Foto-Einheiten.</p>
   <input id="ssc" value="${esc(D.cfg.sync)}" autocapitalize="off" spellcheck="false"><button class="bigbtn alt" id="ssync" style="margin-top:10px">Jetzt abgleichen</button><p class="mini" id="sst">${esc(syncState)}</p></div>
+  <div class="card"><h3 style="margin-top:0">💌 Nachricht an Mathilda</h3><p class="mini">Erscheint bei Mathilda mit deiner Pixelfigur, sobald sie die App öffnet. Du bekommst eine Meldung, wenn sie sie gelesen hat.</p>
+  <textarea id="pmsg" rows="3" maxlength="200" placeholder="z. B. Ich bin so stolz auf dich! 💖"></textarea><button class="bigbtn" id="pmsgb" style="margin-top:8px">💌 Senden</button>
+  ${Object.values(D.custom).filter(x=>x.kind==='msg'&&!x.del).sort((a,b)=>b.ts-a.ts).slice(0,5).map(x=>`<div class="sw"><span style="font-weight:600;font-size:15px">${esc(x.text)}</span><small class="mini">${x.read?'✅ gelesen':'⏳ ungelesen'}</small></div>`).join('')}
+  <h3>Dieses Gerät gehört …</h3><div class="toggle" id="dev"><button data-d="kind">👧 Mathilda</button><button data-d="papa">👨 Papa</button></div><p class="mini">Auf deinem Handy „Papa“ wählen – dann tauchen deine eigenen Nachrichten dort nicht auf.</p></div>
   <div class="card"><h3 style="margin-top:0">📷 Eigene Foto-Einheiten</h3>${custom.length?custom.map(u=>`<div class="sw"><span>${SUBJ[u.subj].ic} ${esc(u.name)} <small class="mini">(${u.words.length} Wörter, ${fmtD(u.date)})</small></span><button data-e="${esc(u.id)}">✏️ ändern</button><button data-d="${esc(u.id)}">🗑️</button></div>`).join(''):'<p class="mini">Noch keine. Neue legst du im Fach Englisch oder Niederländisch mit „📷 Neue Vokabeln per Foto“ an.</p>'}
   <div class="row" style="margin-top:10px"><button class="bigbtn alt" id="pen">📷 Englisch-Foto</button><button class="bigbtn alt" id="pnl">📷 Niederländisch-Foto</button></div></div>
   <div class="card"><h3 style="margin-top:0">🔒 PIN ändern</h3><input id="spin" inputmode="numeric" maxlength="4" placeholder="neue 4-stellige PIN"><button class="bigbtn alt" id="spinb" style="margin-top:10px">PIN speichern</button>
@@ -584,6 +643,8 @@ function settings(){
  $('#pen').onclick=()=>photoImport('en',settings);$('#pnl').onclick=()=>photoImport('nl',settings);
  $('#spinb').onclick=()=>{const v=$('#spin').value.trim();if(!/^\d{4}$/.test(v))return toast('Bitte genau 4 Ziffern');setCfg('pin',v);toast('PIN gespeichert ✅');$('#spin').value=''};
  $('#sreset').onclick=()=>{if(confirm('Wirklich alle Sterne und Statistiken zurücksetzen?')){const t=Date.now();for(const id of Object.keys(D.prog))D.prog[id]={ts:t,runs:0,best:0,last:0,w:{}};save();settings()}};
+$('#pmsgb').onclick=()=>{const t=$('#pmsg').value.trim();if(!t)return toast('Bitte erst etwas schreiben');const now=Date.now();D.custom['m-'+now.toString(36)]={id:'m-'+now.toString(36),kind:'msg',text:t,ts:now,read:0};save();syncNow();toast('Nachricht gesendet 💌');settings()};
+ {const cur0=isPapaDevice()?'papa':'kind';app.querySelectorAll('#dev button').forEach(b=>{b.classList.toggle('on',b.dataset.d===cur0);b.onclick=()=>{try{localStorage.setItem('lz-geraet',b.dataset.d)}catch(e){};settings()}})}
  $('#sdone').onclick=()=>{syncNow();home()};
 }
 
