@@ -9,3 +9,5 @@ Lern-Web-App für Mathilda: Englisch, Niederländisch und Mathe fest drin, weite
 - `wrangler.jsonc` – Cloudflare-Worker `lern-zentrale`
 
 Standard-PIN: 1234 (im Eltern-Bereich ändern). ntfy-Thema wie bei den anderen Apps.
+
+Live: https://lern-zentrale.kma-online.workers.dev
