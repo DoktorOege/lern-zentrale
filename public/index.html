@@ -339,6 +339,13 @@ function speak(t,lang){try{const u=new SpeechSynthesisUtterance(t.replace(/\(.*?
 window.LZspeak=(b)=>speak(b.dataset.t,b.dataset.l);
 const sayBtn=(t,lang)=>lang?`<button class="say" data-t="${esc(t)}" data-l="${lang}" onclick="event.stopPropagation();LZspeak(this)" aria-label="Anhören">🔊</button>`:'';
 
+/* ===== Installieren ===== */
+let instEvt=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(cur.refresh===home)home()});
+addEventListener('appinstalled',()=>{instEvt=null;confetti(60);toast('Lern-Zentrale ist installiert 🎉');if(cur.refresh===home)home()});
+function installCard(){if(standalone()||LITE)return '';if(!instEvt&&!isIOS)return '';
+ return `<div class="card inst"><img src="icon-192.png" alt="" width="56" height="56"><div style="flex:1"><b>Als App installieren</b><br><span class="mini">${isIOS&&!instEvt?'Tippe unten auf <b>Teilen ⬆️</b> und dann auf <b>„Zum Home-Bildschirm“</b>.':'Dann startet die Lern-Zentrale wie eine richtige App vom Startbildschirm.'}</span></div>${instEvt?'<button class="bigbtn" id="inst">📲 Installieren</button>':''}</div>`}
 /* ===== Startbildschirm ===== */
 function home(){
  const subs=Object.keys(SUBJ).filter(isActive);
