@@ -229,6 +229,8 @@ main{position:relative}header{position:sticky;top:0;z-index:20}
 .rest{font-family:'Noto Music',serif;font-size:44px;line-height:1;display:inline-block;min-width:56px;text-align:center}
 .zt td{vertical-align:middle}.zt .chip{margin:3px;font-family:inherit}.pn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff3d9a,#7b2ff7);color:#fff}
 
+.flag{width:78px;height:auto;display:inline-block;border-radius:6px;box-shadow:0 3px 0 #0003}.flag.sm{width:40px;vertical-align:-4px;margin-right:4px}
+
 </style>
 </head>
 <body>
@@ -269,6 +271,9 @@ const SUBJ={
  ek:{n:'Erdkunde',ic:'🗺️',c:'c7'},
  mu:{n:'Musik',ic:'🎵',c:'c8'}
 };
+const FLAG={en:'<svg viewBox="0 0 60 36" class="flag"><clipPath id="fu"><rect width="60" height="36" rx="5"/></clipPath><g clip-path="url(#fu)"><rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#fff" stroke-width="7"/><path d="M0 0L60 36M60 0L0 36" stroke="#C8102E" stroke-width="3"/><path d="M30 0v36M0 18h60" stroke="#fff" stroke-width="11"/><path d="M30 0v36M0 18h60" stroke="#C8102E" stroke-width="6.5"/></g></svg>',
+ nl:'<svg viewBox="0 0 60 36" class="flag"><clipPath id="fn"><rect width="60" height="36" rx="5"/></clipPath><g clip-path="url(#fn)"><rect width="60" height="12" fill="#AE1C28"/><rect y="12" width="60" height="12" fill="#fff"/><rect y="24" width="60" height="12" fill="#21468B"/></g></svg>'};
+const tileIc=s=>FLAG[s]||SUBJ[s].ic;
 const KIND_IC={voc:'📝',math:'✖️',app:'🏆',quiz:'🎵'};
 
 /* ===== Speicher ===== */
@@ -335,7 +340,7 @@ const sayBtn=(t,lang)=>lang?`<button class="say" data-t="${esc(t)}" data-l="${la
 function home(){
  const subs=Object.keys(SUBJ).filter(isActive);
  const tiles=subs.map(s=>{const us=unitsOf(s),S=SUBJ[s],newest=us[0];const isNew=newest&&newest.date>=new Date(Date.now()-7*864e5).toISOString().slice(0,10)&&!P(newest.id).runs;
-  return `<button class="tile ${S.c}" data-s="${s}">${isNew?'<span class="new">NEU</span>':''}<span class="ic">${S.ic}</span><b>${S.n}</b><small>${us.length} Lerneinheit${us.length===1?'':'en'}</small></button>`}).join('');
+  return `<button class="tile ${S.c}" data-s="${s}">${isNew?'<span class="new">NEU</span>':''}<span class="ic">${tileIc(s)}</span><b>${S.n}</b><small>${us.length} Lerneinheit${us.length===1?'':'en'}</small></button>`}).join('');
  const L=level(totalStars()),pr=L.next?Math.round((totalStars()-L.from)/(L.next-L.from)*100):100;
  screen(`<div class="card hero"><div style="flex:1"><h1>Hi ${esc(D.cfg.name||'Champion')}! 💖</h1><p class="muted" style="margin:0">Was trainierst du heute? Tipp auf ein Fach – die neueste Einheit steht immer oben.</p></div>
   <svg class="court" viewBox="0 0 120 120" aria-hidden="true"><rect x="40" y="4" width="70" height="44" rx="5" fill="#fff" stroke="#ff3d9a" stroke-width="3"/><rect x="62" y="20" width="26" height="18" fill="none" stroke="#ff3d9a" stroke-width="2.5"/><g class="net"><path d="M44 34h32l-5 26H49z" fill="none" stroke="#7b2ff7" stroke-width="2" stroke-dasharray="3 2"/><path d="M48 34l6 26M56 34l3 26M64 34l-3 26M72 34l-6 26" stroke="#b9a3f5" stroke-width="1.5"/></g><rect x="40" y="31" width="40" height="5" rx="2.5" fill="#ff7a1a"/><g class="ball"><circle cx="60" cy="24" r="11" fill="#ff7a1a"/><path d="M49 24h22M60 13v22M52 16c5 4 5 12 0 16M68 16c-5 4-5 12 0 16" stroke="#2a1250" stroke-width="1.4" fill="none"/></g></svg></div>
@@ -350,7 +355,7 @@ function subject(s){
  const row=(u,i)=>{const p=P(u.id);const n=u.kind==='voc'?`${u.words.length} Wörter`:u.kind==='quiz'?'Erklärung + 12 Fragen':u.kind==='app'?(u.subj==='mu'?'Extra-App':'Großes Prüfungstraining'):'20 Aufgaben mit Rechenweg';
   return `<button class="unit ${i===0?'top':''}" data-u="${esc(u.id)}"><span class="ui">${KIND_IC[u.kind]||'📘'}</span><span><b>${esc(u.name)}${i===0?'<span class="badge">NEUESTE</span>':''}</b><small>${n} · ${fmtD(u.date)}${p.runs?` · ${p.runs}× geübt`:''}</small></span><span class="st">${starStr(p.best)}</span></button>`};
  const head=us.slice(0,3),rest=us.slice(3);
- screen(`<div class="card ${S.c}" style="color:#fff"><h1>${S.ic} ${S.n}</h1><p style="margin:0;opacity:.9">${us.length} Lerneinheiten · ${us.reduce((a,u)=>a+(P(u.id).best||0),0)} ⭐ gesammelt</p></div>
+ screen(`<div class="card ${S.c}" style="color:#fff"><h1>${FLAG[s]?FLAG[s].replace('class="flag"','class="flag sm"'):S.ic} ${S.n}</h1><p style="margin:0;opacity:.9">${us.length} Lerneinheiten · ${us.reduce((a,u)=>a+(P(u.id).best||0),0)} ⭐ gesammelt</p></div>
   ${S.voc?`<button class="bigbtn alt full" id="photo">📷 Neue Vokabeln per Foto anlegen</button>`:''}
   ${us.length?`<div class="sec">Aktuell</div>${head.map(row).join('')}${rest.length?`<div class="sec">Ältere Einheiten</div>${rest.map((u,i)=>row(u,i+3)).join('')}`:''}`:`<div class="card"><p>Hier gibt es noch keine Lerneinheiten.</p></div>`}`,{back:home,refresh:()=>subject(s),gear:true});
  app.querySelectorAll('.unit').forEach(b=>b.onclick=()=>openUnit(b.dataset.u));
