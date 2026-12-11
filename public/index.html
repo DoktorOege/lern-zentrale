@@ -234,10 +234,10 @@ main{position:relative}header{position:sticky;top:0;z-index:20}
 
 .inst{display:flex;align-items:center;gap:12px}.inst img{border-radius:14px;box-shadow:0 3px 0 #0002}
 
-.heroimg{width:84px;height:auto;image-rendering:pixelated;flex:0 0 auto;filter:drop-shadow(0 4px 0 #7b2ff733);animation:bob 2.6s ease-in-out infinite}
+.heroimg{width:112px;height:auto;image-rendering:pixelated;flex:0 0 auto;filter:drop-shadow(0 4px 0 #7b2ff733);animation:bob 2.6s ease-in-out infinite}
 .hoopimg{width:110px;flex:0 0 auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 10px #7b2ff733)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media (max-width:480px){.hoopimg{display:none}.heroimg{width:72px}}
+@media (max-width:480px){.hoopimg{display:none}.heroimg{width:84px}}
 .buddy{position:fixed;left:12px;bottom:12px;z-index:88;display:flex;align-items:flex-end;gap:8px;max-width:min(440px,calc(100vw - 24px));animation:budin .6s cubic-bezier(.3,1.6,.5,1) both;cursor:pointer}
 .buddy.out{animation:budout .4s ease-in forwards}
 @keyframes budin{from{transform:translate(-130%,30px) rotate(-8deg)}to{transform:none}}
@@ -253,7 +253,7 @@ main{position:relative}header{position:sticky;top:0;z-index:20}
 .buddy.papa .bud-bubble{box-shadow:0 5px 0 #7b2ff7}.buddy.papa .bud-bubble b{color:#7b2ff7}
 .buddy.modal{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);animation:none;cursor:default;flex-direction:column;align-items:center;text-align:center}
 .buddy.modal:after{content:"";position:fixed;inset:-100vmax;background:#2a125088;z-index:-1}
-.buddy.modal .bud-fig>img:first-child{width:150px}.buddy.modal .bud-bubble{margin:0;font-size:19px}.buddy.modal .bud-bubble:before{display:none}
+.buddy.modal .bud-fig>img:first-child{width:168px}.buddy.modal .bud-bubble{margin:0;font-size:19px}.buddy.modal .bud-bubble:before{display:none}
 .buddy.modal .bigbtn{margin-top:10px}
 textarea{font-family:inherit}
 .lite .buddy,.lite .bud-fig>img,.lite .heroimg,.lite .hoopimg{animation:none!important}
@@ -378,7 +378,7 @@ let budT=null;
 function buddy(who,text,opt={}){
  const old=document.getElementById('buddy');if(old)old.remove();clearTimeout(budT);
  const d=document.createElement('div');d.id='buddy';d.className='buddy '+who+(opt.modal?' modal':'');
- d.innerHTML=`<div class="bud-fig"><img src="img/${who==='papa'?'papa':'mathilda'}.png" alt="${who==='papa'?'Papa':'Mathilda'}">${who==='papa'?'<span class="bud-heart">💖</span>':'<img class="bud-ball" src="img/ball.svg" alt="">'}</div>
+ d.innerHTML=`<div class="bud-fig"><img src="img/${who==='papa'?'papa':'mathilda'}.png" alt="${who==='papa'?'Papa':'Mathilda'}">${who==='papa'?'<span class="bud-heart">💖</span>':''}</div>
   <div class="bud-bubble"><b>${who==='papa'?'Papa':'Mathilda'}</b><div>${esc(text)}</div>${opt.btn?`<button class="bigbtn" id="budok">${opt.btn}</button>`:''}</div>`;
  document.body.appendChild(d);
  const close=()=>{d.classList.add('out');setTimeout(()=>d.remove(),400)};

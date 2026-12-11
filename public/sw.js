@@ -1,5 +1,5 @@
 // Offline-Cache: App startet auch ohne Internet. /api wird nie zwischengespeichert.
-const CACHE = "lern-zentrale-v4";
+const CACHE = "lern-zentrale-v5";
 const FILES = ["./", "index.html", "inhalte.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "img/mathilda.png", "img/papa.png", "img/hoop.svg", "img/ball.svg", "einheiten/en-unit2.html", "einheiten/nl-les34.html", "einheiten/noten-detektiv.html"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
