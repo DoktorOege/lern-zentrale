@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1f4b">
+<title>English-Finale</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ff7a1a'/%3E%3Cpath d='M2 20h36M20 2v36M7 7c7 6 7 20 0 26M33 7c-7 6-7 20 0 26' stroke='%231b1f4b' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--o:#ff7a1a;--n:#1b1f4b;--g:#16a34a;--r:#e53935;--b:#1e88e5;--p:#8b3fe0;--y:#ffd166;--bg:#fff6ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--n);background:
+radial-gradient(circle at 50% 120%,#ffd9b3 0,transparent 60%),repeating-linear-gradient(90deg,#f7e3c9 0 38px,#f3dcbf 38px 76px);min-height:100vh}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--n);color:#fff;box-shadow:0 3px 10px #0004}
+.logo{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font:800 19px system-ui;padding:0;cursor:pointer}
+.logo svg{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.score{margin-left:auto;background:var(--o);border-radius:99px;padding:4px 12px;font-weight:800}
+.score:before{content:"🏀 "}
+.cd{font-size:12px;line-height:1.1;text-align:right;cursor:pointer}.cd b{display:block;font-size:14px;color:var(--y)}
+main{max-width:640px;margin:0 auto;padding:14px 12px 80px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 0 #0001,0 8px 24px #0002;margin-bottom:14px;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+h1{font-size:26px;margin:4px 0 6px}h2{font-size:21px;margin:0 0 10px}h3{font-size:17px;margin:14px 0 6px}
+p{line-height:1.45}
+.muted{color:#666;font-size:14px}
+.q{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:18px;padding:14px;margin-bottom:10px;color:#fff;cursor:pointer;font:inherit;box-shadow:0 5px 0 #0003;transition:transform .1s}
+.q:active{transform:translateY(3px);box-shadow:0 2px 0 #0003}
+.q .nr{flex:0 0 46px;height:46px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-weight:900;font-size:18px}
+.q b{display:block;font-size:18px}.q small{opacity:.9}
+.q .st{margin-left:auto;font-size:15px;letter-spacing:1px;white-space:nowrap}
+.c1{background:linear-gradient(135deg,#1e88e5,#1565c0)}.c2{background:linear-gradient(135deg,#8b3fe0,#6a1fb8)}.c3{background:linear-gradient(135deg,#16a34a,#0f7a37)}.c4{background:linear-gradient(135deg,#e53935,#b71c1c)}.c5{background:linear-gradient(135deg,#ff7a1a,#e65c00)}.c6{background:linear-gradient(135deg,#1b1f4b,#3b3f7b)}.c7{background:linear-gradient(135deg,#00897b,#00695c)}
+.bigbtn{display:inline-block;border:0;border-radius:14px;background:var(--o);color:#fff;font:800 17px system-ui;padding:13px 20px;cursor:pointer;box-shadow:0 4px 0 #b84f00;margin:4px 4px 4px 0;min-height:48px}
+.bigbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #b84f00}
+.bigbtn.alt{background:#eef0ff;color:var(--n);box-shadow:0 4px 0 #c9cdf0}
+.bigbtn.full{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.opt{display:block;width:100%;text-align:left;border:3px solid #e6e8f5;background:#fafbff;border-radius:14px;padding:13px 14px;font:600 17px system-ui;color:var(--n);margin-bottom:8px;cursor:pointer;min-height:50px}
+.opt.ok{border-color:var(--g);background:#e8f8ee}.opt.bad{border-color:var(--r);background:#fdecec;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+input[type=text],input:not([type]),input[type=date],textarea{width:100%;font:600 18px system-ui;padding:12px;border:3px solid #e0e3f3;border-radius:14px;color:var(--n);background:#fff}
+textarea{min-height:200px;font-weight:500;line-height:1.5}
+input:focus,textarea:focus{outline:none;border-color:var(--b)}
+.prompt{font-size:20px;font-weight:700;margin:6px 0 14px;line-height:1.35}
+.kind{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;background:#eef0ff;border-radius:99px;padding:3px 10px;color:#3b3f7b}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--o);transition:width .4s}
+.fb{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.45;animation:pop .3s}
+.fb.ok{background:#e8f8ee;border:2px solid #9fdcb5}.fb.bad{background:#fff3e0;border:2px solid #ffc98e}
+.fb b.big{font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border-radius:14px;background:#f5f6fc;margin-bottom:10px}
+.chips.ans{background:#fff;border:3px dashed #c9cdf0}
+.chip{border:0;border-radius:12px;background:#fff;box-shadow:0 3px 0 #c9cdf0;padding:9px 13px;font:700 17px system-ui;color:var(--n);cursor:pointer}
+.chips.ans .chip{background:var(--b);color:#fff;box-shadow:0 3px 0 #0d5cab}
+.say{border:0;background:#eef0ff;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;vertical-align:middle;flex:0 0 38px}
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.flip{perspective:600px;height:96px;cursor:pointer;border:0;background:none;padding:0;font:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;text-align:center;padding:8px;font-weight:800;font-size:16px;line-height:1.25}
+.flip .f{background:var(--n);color:#fff}.flip .bk{background:var(--y);color:var(--n);transform:rotateY(180deg);font-size:14px}
+.blk{display:inline-block;border-radius:10px;padding:7px 11px;margin:3px;font-weight:800;font-size:17px;background:#eef0ff;animation:drop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{transform:translateY(-30px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.b-q{background:#d9ecff;color:#0d5cab}.b-did{background:#ffe0c2;color:#b84f00}.b-p{background:#e6dbff;color:#5b21b6}.b-v{background:#d8f5e2;color:#0f7a37}.b-r{background:#f0f0f0}.b-x{background:#fdecec;color:#b71c1c;text-decoration:line-through}
+.hl{background:var(--y);border-radius:6px;padding:0 4px;font-weight:800}
+.wrong{color:var(--r);text-decoration:line-through}.right{color:var(--g);font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #eee;padding:7px 5px;text-align:left;vertical-align:top}th{background:#f5f6fc}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:9px;height:9px;border-radius:50%;background:#ddd}.dots i.on{background:var(--o)}
+.stars{font-size:40px;color:var(--o);letter-spacing:4px;text-align:center}
+.list{padding-left:20px;line-height:1.6}
+.check li{list-style:none;margin-left:-20px}
+.toggle{display:inline-flex;background:#eef0ff;border-radius:99px;padding:4px;margin-bottom:10px}.toggle button{border:0;background:none;border-radius:99px;padding:8px 18px;font:800 16px system-ui;color:var(--n);cursor:pointer}.toggle button.on{background:var(--o);color:#fff}
+.sent{font-size:18px;margin:8px 0;transition:all .3s}
+.hoop{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:70}
+.hoop span{font-size:90px;animation:dunk .9s ease-in forwards}
+@keyframes dunk{0%{transform:translate(-120px,120px) scale(.6)}50%{transform:translate(0,-80px) scale(1.1)}100%{transform:translate(0,40px) scale(.8);opacity:0}}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 8px;background:#e8f8ee;color:#0f7a37;margin-left:6px}
+.note{background:#fff8e1;border-left:5px solid var(--y);border-radius:10px;padding:10px 12px;margin:10px 0}
+.steps{counter-reset:s}.steps .stp{display:flex;gap:10px;align-items:flex-start;margin:8px 0;animation:pop .3s}.steps .stp:before{counter-increment:s;content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:900}
+</style>
+</head>
+<body>
+<header>
+  <button class="logo" id="home" aria-label="Zum Hauptmenü">
+   <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ff7a1a"/><path d="M2 20h36M20 2v36M7 7c7 6 7 20 0 26M33 7c-7 6-7 20 0 26" stroke="#1b1f4b" stroke-width="2" fill="none"/></svg>
+   <span>English-Finale</span>
+  </button>
+  <div class="score" id="score">0</div>
+  <div class="cd" id="cd"></div>
+</header>
+<main id="app"></main>
+<div class="hoop" id="hoop" hidden></div>
+<script>
+{
+/* ================= Speicher ================= */
+const KEY='english-finale-u2';
+const DEF={name:'Mathilda',topic:'einmaleins-z2n9h8a9snob',date:'',pts:0,best:{},learned:{},wrong:[],pending:[],vk:{},text:{robo:'',me:''}};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},DEF)}
+if(!S.text)S.text={robo:'',me:''};if(S.text.look===undefined)S.text.look='';if(!S.date)S.date='2026-12-04';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);const app=$('#app');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const setScore=()=>{$('#score').textContent=S.pts};
+const norm=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.!?,;:]+/g,' ').replace(/\s+/g,' ').trim();
+
+/* ================= Vorlesen ================= */
+let voice=null;
+function loadVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if('speechSynthesis' in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(to\)\s*/g,'').replace(/[◄►✗✓]/g,''));u.lang='en-GB';if(voice)u.voice=voice;u.rate=.9;speechSynthesis.speak(u)}
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Vorlesen">🔊</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say)}});
+
+/* ================= Countdown ================= */
+function countdown(){const el=$('#cd');if(!S.date){el.innerHTML='Arbeit<b>Datum?</b>';return}
+ const t=new Date();t.setHours(0,0,0,0);const [y,m,d]=S.date.split('-').map(Number);const D=new Date(y,m-1,d);const n=Math.round((D-t)/864e5);
+ const lab=D.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'});
+ el.innerHTML=n>1?`Arbeit ${lab}<b>noch ${n} Tage</b>`:n===1?`Arbeit<b>morgen!</b>`:n===0?`Arbeit<b>heute!</b>`:`Arbeit<b>geschafft</b>`}
+$('#cd').onclick=()=>eltern();
+
+/* ================= Vokabeln Unit 2 (TB S. 221–226 + Kleidung S. 52) ================= */
+// [englisch, deutsch, Beispiel/Tipp, Abschnitt, extra akzeptierte Antworten]
+const VOC=[
+['hero','der Held, die Heldin','She always helps others. She’s a hero! (Plural: heroes)','Unit-Start'],
+['head student','der Vertrauensschüler; der Schulsprecher','Ann is a head student.','Unit-Start'],
+['hair','das Haar, die Haare','Your hair IS black. (Deine Haare SIND schwarz)','Unit-Start'],
+['braces','die Zahnspange','A lot of kids wear braces. (Plural!)','Unit-Start'],
+['glasses','die Brille','Where ARE my glasses? (Plural!)','Unit-Start'],
+['curly','lockig','He has curly hair. (curl = die Locke)','Unit-Start'],
+['straight','gerade; glatt (Haare)','She has straight hair.','Unit-Start'],
+['hard-working','fleißig','hard-working ◄► lazy','Topic 1',['hardworking','hard working']],
+['confident','(selbst)sicher; zuversichtlich','shy ◄► confident','Topic 1'],
+['(to) make sb. do sth.','jemanden dazu bringen, etwas zu tun','Music makes me feel good.','Topic 1',['make']],
+['(to) laugh at','lachen über; jemanden auslachen','It’s not fair to laugh at him.','Topic 1'],
+['strong','stark','I’m very strong.','Topic 1'],
+['tall','groß (Person); hoch (Gebäude)','tall ◄► short (big = eher „dick“!)','Topic 1'],
+['reliable','verlässlich, zuverlässig','She’s always there for me.','Topic 1'],
+['patient','geduldig','patient ◄► impatient','Topic 1'],
+['shy','scheu, schüchtern','shy ◄► confident','Topic 1'],
+['personality','die Persönlichkeit; der Charakter','Ann has the perfect personality.','Topic 1'],
+['yourself','du/dir/dich (selbst)','Write a short text about yourself.','Topic 1'],
+['nobody','niemand','No one / Nobody is at home.','Topic 1',['no one']],
+['no one else','niemand anders, niemand sonst','No one else wanted to go.','Topic 1',['nobody else']],
+['(to) think of','an jemanden/etwas denken','(past: thought)','Topic 1'],
+['right','rechts; richtig','on the right = rechts','Topic 1'],
+['left','links','on the left = links','Topic 1'],
+['moon','der Mond','the moon over the sea','Topic 2'],
+['(to) save','retten; sparen; sichern','Can we save the cat?','Topic 2'],
+['life','das Leben','one life – nine lives (Plural: lives)','Topic 2'],
+['underwater','unter Wasser, Unterwasser-','We took underwater photos.','Topic 2'],
+['(to) hurt','verletzen; wehtun','I hurt my hand. (past: hurt)','Topic 2'],
+['(to) leave','verlassen; lassen; zurücklassen','Many people left the village. (past: left)','Topic 2'],
+['(to) marry','heiraten','Jack married Alex in May.','Topic 2'],
+['(to) grow up','aufwachsen; erwachsen werden','My grandfather grew up on a farm. (past: grew up)','Topic 2'],
+['who','wer; wen; wem','Who did you meet?','Topic 2'],
+['(to) finish','enden; beenden','School finishes at 15.05.','Topic 2'],
+['(to) fall off','herunterfallen','My friend fell off his bike.','Topic 2'],
+['(to) get off','aussteigen; absteigen','Be careful when you get off the bus.','Topic 2'],
+['activist','der Aktivist, die Aktivistin','Betonung: ACtivist','Topic 2'],
+['artist','der Künstler, die Künstlerin','art → artist → artistic','Topic 2'],
+['opposite','das Gegenteil','The opposite of shy is confident.','Topic 2'],
+['lazy','faul','lazy ◄► hard-working','Topic 2'],
+['(to) spend','(Zeit) verbringen; (Geld) ausgeben','I spend a lot of time with my friends. (past: spent)','Topic 2',['spend time','spend money']],
+['positive','positiv','positive ◄► negative','Topic 2'],
+['(to) take notes','(sich) Notizen machen (beim Lesen/Zuhören)','take notes = beim Lesen; make notes = eigene Ideen','Topic 2'],
+['earth','die Erde (der Planet)','life on earth','Topic 3'],
+['(to) become','werden','My cousin became a superhero. (past: became) – nicht „bekommen“!','Topic 3'],
+['power','die Kraft, die Macht; der Strom','Do we have the power to change things?','Topic 3'],
+['superpower','die Superkraft','What is your superpower?','Topic 3'],
+['planet','der Planet','our planet','Topic 3'],
+['far','weit (entfernt)','far ◄► near','Topic 3'],
+['any','jede(r/s) (beliebige)','You can use this ticket on any train.','Topic 3'],
+['metal','das Metall; aus Metall','a metal body','Topic 3'],
+['body','der Körper','head, hand, arm, foot …','Topic 3'],
+['boot','der Stiefel','long black boots','Topic 3',['boots']],
+['helmet','der Helm','a silver helmet','Topic 3'],
+['dare','die Mutprobe','for a dare = als Mutprobe','Topic 3'],
+['face','das Gesicht','a dog’s face','Topic 3'],
+['leg','das Bein','two arms and two legs','Topic 3'],
+['nose','die Nase','a good nose','Topic 3'],
+['(to) know sb. by','jemanden erkennen an','I know them by their sound. (past: knew)','Topic 3',['know']],
+['trousers','die Hose','Your trousers ARE cool. (immer Plural!)','Topic 3'],
+['dolphin','der Delfin','DolphinMan','Topic 3'],
+['chemical','die Chemikalie; chemisch','people put chemicals in the water','Topic 3'],
+['land','das Land (Grund und Boden)','On land I’m a normal person. (Staat = country)','Topic 3'],
+['normal','normal','Betonung: NORmal','Topic 3'],
+['ear','das Ohr','I don’t have ears.','Topic 3'],
+['swimsuit','der Badeanzug','a silver swimsuit','Topic 3'],
+['(to) climb','klettern (auf)','climb a tree (ohne „on“!)','Topic 3'],
+['(to) kill','töten','killer = der Mörder','Topic 3'],
+['(to) fight','kämpfen (für); bekämpfen','I fight bad people. (past: fought)','Topic 3'],
+['dress','das Kleid','a purple dress','Topic 3'],
+['cape','der Umhang','a blue cape','Topic 3'],
+['eye mask','die Augenmaske','a blue eye mask','Topic 3'],
+['accident','der Unfall; der Zufall','Finn had an accident.','Story'],
+['ambulance','der Krankenwagen','Betonung: AMbulance','Story'],
+['(to) fall','fallen; hinfallen','Finn fell off a wall. (past: fell)','Story'],
+['(to) jump','springen','They’re jumping into the water.','Story'],
+['side','die Seite (z.B. Straßenseite)','the other side of the river (Buchseite = page)','Story'],
+['dangerous','gefährlich','a dangerous fish (danger = Gefahr)','Story'],
+['high','hoch','high mountains','Story'],
+['shocked','schockiert','shocked / shocking','Story'],
+['ankle','der Knöchel, das Fußgelenk','My ankle hurts.','Story'],
+['(to) hit','treffen; schlagen; stoßen','I hit my head. (past: hit)','Story'],
+['(to) keep','halten; behalten; aufbewahren','Let’s keep it secret. (past: kept)','Story'],
+['(to) fall asleep','einschlafen','I fell asleep on the sofa.','Story'],
+['(to) breathe','atmen','You can’t breathe underwater.','Story'],
+['blanket','die Decke (zum Zudecken)','a blanket','Story'],
+['joke','der Witz, der Scherz','Good joke! – You’re joking!','Story'],
+['neck','der Hals, der Nacken','a chain around its neck','Story'],
+['upset','bestürzt; aufgebracht, verärgert','I was very upset.','Story'],
+['(to) drive','(mit dem Auto) fahren','I don’t like to drive. (past: drove)','Story'],
+['fire engine','das Feuerwehrauto','a fire engine','Story'],
+['police','die Polizei','Where ARE the police? (Plural!)','Story'],
+['(to) promise','versprechen; das Versprechen','keep a promise','Story',['promise']],
+['(to) laugh','lachen','laugh = lachen / das Lachen','Story'],
+['(to) land','landen','The plane landed.','Story'],
+['(to) work out','herausfinden, erarbeiten','Try and work out the answers.','Study skills'],
+['bravery','der Mut, die Tapferkeit','bravery → brave (mutig)','Study skills'],
+['brave','mutig, tapfer','a brave superhero','Study skills'],
+['happiness','das Glück, die Zufriedenheit','happy ◄► unhappy','Study skills'],
+['false friend','der „falsche Freund“','become = werden, nicht bekommen!','Study skills'],
+['scientist','der Wissenschaftler, die Wissenschaftlerin','I want to become a scientist.','Unit task'],
+['presenter','der Moderator, die Moderatorin','a radio presenter','Unit task'],
+['sportsperson','der Sportler, die Sportlerin','Plural: sportspeople','Unit task'],
+['fact','die Tatsache, der Fakt','an interesting fact','Unit task'],
+['at least','mindestens, wenigstens','at least three heroes','Unit task'],
+
+];
+const vBase=v=>v[0].replace(/^\(to\)\s*/,'').replace(/\s+sb\.\s+by$/,' by');
+const vAcc=v=>{const b=vBase(v);const a=[b,'to '+b];if(!/^\(to\)/.test(v[0]))a.push('a '+b,'an '+b,'the '+b);(v[4]||[]).forEach(x=>a.push(x,'to '+x));return a.map(norm)};
+function vocabQ(v,mode){
+  const id='v:'+v[0];
+  if(mode==='type')return{id,k:'Vokabel',t:'type',p:`Was heißt <b>„${esc(v[1])}“</b> auf Englisch?`,a:vAcc(v),show:vBase(v).replace(/ by$/,' sb. by'),tip:v[2],sayA:vBase(v),voc:v[0]};
+  const others=pick(VOC.filter(x=>x!==v&&x[1]!==v[1]),3).map(x=>x[1]);
+  return{id,k:'Vokabel',t:'mc',p:`Was bedeutet <b>${esc(v[0])}</b>?`,sayP:vBase(v),o:shuffle([v[1],...others]),a:v[1],tip:v[2],voc:v[0]};
+}
+function vocabRound(n){
+  const lv=w=>S.vk[w[0]]||0;
+  const pool=shuffle(VOC).sort((a,b)=>lv(a)-lv(b)).slice(0,n);
+  return shuffle(pool).map((v,i)=>vocabQ(v,i%5<3?'type':'mc'));
+}
+
+/* ================= Fragen-Pools ================= */
+// 2. Viertel: Personen beschreiben
+const DESC=[
+{t:'mc',p:'RoboGull ___ four feet.',o:['has','have','is','are'],a:'has',tip:'he / she / RoboGull → <b>has</b>'},
+{t:'mc',p:'I ___ very strong.',o:['am','is','have','has'],a:'am',tip:'I <b>am</b> – he/she <b>is</b>'},
+{t:'mc',p:'Lily’s superhero ___ a purple dress and a purple cape.',o:['wears','wear','wearing','are wearing'],a:'wears',tip:'he/she → <b>wears</b> (immer) oder <b>is wearing</b> (gerade jetzt)'},
+{t:'mc',p:'Look! She ___ a silver helmet today.',o:['is wearing','wearing','are wearing','is wear'],a:'is wearing',tip:'gerade jetzt: <b>is wearing</b> (is + Verb mit -ing)'},
+{t:'mc',p:'His trousers ___ blue.',o:['are','is','has','have'],a:'are',tip:'<b>trousers</b> ist ein Pluralwort → <b>are</b>'},
+{t:'mc',p:'Where ___ the police?',o:['are','is','has','does'],a:'are',tip:'<b>police</b> ist ein Pluralwort → <b>are</b>'},
+{t:'mc',p:'DolphinMan ___ ears, but he can hear people from far away.',o:['doesn’t have','don’t have','hasn’t','isn’t have'],a:'doesn’t have',tip:'he → <b>doesn’t have</b>'},
+{t:'mc',p:'Which sentence is right?',o:['She has long hair.','She has long hairs.','She is long hair.','She have long hair.'],a:'She has long hair.',tip:'<b>hair</b> (Kopfhaar) steht ohne -s'},
+{t:'mc',p:'RoboGull’s eyes ___ big and round.',o:['are','is','has','have'],a:'are',tip:'eyes = Plural → <b>are</b>'},
+{t:'mc',p:'Superdog ___ a dog’s face and four legs.',o:['has','have','is','wears'],a:'has',tip:'Körperteile → <b>has</b>'},
+{t:'mc',p:'I ___ a blue cape and blue trousers. (I – immer)',o:['wear','wears','am wear','wearing'],a:'wear',tip:'I → <b>wear</b> (ohne -s)'},
+{t:'mc',p:'The Climber ___ climb everywhere.',o:['can','cans','is','has'],a:'can',tip:'<b>can</b> bekommt nie ein -s'},
+{t:'mc',p:'What is the opposite of <b>lazy</b>?',o:['hard-working','brave','shocked','upset'],a:'hard-working',tip:'lazy ◄► hard-working'},
+{t:'mc',p:'ComputerGirl is very <b>clever</b>. Das heißt …',o:['klug','faul','mutig','schockiert'],a:'klug',tip:'clever = klug'},
+{t:'type',p:'Ich schreibe über ComputerGirl:<br>„I have a metal body.“ → „She ___ a metal body.“',a:['has'],show:'has',tip:'she → <b>has</b>'},
+{t:'type',p:'Ich schreibe über RoboGull:<br>„I wear a black cape.“ → „He ___ a black cape.“',a:['wears','is wearing'],show:'wears',tip:'he → <b>wears</b> (mit -s)'},
+{t:'type',p:'Ich schreibe über mich:<br>„She is very brave.“ → „I ___ very brave.“',a:['am',"'m"],show:'am',tip:'I → <b>am</b>'},
+{t:'mc',p:'Wie beschreibst du, was jemand <b>gerade</b> anhat?',o:['He’s wearing a helmet.','He wearing a helmet.','He has wearing a helmet.','He wear a helmet.'],a:'He’s wearing a helmet.',tip:'<b>is wearing</b> = he’s wearing'},
+{t:'mc',p:'Wo ist meine Brille?',o:['Where are my glasses?','Where is my glasses?','Where is my glass?','Where are my glass?'],a:'Where are my glasses?',tip:'<b>glasses</b> ist Plural → <b>are</b>'},
+{t:'mc',p:'Deine Haare sind schwarz.',o:['Your hair is black.','Your hairs are black.','Your hair are black.','Your hairs is black.'],a:'Your hair is black.',tip:'<b>hair</b> ist Einzahl → <b>is</b>'},
+{t:'mc',p:'Mia trägt eine Zahnspange.',o:['Mia wears braces.','Mia wears a brace.','Mia has a braces.','Mia wear braces.'],a:'Mia wears braces.',tip:'<b>braces</b> ist Plural, ohne „a“'},
+{t:'mc',p:'Er ist groß (Person).',o:['He is tall.','He is big.','He is high.','He is long.'],a:'He is tall.',tip:'Person groß = <b>tall</b> (big klingt nach „dick“)'},
+{t:'mc',p:'What is the opposite of <b>shy</b>?',o:['confident','patient','reliable','strong'],a:'confident',tip:'shy ◄► confident'},
+{t:'mc',p:'What is the opposite of <b>patient</b>?',o:['impatient','unpatient','lazy','tall'],a:'impatient',tip:'patient ◄► <b>im</b>patient'},
+{t:'mc',p:'My best friend is always there for me. She is very …',o:['reliable','lazy','shy','upset'],a:'reliable',tip:'reliable = zuverlässig'},
+{t:'mc',p:'Sie hat lockige Haare.',o:['She has curly hair.','She has curly hairs.','She is curly hair.','She has straight hair.'],a:'She has curly hair.',tip:'curly = lockig, straight = glatt'},
+{t:'mc',p:'He works a lot and does his job well. He is …',o:['hard-working','lazy','shy','short'],a:'hard-working',tip:'hard-working = fleißig'},
+{t:'type',p:'Gegenteil von <b>tall</b> (Person)?',a:['short'],show:'short',tip:'tall ◄► <b>short</b>'},
+].map((q,i)=>Object.assign({id:'d'+i,k:'Beschreiben'},q));
+
+// 3. Viertel: Simple past
+const IRR=[['go','went'],['come','came'],['have','had'],['become','became'],['eat','ate'],['spend','spent'],['leave','left'],['fall','fell'],['fight','fought'],['know','knew'],['keep','kept'],['drive','drove'],['grow up','grew up'],['hit','hit'],['hurt','hurt'],['get','got'],['see','saw'],['do','did'],['make','made'],['take','took'],['wear','wore'],['put','put'],['swim','swam'],['run','ran'],['begin','began'],['say','said'],['think','thought'],['tell','told'],['drink','drank'],['feel','felt'],['find','found'],['give','gave']];
+const REG=[['climb','climbed'],['jump','jumped'],['marry','married'],['save','saved'],['kill','killed'],['live','lived'],['stop','stopped'],['laugh','laughed'],['land','landed'],['travel','travelled']];
+const pastVerbQ=([b,p],i)=>({id:'pv:'+b,k:'Past-Form',t:'type',p:`Simple past von <b>${b}</b>?`,a:[p],show:p,sayA:`${b} – ${p}`,tip:`${b} → <b>${p}</b>`});
+const PAST=[
+{t:'mc',p:'„How did you come to school?“',o:['I came by bike.','I come with the bike.','I did come by bike.','I came with the bike.'],a:'I came by bike.',tip:'Antwort ohne did, Verb im past: <b>came</b>. Mit dem Rad = <b>by bike</b>.'},
+{t:'mc',p:'„What did you have for breakfast?“',o:['I had toast.','I have toast.','I did had toast.','I haved toast.'],a:'I had toast.',tip:'have → <b>had</b>'},
+{t:'mc',p:'„Why did you go to bed at nine?“',o:['Because I was tired.','Because I will be tired.','Because I am go to bed.','Because I did tired.'],a:'Because I was tired.',tip:'Vergangenheit → <b>was</b>, nicht <b>will</b>'},
+{t:'mc',p:'„When did you go to bed last night?“',o:['I went to bed at nine o’clock.','I went to bed at 21:00 o’clock.','I go to bed at nine o’clock.','I goed to bed at nine.'],a:'I went to bed at nine o’clock.',tip:'<b>o’clock</b> nur bei vollen Stunden mit Wort-Zahl: at nine o’clock (oder at 9 pm)'},
+{t:'mc',p:'„When were you born?“',o:['I was born in 2014.','I am born in 2014.','I born in 2014.','I did born in 2014.'],a:'I was born in 2014.',tip:'geboren → <b>was born</b> (auch wenn man im Deutschen „bin“ sagt)'},
+{t:'mc',p:'„Where did you have your first lesson?“',o:['I had my first lesson in room 12.','I have my first lesson in room 12.','I did have my first lesson in room 12.','I has my first lesson in room 12.'],a:'I had my first lesson in room 12.',tip:'have → <b>had</b>'},
+{t:'mc',p:'Welches Wort ist falsch?<br>„Yesterday I <u>eat</u> a big pizza.“ Richtig ist …',o:['ate','eated','eats','eaten'],a:'ate',tip:'eat → <b>ate</b>'},
+{t:'type',p:'Last weekend I ___ (spend) a lot of time with my friends.',a:['spent'],show:'spent',tip:'spend → <b>spent</b>'},
+{t:'type',p:'In 2019 Superdog ___ (become) a superhero.',a:['became'],show:'became',tip:'become → <b>became</b>'},
+{t:'type',p:'Finn ___ (fall) off a wall.',a:['fell'],show:'fell',tip:'fall → <b>fell</b>'},
+{t:'type',p:'RoboGull was hungry, so he ___ (eat) a phone.',a:['ate'],show:'ate',tip:'eat → <b>ate</b>'},
+{t:'type',p:'The Climber ___ (leave) his planet when bad lizards came.',a:['left'],show:'left',tip:'leave → <b>left</b>'},
+{t:'type',p:'My grandfather ___ (grow up) on a small farm.',a:['grew up'],show:'grew up',tip:'grow up → <b>grew up</b>'},
+{t:'type',p:'SkateGirl ___ (spend) too much time at the skate park.',a:['spent'],show:'spent',tip:'spend → <b>spent</b>'},
+{t:'type',p:'We ___ (climb) a high mountain in the holidays.',a:['climbed'],show:'climbed',tip:'regelmäßig: + <b>ed</b>'},
+{t:'type',p:'Jack ___ (marry) Alex in May.',a:['married'],show:'married',tip:'y → <b>ied</b>: married'},
+{t:'mc',p:'Welcher Satz ist richtig?',o:['I was tired, so I fell asleep on the sofa.','I am tired, so I fall asleep yesterday.','I was tired, so I falled asleep.','I tired, so I fell asleep.'],a:'I was tired, so I fell asleep on the sofa.',tip:'beide Teile im simple past: <b>was</b> … <b>fell</b>'},
+].map((q,i)=>Object.assign({id:'p'+i,k:'Simple past'},q));
+
+// 4. Viertel: did-Fragen
+const DID=[
+{t:'order',p:'Bilde die Frage:',w:['When','did','you','go','to bed','last night?'],a:'When did you go to bed last night?'},
+{t:'order',p:'Bilde die Frage:',w:['Where','did','you','leave','your bike?'],a:'Where did you leave your bike?'},
+{t:'order',p:'Bilde die Frage:',w:['What','did','you','have','for breakfast?'],a:'What did you have for breakfast?'},
+{t:'order',p:'Bilde die Frage:',w:['How','did','you','come','to school?'],a:'How did you come to school?'},
+{t:'order',p:'Bilde die Frage:',w:['Who','did','you','meet','yesterday?'],a:'Who did you meet yesterday?'},
+{t:'order',p:'Bilde die Frage:',w:['Why','did','RoboGull','eat','a phone?'],a:'Why did RoboGull eat a phone?'},
+{t:'order',p:'Bilde die Frage:',w:['Did','you','watch','TV','last weekend?'],a:'Did you watch TV last weekend?'},
+{t:'order',p:'Bilde die Frage:',w:['How','did','SkateGirl','become','a superhero?'],a:'How did SkateGirl become a superhero?'},
+{t:'mc',p:'Welche Frage ist richtig?',o:['Where did she go?','Where did she went?','Where she went?','Where does she went?'],a:'Where did she go?',tip:'nach <b>did</b> kommt die Grundform: go (nicht went)'},
+{t:'mc',p:'Welche Frage ist richtig?',o:['What did you eat?','What did you ate?','What you ate?','What do you ate?'],a:'What did you eat?',tip:'did + <b>eat</b> (Grundform)'},
+{t:'mc',p:'„Did you play football yesterday?“ – Ja.',o:['Yes, I did.','Yes, I played.','Yes, I do.','Yes, I was.'],a:'Yes, I did.',tip:'Did …? → <b>Yes, I did.</b> / <b>No, I didn’t.</b>'},
+{t:'mc',p:'„Did Finn fall off a wall?“ – Ja.',o:['Yes, he did.','Yes, he fell.','Yes, he does.','Yes, he was.'],a:'Yes, he did.',tip:'Did …? → <b>Yes, he did.</b>'},
+{t:'mc',p:'„Were you tired?“ – Nein.',o:['No, I wasn’t.','No, I didn’t.','No, I weren’t.','No, I don’t.'],a:'No, I wasn’t.',tip:'Were you …? → <b>Yes, I was.</b> / <b>No, I wasn’t.</b>'},
+{t:'mc',p:'„Was the film good?“ – Ja.',o:['Yes, it was.','Yes, it did.','Yes, it were.','Yes, it is.'],a:'Yes, it was.',tip:'Was …? → <b>Yes, it was.</b>'},
+{t:'mc',p:'„Were your friends at the party?“ – Nein.',o:['No, they weren’t.','No, they didn’t.','No, they wasn’t.','No, they don’t.'],a:'No, they weren’t.',tip:'Were they …? → <b>No, they weren’t.</b>'},
+{t:'mc',p:'___ you see the new superhero film?',o:['Did','Were','Was','Do'],a:'Did',tip:'normales Verb (see) → <b>Did</b>'},
+{t:'mc',p:'___ he at school yesterday?',o:['Was','Did','Were','Does'],a:'Was',tip:'kein anderes Verb, nur „sein“ → <b>Was</b>'},
+{t:'mc',p:'„Wann bist du geboren?“ auf Englisch:',o:['When were you born?','When did you born?','When are you born?','When was you born?'],a:'When were you born?',tip:'<b>When were you born?</b> – ohne did!'},
+{t:'type',p:'Ergänze das Fragewort: „___ did you meet at the park?“ – „I met Zane.“',a:['who'],show:'Who',tip:'Person → <b>Who</b>'},
+{t:'type',p:'Ergänze das Fragewort: „___ did you go?“ – „I went to the beach.“',a:['where'],show:'Where',tip:'Ort → <b>Where</b>'},
+].map((q,i)=>Object.assign({id:'q'+i,k:'did-Fragen'},q));
+
+// 5. Overtime: Superheld & Mediation
+const HERO=[
+{t:'mc',p:'Wie sagt man <b>2006</b>?',o:['two thousand and six','twenty six','twenty oh six','two zero zero six'],a:'two thousand and six',tip:'2000–2009: two thousand and …',sayA:'two thousand and six'},
+{t:'mc',p:'Wie sagt man <b>1960</b>?',o:['nineteen sixty','one thousand nine hundred sixty','nineteen hundred sixty','one nine six zero'],a:'nineteen sixty',tip:'zwei Zweier-Paare: 19 | 60',sayA:'nineteen sixty'},
+{t:'mc',p:'Wie sagt man <b>2021</b>?',o:['twenty twenty-one','two thousand twenty-one one','twenty-one twenty','two twenty-one'],a:'twenty twenty-one',tip:'20 | 21 → twenty twenty-one',sayA:'twenty twenty-one'},
+{t:'mc',p:'Wie sagt man <b>2023</b> (RoboGull)?',o:['twenty twenty-three','twenty-three twenty','two thousand three','twenty two three'],a:'twenty twenty-three',tip:'20 | 23',sayA:'twenty twenty-three'},
+{t:'mc',p:'Wie sagt man <b>1484</b>?',o:['fourteen eighty-four','one four eight four','fourteen hundred eighty','one thousand four eighty-four'],a:'fourteen eighty-four',tip:'14 | 84',sayA:'fourteen eighty-four'},
+{t:'mc',p:'Wie sagt man <b>2000</b>?',o:['two thousand','twenty hundred','twenty zero','two zero'],a:'two thousand',tip:'2000 = two thousand',sayA:'two thousand'},
+{t:'order',p:'Verbinde mit <b>when</b>:',w:['When','people','put','chemicals','in the water,','I','became','part dolphin.'],a:'When people put chemicals in the water, I became part dolphin.'},
+{t:'order',p:'Verbinde mit <b>when</b>:',w:['He','became','a superhero','when','he','ate','a phone.'],a:'He became a superhero when he ate a phone.'},
+{t:'mc',p:'Das englische Wort <b>become</b> heißt …',o:['werden','bekommen','bequem','beginnen'],a:'werden',tip:'<b>false friend</b>: become = werden'},
+{t:'mc',p:'RoboGull ___ born in Brighton in 2023.',o:['was','is','did','has'],a:'was',tip:'geboren → <b>was born</b>'},
+{t:'mc',p:'Finns Notizen: <i>superpowers: play music with feet</i>. Welcher Satz passt?',o:['He can play music with his feet.','He cans play music with his feet.','He can plays music with his feet.','He is play music with his feet.'],a:'He can play music with his feet.',tip:'<b>can</b> + Grundform, kein -s'},
+{t:'mc',p:'Finns Notizen: <i>story: was hungry, ate a phone</i>. Welcher Satz passt?',o:['He became a superhero when he was hungry and ate a phone.','He becomes a superhero when he is hungry and eat a phone.','He became a superhero when he will eat a phone.','He did become a superhero when he eated a phone.'],a:'He became a superhero when he was hungry and ate a phone.',tip:'Geschichte → simple past: became, was, ate'},
+{t:'mc',p:'<b>Mediation</b> – Suri schreibt: „Sie hat zu viel Zeit im Skatepark verbracht und sich eines Tages in SkateGirl verwandelt.“<br>Zane: <i>How did SkateGirl become a superhero?</i>',o:['She spent too much time at the skate park and one day she became SkateGirl.','She spends too much time in the skate park.','She has a skateboard instead of feet.','She can skate very fast.'],a:'She spent too much time at the skate park and one day she became SkateGirl.',tip:'Frage im past → Antwort im past: <b>spent, became</b>'},
+{t:'mc',p:'<b>Mediation</b> – „Sie sieht aus wie jedes beliebige Mädchen, aber anstelle von Füßen hat sie ein Skateboard.“<br>Zane: <i>What does she look like?</i>',o:['She looks like a normal girl, but she has a skateboard instead of feet.','She is a skateboard.','She looks like any girl, but she have a skateboard.','She can jump very high.'],a:'She looks like a normal girl, but she has a skateboard instead of feet.',tip:'Aussehen → <b>looks like … has …</b>'},
+{t:'mc',p:'<b>Mediation</b> – „Sie kann superschnell fahren und sehr hoch springen.“<br>Zane: <i>And what can she do?</i>',o:['She can skate very fast and jump very high.','She can skates very fast and jumps very high.','She could skating very fast.','She is fast and high.'],a:'She can skate very fast and jump very high.',tip:'<b>can</b> + Grundform'},
+{t:'mc',p:'Welches Wort passt zu ComputerGirls Kopf? „I wear a silver ___.“',o:['helmet','swimsuit','trousers','dress'],a:'helmet',tip:'helmet = Helm'},
+{t:'mc',p:'Welche Reihenfolge passt für einen Superhelden-Text?',o:['Name → Geburt & Geschichte → Aussehen & Kleidung → Superkräfte','Superkräfte → Name → Kleidung','Kleidung → Name → Geschichte','nur Superkräfte'],a:'Name → Geburt & Geschichte → Aussehen & Kleidung → Superkräfte',tip:'so steht es auch im Buch (S. 53, 3b)'},
+].map((q,i)=>Object.assign({id:'h'+i,k:'Superheld'},q));
+
+/* ================= Hören: Im Flur ================= */
+const PEOPLE=[
+ {n:'Jade',len:'long',type:'straight',hc:'#e9c45c',gl:0,br:0,shirt:'#e53935',
+  lines:[['A','Who’s that girl with the long, blond hair?'],['B','That’s Jade. She’s new in our class.'],['A','Has she got blue eyes?'],['B','Yes, she has. She’s wearing a red jacket today. She’s really nice, but a bit shy.']],
+  tf:[['Jade has long, blond hair.',true],['Jade has brown eyes.',false],['Jade is wearing a red jacket.',true],['Jade is very confident.',false]]},
+ {n:'Leo',len:'short',type:'curly',hc:'#2b2b2b',gl:1,br:0,shirt:'#16a34a',
+  lines:[['A','Look, there’s Leo! The boy with the short, curly hair.'],['B','The boy with the glasses?'],['A','Yes. He’s wearing a green T-shirt. He’s really funny and very confident.'],['B','Oh, I know him. He was at the basketball training last week!']],
+  tf:[['Leo has short, curly hair.',true],['Leo wears glasses.',true],['Leo is wearing a blue T-shirt.',false],['Leo is shy.',false]]},
+ {n:'Amira',len:'long',type:'curly',hc:'#6b3f1f',gl:0,br:1,shirt:'#8b3fe0',
+  lines:[['A','Do you know Amira?'],['B','Is she the girl with the long, curly brown hair?'],['A','Yes, and she wears braces. She always has a purple bag with her.'],['B','She’s very hard-working. She always does her homework.']],
+  tf:[['Amira has short, straight hair.',false],['Amira wears braces.',true],['Amira always has a purple bag with her.',true],['Amira is lazy.',false]]},
+ {n:'Sam',len:'short',type:'straight',hc:'#c0441b',gl:0,br:0,shirt:'#1e88e5',
+  lines:[['A','Who is the tall boy with the red hair?'],['B','That’s Sam. His hair is short and straight.'],['A','And he’s wearing a blue hoodie.'],['B','Yes. Sam is very reliable. He never forgets his promises.']],
+  tf:[['Sam is tall.',true],['Sam has long, red hair.',false],['Sam is wearing a blue hoodie.',true],['Sam is not reliable.',false]]},
+];
+function avatar(pp,label){
+ const c=pp.hc;let back='',front='';
+ if(pp.len==='long'&&pp.type==='straight')back=`<path d="M22 40 Q22 14 50 14 Q78 14 78 40 L80 92 L20 92 Z" fill="${c}"/>`;
+ if(pp.len==='long'&&pp.type==='curly')back=[...Array(14)].map((_,i)=>{const a=Math.PI*(0.9+i*0.095);return `<circle cx="${50+34*Math.cos(a)*1.05}" cy="${50+40*Math.sin(a)*-1+0}" r="11" fill="${c}"/>`}).join('')+`<circle cx="22" cy="72" r="12" fill="${c}"/><circle cx="78" cy="72" r="12" fill="${c}"/><circle cx="24" cy="88" r="11" fill="${c}"/><circle cx="76" cy="88" r="11" fill="${c}"/>`;
+ if(pp.len==='short'&&pp.type==='curly')front=[...Array(9)].map((_,i)=>`<circle cx="${28+i*5.5}" cy="${24-Math.sin(i/8*Math.PI)*8}" r="8" fill="${c}"/>`).join('');
+ if(pp.len==='short'&&pp.type==='straight')front=`<path d="M26 38 Q26 16 50 16 Q74 16 74 38 Q60 28 26 38 Z" fill="${c}"/>`;
+ if(pp.len==='long'&&pp.type==='straight')front=`<path d="M26 36 Q30 18 50 18 Q70 18 74 36 Q55 26 26 36 Z" fill="${c}"/>`;
+ if(pp.len==='long'&&pp.type==='curly')front=[...Array(7)].map((_,i)=>`<circle cx="${30+i*6.7}" cy="${24-Math.sin(i/6*Math.PI)*6}" r="8" fill="${c}"/>`).join('');
+ const gl=pp.gl?`<circle cx="40" cy="47" r="8" fill="none" stroke="#1b1f4b" stroke-width="2.5"/><circle cx="60" cy="47" r="8" fill="none" stroke="#1b1f4b" stroke-width="2.5"/><line x1="48" y1="47" x2="52" y2="47" stroke="#1b1f4b" stroke-width="2.5"/>`:'';
+ const mouth=pp.br?`<path d="M40 62 Q50 72 60 62 Z" fill="#fff" stroke="#1b1f4b" stroke-width="1.5"/><line x1="41" y1="64.5" x2="59" y2="64.5" stroke="#8a94a6" stroke-width="2"/>`:`<path d="M41 62 Q50 70 59 62" fill="none" stroke="#1b1f4b" stroke-width="2.5" stroke-linecap="round"/>`;
+ return `<svg viewBox="0 0 100 110" width="100%" role="img" aria-label="Figur ${label}">${back}<rect x="22" y="82" width="56" height="30" rx="14" fill="${pp.shirt}"/><circle cx="50" cy="50" r="25" fill="#f3c9a5"/>${front}<circle cx="40" cy="48" r="2.6" fill="#1b1f4b"/><circle cx="60" cy="48" r="2.6" fill="#1b1f4b"/>${gl}${mouth}</svg>`;
+}
+const avRow=order=>`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">${order.map((pp,i)=>`<div style="background:#f5f6fc;border-radius:12px;padding:4px;text-align:center;font-weight:900">${'ABCD'[i]}${avatar(pp,'ABCD'[i])}</div>`).join('')}</div>`;
+function playDialog(lines){if(!('speechSynthesis' in window)){alert('Vorlesen klappt auf diesem Gerät nicht.');return}speechSynthesis.cancel();
+ lines.forEach(([who,t])=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';if(voice)u.voice=voice;u.rate=.88;u.pitch=who==='A'?1.25:0.85;speechSynthesis.speak(u)})}
+function listenRound(nPeople){
+ const order=shuffle(PEOPLE);const row=avRow(order);const qs=[];
+ pick(PEOPLE,nPeople).forEach(pp=>{
+  const id=PEOPLE.indexOf(pp);
+  qs.push({id:'l:who:'+pp.n,k:'Hören',t:'mc',audio:pp.lines,av:row,p:`Hör dir das Gespräch an. Über welche Person (A–D) sprechen sie?`,o:['A','B','C','D'],a:'ABCD'[order.indexOf(pp)],keep:1,tip:`Das war <b>${pp.n}</b>: `+pp.lines.map(l=>l[1]).join(' ')});
+  pick(pp.tf,2).forEach(([st,tr],j)=>qs.push({id:'l:'+pp.n+':'+st,k:'Hören',t:'mc',audio:pp.lines,p:`True or false?<br><b>${st}</b>`,o:['true','false'],a:tr?'true':'false',keep:1,tip:pp.lines.map(l=>l[1]).join(' ')}));
+ });
+ return qs}
+
+/* ================= Erklärungen (Slides) ================= */
+const flipCards=arr=>`<div class="flipgrid">${arr.map(([a,b])=>`<button class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">${a}</div><div class="bk">${b}</div></div></button>`).join('')}</div><p class="muted">Tippe auf eine Karte zum Umdrehen.</p>`;
+
+const T={
+voc:{n:'Vokabeln Unit 2',s:'Wörter auf S. 219–227',c:'c1',learn:[
+ {h:'So lernst du die Wörter',html:()=>{const g={};VOC.forEach(v=>g[v[3]]=(g[v[3]]||0)+1);const known=VOC.filter(v=>(S.vk[v[0]]||0)>=2).length;
+  return `<p>In Unit 2 gibt es <b>${VOC.length} Wörter</b> aus dem Buch (S. 219–227) plus die Kleidung von S. 52.</p><ul class="list">${Object.entries(g).map(([k,n])=>`<li><b>${k}:</b> ${n} Wörter</li>`).join('')}</ul>
+  <div class="note">In jeder Runde kommen <b>zuerst die Wörter, die du noch nicht sicher kannst</b>. Ein Wort gilt als „sitzt“, wenn du es 2× richtig hattest.</div>
+  <p>Schon sicher: <b>${known} von ${VOC.length}</b></p><div class="bar"><i style="width:${Math.round(known/VOC.length*100)}%"></i></div>
+  <p>Bei <b>Schreib-Aufgaben</b> zählt die genaue Schreibweise – genau wie in der Arbeit.</p>`}},
+ {h:'Achtung, Fallen!',html:()=>`<p>Diese Wörter sind <b>anders als im Deutschen</b>. Errätst du die Rückseite?</p>`+flipCards([
+  ['become','= werden<br>(nicht „bekommen“!)'],['trousers','Plural:<br>Your trousers ARE cool.'],['police','Plural:<br>Where ARE the police?'],['Wann bist du geboren?','When WERE you born?<br>I WAS born in 2014.'],['Brille / Zahnspange','glasses / braces<br>immer Plural: they ARE'],['groß (Person)','tall<br>(big = eher „dick“)'],['Erde','Planet = earth<br>Boden = ground'],['Seite','Buch = page<br>Straße = side'],['auf einen Baum klettern','climb a tree<br>(ohne „on“)'],['Ich habe mir den Kopf gestoßen.','I hit my head.'],['Land','Staat = country<br>Boden = land'],['life','Plural: lives<br>one life – nine lives']])},
+ {h:'Wörter für Superhelden',html:()=>`<p>Diese Wörter brauchst du für den Text über einen Superhelden. Tippe auf 🔊 zum Anhören.</p>
+  <h3>👕 Kleidung</h3><p>${['cape','dress','helmet','boots','eye mask','trousers','swimsuit'].map(w=>`<span class="blk b-q">${w}</span>`).join('')}</p>
+  <h3>🦵 Körper</h3><p>${['face','nose','ear','eyes','neck','body','arm','leg','foot – feet','ankle'].map(w=>`<span class="blk b-v">${w}</span>`).join('')}</p>
+  <h3>⚡ Superkräfte & Geschichte</h3><p>${['power','superpower','planet','earth','metal','dolphin','chemical','dare','brave','fight – fought','climb','save'].map(w=>`<span class="blk b-p">${w}</span>`).join('')}</p>
+  <p>${sayBtn('cape, dress, helmet, boots, eye mask, trousers, swimsuit. face, nose, ear, eyes, neck, body, arm, leg, foot, feet, ankle.')} alles anhören</p>`},
+ ],quiz:()=>vocabRound(12)},
+desc:{n:'Personen beschreiben',s:'is · has · wears · is wearing',c:'c2',learn:[
+ {h:'I oder he/she? – Schalte um!',html:()=>`<p>Wenn du über <b>dich</b> (I) schreibst, ändern sich die Verben, sobald du über <b>RoboGull</b> (he) schreibst.</p>
+  <div class="toggle"><button class="on" data-p="I">I (ich)</button><button data-p="He">He (RoboGull)</button></div><div id="sw"></div>`,
+  init(){const rows=[['am','is','strong'],['have','has','four feet'],['wear','wears','a black cape'],['’m wearing','’s wearing','boots today'],['can','can','play music with my feet','play music with his feet']];
+   const draw=p=>{$('#sw').innerHTML=rows.map(r=>{const he=p==='He';const end=r[3]&&he?r[3]:r[2];return `<p class="sent">${he?'He':'I'}${r[0].startsWith('’')?'':' '}<span class="hl">${he?r[1]:r[0]}</span> ${end.replace('my feet',he?'his feet':'my feet')}.</p>`}).join('')+`<div class="note">he / she / RoboGull → <b>is, has, wears</b> (mit -s)<br>Nur <b>can</b> bekommt nie ein -s.</div>`};
+   draw('I');document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.toggle button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.p)})}},
+ {h:'Was nehme ich wofür?',html:()=>`<table><tr><th>Verb</th><th>wofür?</th><th>Beispiel</th></tr>
+  <tr><td><b>is</b></td><td>wie jemand ist (Größe, Charakter)</td><td>He is tall / short. She is confident, shy, patient, reliable, hard-working.</td></tr>
+  <tr><td><b>has</b></td><td>Körper & Haare</td><td>She has long straight / curly / blond hair. He has four feet.</td></tr>
+  <tr><td><b>wears</b></td><td>Brille, Zahnspange</td><td>She wears glasses. He wears braces.</td></tr>
+  <tr><td><b>wears</b></td><td>Kleidung (immer)</td><td>He wears a black cape.</td></tr>
+  <tr><td><b>is wearing</b></td><td>Kleidung (gerade jetzt / auf dem Bild)</td><td>She is wearing a silver helmet.</td></tr>
+  <tr><td><b>can</b></td><td>Superkraft</td><td>He can swim very fast.</td></tr></table>
+  <p>${sayBtn('He is tall. She has long straight hair. He wears a black cape. She is wearing a silver helmet. He can swim very fast.')} anhören</p>`},
+ {h:'Plural-Fallen',html:()=>flipCards([['Die Hose ist cool.','His trousers ARE cool.'],['Wo ist die Polizei?','Where ARE the police?'],['Seine Augen sind groß.','His eyes ARE big.'],['Sie hat lange Haare.','She has long HAIR.<br>(ohne -s!)'],['Er hat keine Ohren.','He DOESN’T HAVE ears.'],['ein Fuß – zwei …','one foot – two FEET'],['Wo ist meine Brille?','Where ARE my glasses?'],['Deine Haare sind schwarz.','Your hair IS black.']])},
+ ],quiz:()=>pick(DESC,12)},
+past:{n:'Simple past',s:'Verben & Antworten im past',c:'c3',learn:[
+ {h:'Frage mit did – Antwort OHNE did!',html:()=>`<p>Tippe auf „Antwort zeigen“.</p><div id="qa"></div><button class="bigbtn" id="qan">Antwort zeigen</button>`,
+  init(){const ex=[['How did you <b>come</b> to school?','I <span class="hl">came</span> by bike.'],['What did you <b>have</b> for breakfast?','I <span class="hl">had</span> toast.'],['When did you <b>go</b> to bed?','I <span class="hl">went</span> to bed at nine o’clock.'],['Why did you <b>go</b> to bed then?','Because I <span class="hl">was</span> tired.']];
+   let i=0,ans=false;const draw=()=>{$('#qa').innerHTML=ex.slice(0,i+1).map((e,j)=>`<p class="sent">❓ ${e[0]}</p>${j<i||ans?`<p class="sent" style="animation:pop .4s">💬 ${e[1]} ${sayBtn(e[1].replace(/<[^>]+>/g,''))}</p>`:''}`).join('')};draw();
+   $('#qan').onclick=()=>{if(!ans){ans=true}else if(i<ex.length-1){i++;ans=false}draw();$('#qan').textContent=ans?(i<ex.length-1?'Nächste Frage':'Fertig ✓'):'Antwort zeigen'}}},
+ {h:'Typische Fehler – so geht es richtig',html:()=>`<table>
+  <tr><td class="wrong">I come with the bike.</td><td class="right">I came by bike.</td></tr>
+  <tr><td class="wrong">because I will go to the bed</td><td class="right">because I was tired</td></tr>
+  <tr><td class="wrong">at 21:00 o’clock</td><td class="right">at nine o’clock / at 9 pm</td></tr>
+  <tr><td class="wrong">I have English at 7:50.</td><td class="right">I had English at 7:50.</td></tr>
+  <tr><td class="wrong">I am born in 2014.</td><td class="right">I was born in 2014.</td></tr>
+  <tr><td class="wrong">how did you …</td><td class="right">How did you … (groß!)</td></tr></table>
+  <div class="note">Merke: Geht es um <b>gestern, letzte Woche, 2019 …</b>? → <b>simple past</b>. Kein <b>will</b>, kein <b>have</b>.</div>`},
+ {h:'Unregelmäßige Verben',html:()=>`<p>Diese musst du auswendig können. Tippe zum Umdrehen:</p>`+flipCards(IRR.slice(0,16).map(([a,b])=>[a,b]))+`<p>${sayBtn(IRR.slice(0,16).map(x=>x.join(', ')).join('. '))} alle anhören</p>`},
+ {h:'Regelmäßige Verben: + ed',html:()=>`<table><tr><td>climb → climb<b>ed</b></td><td>jump → jump<b>ed</b></td></tr><tr><td>live → live<b>d</b> (nur d)</td><td>save → save<b>d</b></td></tr><tr><td>marry → marr<b>ied</b> (y → ied)</td><td>stop → stop<b>ped</b> (p verdoppeln)</td></tr></table>
+  <div class="note">Aufpassen: <b>was</b> (I, he, she, it) – <b>were</b> (you, we, they)</div>`},
+ ],quiz:()=>shuffle([...pick(IRR,5).map(pastVerbQ),...pick(REG,1).map(pastVerbQ),...pick(PAST,6)])},
+did:{n:'Fragen mit did',s:'Fragen & Kurzantworten',c:'c4',learn:[
+ {h:'Aus einem Satz wird eine Frage',html:()=>`<div id="bld" style="min-height:150px"></div><button class="bigbtn" id="bldn">Nächster Schritt</button>`,
+  init(){const st=[
+   ()=>`<p class="muted">Satz:</p><span class="blk b-p">You</span><span class="blk b-x">went</span><span class="blk b-r">to bed at nine.</span>`,
+   ()=>`<p class="muted">1. <b>did</b> nach vorne – das Verb wird zur Grundform (went → go):</p><span class="blk b-did">Did</span><span class="blk b-p">you</span><span class="blk b-v">go</span><span class="blk b-r">to bed at nine?</span>`,
+   ()=>`<p class="muted">2. Ein Fragewort davor:</p><span class="blk b-q">When</span><span class="blk b-did">did</span><span class="blk b-p">you</span><span class="blk b-v">go</span><span class="blk b-r">to bed?</span> ${sayBtn('When did you go to bed?')}`,
+   ()=>`<p class="muted">Der Bauplan:</p><span class="blk b-q">Fragewort</span><span class="blk b-did">did</span><span class="blk b-p">Person</span><span class="blk b-v">Grundform</span><span class="blk b-r">Rest?</span><div class="note">Nach <b>did</b> nie went, came, had – sondern <b>go, come, have</b>!</div>`];
+   let i=0;$('#bld').innerHTML=st[0]();$('#bldn').onclick=()=>{i=(i+1)%st.length;$('#bld').innerHTML=st[i]();$('#bldn').textContent=i===st.length-1?'Nochmal':'Nächster Schritt'}}},
+ {h:'Die Fragewörter',html:()=>`<table><tr><th>Fragewort</th><th></th><th>Beispiel</th></tr>
+  <tr><td><b>When</b></td><td>wann</td><td>When did you get up?</td></tr><tr><td><b>Where</b></td><td>wo / wohin</td><td>Where did you leave your bike?</td></tr>
+  <tr><td><b>What</b></td><td>was</td><td>What did you have for breakfast?</td></tr><tr><td><b>Who</b></td><td>wer / wen / wem</td><td>Who did you meet?</td></tr>
+  <tr><td><b>Why</b></td><td>warum</td><td>Why did you go to bed early?</td></tr><tr><td><b>How</b></td><td>wie</td><td>How did you come to school?</td></tr></table>`},
+ {h:'Kurzantworten',html:()=>flipCards([['Did you …?<br>Ja','Yes, I did.'],['Did you …?<br>Nein','No, I didn’t.'],['Did he …?<br>Ja','Yes, he did.'],['Were you …?<br>Ja','Yes, I was.'],['Was she …?<br>Nein','No, she wasn’t.'],['Were they …?<br>Nein','No, they weren’t.']])+`<div class="note"><b>did</b> bei normalen Verben (play, go, see …)<br><b>was / were</b> bei „sein“: Were you tired? – Yes, I was.</div>`},
+ {h:'Die eine Ausnahme',html:()=>`<p class="sent"><span class="wrong">When did you born?</span></p><p class="sent"><span class="right">When were you born?</span> ${sayBtn('When were you born? I was born in 2014.')}</p><p class="sent"><span class="right">I was born in 2014.</span></p><div class="note">„geboren“ geht immer mit <b>was / were</b>, nie mit did.</div>`},
+ ],quiz:()=>shuffle([...pick(DID.filter(q=>q.t==='order'),4),...pick(DID.filter(q=>q.t!=='order'),6)])},
+hero:{n:'Superheld & Mediation',s:'Text planen · when · Jahreszahlen',c:'c5',learn:[
+ {h:'Der Bauplan für deinen Text',html:()=>`<p>Tippe auf „Nächster Baustein“ – so entsteht ein Text über <b>RoboGull</b> aus Finns Notizen.</p><div class="steps" id="hb"></div><button class="bigbtn" id="hbn">Nächster Baustein</button>`,
+  init(){const b=[['Name','His name is RoboGull.'],['Geboren','He was born in Brighton in 2023.'],['Geschichte (past + when)','He became a superhero when he was very hungry and ate a phone.'],['Aussehen (has / is)','He has four feet. His eyes are big and round.'],['Kleidung (wears)','He wears a black cape.'],['Superkräfte (can)','He can play music with his feet.']];let i=0;
+   const go=()=>{if(i>=b.length){$('#hbn').textContent='Fertig ✓';return}$('#hb').insertAdjacentHTML('beforeend',`<div class="stp"><div><b>${b[i][0]}</b><br>${b[i][1]} ${sayBtn(b[i][1])}</div></div>`);i++;if(i>=b.length)$('#hbn').textContent='Fertig ✓'};go();$('#hbn').onclick=go}},
+ {h:'Zwei Sätze mit „when“ verbinden',html:()=>`<div id="wh"></div><button class="bigbtn" id="whn">Verbinden!</button>`,
+  init(){const a=`<span class="blk b-p">People put chemicals in the water.</span><br><span class="blk b-v">I became part dolphin.</span>`;const c=`<span class="blk b-q">When</span><span class="blk b-p">people put chemicals in the water,</span><span class="blk b-v">I became part dolphin.</span>${sayBtn('When people put chemicals in the water, I became part dolphin.')}<div class="note">Nach <b>when</b>: normale Wortstellung (Person – Verb – Rest).<br>Auch hinten möglich: <i>I went away <b>when</b> bad lizards killed my family.</i></div>`;let on=false;$('#wh').innerHTML=a;$('#whn').onclick=()=>{on=!on;$('#wh').innerHTML=on?c:a;$('#whn').textContent=on?'Nochmal':'Verbinden!'}}},
+ {h:'Jahreszahlen sprechen',html:()=>`<p>Tippe auf eine Jahreszahl:</p>`+flipCards([['1960','nineteen sixty'],['2006','two thousand and six'],['2021','twenty twenty-one'],['2023','twenty twenty-three'],['2000','two thousand'],['1937','nineteen thirty-seven'],['1484','fourteen eighty-four'],['2049','twenty forty-nine']])+`<div class="note">Trick: in <b>zwei Paare</b> teilen: 19 | 60 → nineteen sixty.<br>Ausnahme 2000–2009: two thousand and …</div>`},
+ {h:'Mediation: Deutsch → Englisch',html:()=>`<p>Bei der Mediation liest du etwas auf <b>Deutsch</b> und erklärst es auf <b>Englisch</b>.</p><ul class="list"><li>Nicht Wort für Wort übersetzen – nur das <b>Wichtige</b>.</li><li>Über jemand anderen → <b>she / he</b>: she has, she can …</li><li>Fragt jemand im past („How did she …?“) → antworte im <b>past</b>.</li><li>Kennst du ein Wort nicht? Einfacher sagen: „verwandelt“ → <i>became</i>.</li></ul>`},
+ ],quiz:()=>shuffle([...pick(HERO.slice(0,6),2),...HERO.slice(6,8),...pick(HERO.slice(8),6)])},
+};
+const ORDER=['voc','desc','past','did','hero'];
+const POOLS=()=>({voc:vocabRound(5),desc:pick(DESC,4),past:[...pick(IRR,2).map(pastVerbQ),...pick(PAST,3)],did:[...pick(DID.filter(q=>q.t==='order'),2),...pick(DID.filter(q=>q.t!=='order'),3)],hero:pick(HERO,4),listen:listenRound(1)});
+
+/* ================= Hauptmenü ================= */
+function stars(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
+function home(){window.scrollTo(0,0);countdown();setScore();
+ const lbl=['1. Viertel','2. Viertel','3. Viertel','4. Viertel','Overtime'];
+ app.innerHTML=`<section class="card"><h1>Hi ${esc(S.name)}! 🏀</h1><p>Englisch-Arbeit <b>Unit 2 – Friends and heroes</b>. Spiel die Viertel der Reihe nach: erst die Wörter, dann die Grammatik, zum Schluss alles zusammen im Superhelden-Text.</p></section>
+ ${ORDER.map((k,i)=>`<button class="q ${T[k].c}" data-t="${k}"><span class="nr">${i<4?i+1:'OT'}</span><span><small>${lbl[i]}</small><b>${T[k].n}</b><small>${T[k].s}</small></span><span class="st">${S.best[k]?stars(S.best[k]):''}${S.learned[k]&&!S.best[k]?'📖':''}</span></button>`).join('')}
+ <button class="q c6" data-x="mix"><span class="nr">🏆</span><span><small>Endspiel</small><b>Probearbeit</b><small>26 gemischte Aufgaben inkl. Hören</small></span><span class="st">${S.best.mix?stars(S.best.mix):''}</span></button>
+ <button class="q c3" data-x="listen"><span class="nr">🎧</span><span><small>Trainingshalle</small><b>Hören: Im Flur</b><small>Wer ist es? True or false?</small></span><span class="st">${S.best.listen?stars(S.best.listen):''}</span></button>
+ <button class="q c7" data-x="write"><span class="nr">✍️</span><span><small>Trainingshalle</small><b>Schreibwerkstatt</b><small>RoboGull oder dein Superheld</small></span></button>
+ <button class="q c2" data-x="wrong"><span class="nr">🔁</span><span><small>Trainingshalle</small><b>Fehler-Training</b><small>${S.wrong.length?S.wrong.length+' Aufgaben zum Wiederholen':'noch keine Fehler'}</small></span></button>
+ <button class="q c1" data-x="allvoc"><span class="nr">📚</span><span><small>Trainingshalle</small><b>Vokabel-Liste</b><small>alle ${VOC.length} Wörter zum Durchsehen</small></span></button>
+ <p style="text-align:center"><button class="chip" id="eltern" style="min-height:36px;padding:4px 12px">Eltern</button></p>`;
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>learn(b.dataset.t,0));
+ app.querySelector('[data-x=mix]').onclick=()=>quiz('mix','Endspiel: Probearbeit',shuffle(Object.values(POOLS()).flat()));
+ app.querySelector('[data-x=write]').onclick=()=>writer();
+ app.querySelector('[data-x=listen]').onclick=()=>listenIntro();
+ app.querySelector('[data-x=wrong]').onclick=()=>{if(!S.wrong.length){alert('Super – du hast gerade keine offenen Fehler!');return}quiz('wrong','Fehler-Training',shuffle(S.wrong).slice(0,12))};
+ app.querySelector('[data-x=allvoc]').onclick=()=>vocList();
+ $('#eltern').onclick=()=>eltern();
+}
+$('#home').onclick=()=>home();
+
+/* ================= Erklärung ================= */
+function learn(k,i){window.scrollTo(0,0);const t=T[k],sl=t.learn[i];
+ app.innerHTML=`<section class="card"><span class="kind">Erklärung ${i+1}/${t.learn.length} · ${t.n}</span><h2 style="margin-top:8px">${sl.h}</h2>${sl.html()}
+ <div class="dots">${t.learn.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
+ <div class="row">${i>0?'<button class="bigbtn alt" id="lb">Zurück</button>':''}${i<t.learn.length-1?'<button class="bigbtn" id="ln">Weiter</button>':'<button class="bigbtn" id="lq">Los geht’s – Fragen! 🏀</button>'}${i===0&&S.learned[k]?'<button class="bigbtn alt" id="ls">Gleich zu den Fragen</button>':''}</div></section>`;
+ if(sl.init)sl.init();
+ if($('#lb'))$('#lb').onclick=()=>learn(k,i-1);if($('#ln'))$('#ln').onclick=()=>learn(k,i+1);
+ const start=()=>{S.learned[k]=1;save();quiz(k,t.n,t.quiz())};if($('#lq'))$('#lq').onclick=start;if($('#ls'))$('#ls').onclick=start;
+}
+
+/* ================= Quiz ================= */
+function quiz(key,title,qs){let i=0,ok=0;const res=[];
+ const show=()=>{window.scrollTo(0,0);const q=qs[i];
+  let body='';
+  if(q.t==='mc')body=(q.keep?q.o:shuffle(q.o)).map(o=>`<button class="opt">${esc(o)}</button>`).join('');
+  else if(q.t==='type')body=`<input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="auf Englisch …"><div class="row" style="margin-top:10px"><button class="bigbtn" id="chk">Prüfen</button></div>`;
+  else body=`<div class="chips ans" id="ans"></div><div class="chips" id="pool">${shuffle(q.w.map((w,j)=>[w,j])).map(([w,j])=>`<button class="chip" data-j="${j}">${esc(w)}</button>`).join('')}</div><button class="bigbtn" id="chk">Prüfen</button>`;
+  app.innerHTML=`<section class="card"><span class="kind">${esc(q.k)}</span> <span class="muted">${title} · ${i+1}/${qs.length}</span><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  ${q.av||''}${q.audio?'<button class="bigbtn alt full" id="play">▶ Gespräch anhören</button>':''}<div class="prompt">${q.p} ${q.sayP?sayBtn(q.sayP):''}</div>${body}<div id="fb"></div></section>`;
+  const done=(right,given)=>{
+   if(right){ok++;S.pts+=10;setScore();dunk()}
+   if(q.voc){S.vk[q.voc]=right?Math.min(3,(S.vk[q.voc]||0)+1):0}
+   res.push({q,right,given});
+   const w=S.wrong.findIndex(x=>x.id===q.id);if(right&&w>=0&&key==='wrong')S.wrong.splice(w,1);if(!right&&w<0)S.wrong.push(q);save();
+   const corr=q.t==='mc'?q.a:q.t==='type'?q.show:q.a;
+   $('#fb').innerHTML=`<div class="fb ${right?'ok':'bad'}"><b class="big">${right?'✅ Treffer!':'❌ Daneben.'}</b>${right?'':` Richtig ist:`}<br><b style="font-size:19px">${esc(corr)}</b> ${sayBtn(q.sayA||corr)}${q.tip?`<br>${q.tip}`:''}${!right&&q.t==='type'&&given&&close(norm(given),norm(q.show))?'<br><i>Fast! Nur ein Buchstabe falsch – schau genau hin.</i>':''}</div>
+   <button class="bigbtn full" id="nx" style="margin-top:12px">${i<qs.length-1?'Weiter':'Ergebnis'}</button>`;
+   $('#nx').onclick=()=>{i++;i<qs.length?show():result(key,title,ok,qs.length,res)};$('#nx').focus();
+  };
+  if(q.audio){$('#play').onclick=()=>playDialog(q.audio)}
+  if(q.t==='mc')app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if($('#nx'))return;const r=b.textContent===q.a;b.classList.add(r?'ok':'bad');if(!r)app.querySelectorAll('.opt').forEach(x=>{if(x.textContent===q.a)x.classList.add('ok')});app.querySelectorAll('.opt').forEach(x=>x.disabled=true);done(r,b.textContent)});
+  else if(q.t==='type'){const inp=$('#inp');inp.focus();const go=()=>{if($('#nx')||!inp.value.trim())return;inp.disabled=true;$('#chk').remove();done(q.a.map(norm).includes(norm(inp.value)),inp.value)};$('#chk').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
+  else{const ans=$('#ans'),pool=$('#pool');app.querySelectorAll('#pool .chip').forEach(c=>c.onclick=()=>{if($('#nx'))return;(c.parentNode===pool?ans:pool).append(c)});
+   $('#chk').onclick=()=>{if($('#nx'))return;const g=[...ans.children].map(c=>c.textContent).join(' ');if(!g){return}$('#chk').remove();done(norm(g)===norm(q.a),g)}}
+ };show()}
+function close(a,b){if(Math.abs(a.length-b.length)>1||b.length<4)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{d++;if(d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}return d+(a.length-i)+(b.length-j)<=1}
+function dunk(){const h=$('#hoop');h.innerHTML='<span>🏀</span>';h.hidden=false;setTimeout(()=>h.hidden=true,900)}
+
+/* ================= Ergebnis + Nachricht ================= */
+function result(key,title,ok,n,res){window.scrollTo(0,0);const pct=ok/n;const st=pct>=.9?5:pct>=.75?4:pct>=.6?3:pct>=.4?2:1;
+ if(key!=='wrong'&&(!S.best[key]||st>S.best[key]))S.best[key]=st;S.pts+=st*5;save();setScore();
+ const bad=res.filter(r=>!r.right),good=res.filter(r=>r.right);
+ const byK={};res.forEach(r=>{const k=r.q.k;byK[k]=byK[k]||[0,0];byK[k][1]++;if(r.right)byK[k][0]++});
+ const strong=Object.entries(byK).filter(([k,v])=>v[0]/v[1]>=.75).map(([k])=>k),weak=Object.entries(byK).filter(([k,v])=>v[0]/v[1]<.75).map(([k])=>k);
+ const plain=s=>String(s).replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
+ const msg=`${S.name}: ${title}\n${ok}/${n} richtig (${stars(st)})\n`+(strong.length?`✅ Klappt gut: ${strong.join(', ')}\n`:'')+(weak.length?`⚠️ Hakt noch: ${weak.join(', ')}\n`:'')+(bad.length?`\nFehler:\n`+bad.slice(0,8).map(r=>`• ${plain(r.q.p).slice(0,70)} → ${r.q.t==='type'?r.q.show:r.q.a}${r.given?` (sie: ${String(r.given).slice(0,40)})`:''}`).join('\n'):'\nKeine Fehler! 🎉');
+ app.innerHTML=`<section class="card" style="text-align:center"><h2>${title}</h2><div class="stars">${stars(st)}</div><p style="font-size:22px;font-weight:800">${ok} von ${n} richtig</p>
+ <p>${st>=4?'Wahnsinn, das sitzt! 🔥':st>=3?'Gut gemacht – ein paar Würfe gingen daneben.':'Weiter üben – jeder Profi hat mal klein angefangen! 💪'}</p>
+ ${bad.length?`<div style="text-align:left"><h3>Das üben wir nochmal:</h3><ul class="list">${bad.map(r=>`<li>${plain(r.q.p)} → <b>${esc(r.q.t==='type'?r.q.show:r.q.a)}</b></li>`).join('')}</ul></div>`:''}
+ <p class="muted" id="nt">Nachricht an Papa wird gesendet …</p>
+ <div class="row" style="justify-content:center">${T[key]?`<button class="bigbtn alt" id="again">Nochmal</button>`:''}<button class="bigbtn" id="menu">Zum Menü</button></div></section>`;
+ if(st>=4)confetti();
+ $('#menu').onclick=()=>home();if($('#again'))$('#again').onclick=()=>quiz(key,title,T[key].quiz());
+ notify(`🏀 English: ${title} ${stars(st)}`,msg).then(r=>{$('#nt').textContent=r?'Nachricht an Papa gesendet.':'Nachricht wird beim nächsten Mal mit Internet gesendet.'});
+}
+async function sendNtfy(p){const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(p)});if(!r.ok)throw 0}
+async function notify(title,message){if(!S.topic)return false;const p={topic:S.topic,title,message,tags:['basketball','gb'],priority:3};
+ try{await sendNtfy(p);flush();return true}catch(e){S.pending.push(p);S.pending=S.pending.slice(-10);save();return false}}
+async function flush(){for(const p of S.pending.slice()){try{await sendNtfy(p);S.pending.shift();save()}catch(e){break}}}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60';document.body.append(c);
+ const w=c.width=innerWidth,h=c.height=innerHeight,x=c.getContext('2d');const ps=[...Array(120)].map(()=>({x:Math.random()*w,y:-20-Math.random()*h*.5,v:2+Math.random()*4,r:4+Math.random()*6,c:['#ff7a1a','#16a34a','#1e88e5','#8b3fe0','#e53935','#ffd166'][Math.floor(Math.random()*6)],a:Math.random()*6}));let f=0;
+ const go=()=>{x.clearRect(0,0,w,h);ps.forEach(p=>{p.y+=p.v;p.a+=.1;x.fillStyle=p.c;x.beginPath();x.ellipse(p.x+Math.sin(p.a)*8,p.y,p.r,p.r*.6,p.a,0,7);x.fill()});if(++f<160)requestAnimationFrame(go);else c.remove()};go()}
+
+function listenIntro(){window.scrollTo(0,0);
+ app.innerHTML=`<section class="card"><span class="kind">Hören · wie WB 2.1</span><h2 style="margin-top:8px">🎧 Im Flur</h2>
+ <p>Zwei Kinder unterhalten sich im Schulflur über andere Kinder. Hör genau hin:</p>
+ <ul class="list"><li><b>Haare:</b> long / short · straight / curly · blond / brown / black / red</li><li><b>Brille & Zahnspange:</b> glasses · braces</li><li><b>Kleidung:</b> She’s wearing a red jacket.</li><li><b>Charakter:</b> shy · confident · reliable · hard-working</li></ul>
+ <div class="note">Tipp wie in der Arbeit: Lies erst die Frage, dann hör zu. Du darfst das Gespräch mehrmals anhören.</div>
+ ${avRow(PEOPLE)}<p class="muted">Kannst du die Figuren schon beschreiben? <i>A has long, straight, blond hair …</i></p>
+ <button class="bigbtn full" id="lgo">Los geht’s! 🏀</button></section>`;
+ $('#lgo').onclick=()=>quiz('listen','Hören: Im Flur',listenRound(3))}
+
+/* ================= Schreibwerkstatt ================= */
+const TASKS={robo:{n:'RoboGull (TB S. 62, ex. 5)',he:true,notes:`<table><tr><td>name:</td><td>RoboGull</td></tr><tr><td>born:</td><td>Brighton, 2023</td></tr><tr><td>story:</td><td>was hungry · ate a phone · …</td></tr><tr><td>description:</td><td>four feet · …</td></tr><tr><td>superpowers:</td><td>play music with feet · …</td></tr></table><p class="muted">Schau dir auch das Bild im Buch an und ergänze eigene Ideen (…).</p>`,
+ model:'His name is RoboGull. He was born in Brighton in 2023. He became a superhero when he was very hungry and ate a phone. He has four feet: two seagull feet and two robot feet. His eyes are big and round. He wears a black cape. He can play music with his feet and he can fly very fast.'},
+ me:{n:'Ich als Superheld (TB S. 53, ex. 3b)',he:false,notes:`<ul class="list"><li>What’s your superhero name? <i>My name is … / I’m … / … here!</i></li><li>Your story (simple past): <i>I was born in … I became a superhero when …</i></li><li>Looks & clothes: <i>I wear … / I have … / I’m …</i></li><li>Superpower: <i>I can …</i></li></ul>`,
+ model:'I’m BasketGirl! I was born in Meppen in 2014. I became a superhero when a magic basketball hit my head. I have very long arms and orange eyes. I wear an orange cape, black trousers and a silver helmet. I can jump very high and I can throw a ball from far away.'}};
+TASKS.look={n:'Write about yourself (WB 2.1, ex. 4)',he:false,look:true,notes:`<p>Schreib <b>mindestens vier Sätze</b> über dich: Haare, Augen, Größe, Brille/Zahnspange, Kleidung, Charakter.</p><ul class="list"><li><i>I have long / short, straight / curly, … hair.</i></li><li><i>I have blue / brown / green eyes.</i></li><li><i>I’m tall / short. I wear glasses / braces.</i></li><li><i>Today I’m wearing … · I’m friendly / shy / confident …</i></li></ul>`,
+ model:'I have long, straight, brown hair and green eyes. I’m quite tall. I wear glasses. Today I’m wearing a black hoodie and blue jeans. I’m friendly and hard-working, but sometimes a bit shy.'};
+let wTask='robo';
+function analyse(txt,he,look){const t=' '+txt+' ';const L=t.toLowerCase();const H=[];
+ const nSent=(txt.match(/[.!?](\s|$)/g)||[]).length;
+ const checks=look?[
+  ['Mindestens 4 Sätze ('+nSent+')',nSent>=4],
+  ['Haare (I have … hair)',/\bhair\b/i.test(t)],
+  ['Augen (… eyes)',/\beyes\b/i.test(t)],
+  ['Größe oder Charakter (I’m tall / shy …)',/\bi'?m\b|\bi am\b|\bi’m\b/i.test(t)],
+  ['Brille, Zahnspange oder Kleidung (I wear / I’m wearing …)',/\bwear/i.test(t)]]:[
+  ['Name',/\bname\b|\bi'?m\b|\bi am\b|here!|robogull/i.test(t)],
+  ['Geboren (was born in …)',/\bwas born\b/i.test(t)],
+  ['Geschichte im past (became … when …)',/\bbecame\b/i.test(t)&&/\bwhen\b/i.test(t)],
+  ['Aussehen ('+(he?'has / is / his … are':'I have / I’m')+')',he?/\b(he|she|robogull) (has|is)\b|\b(his|her) \w+ (is|are)\b/i.test(t):/\bi (have|am)\b|\bi'm\b|\bmy \w+ (is|are)\b/i.test(t)],
+  ['Kleidung ('+(he?'wears / is wearing':'I wear / I’m wearing')+')',/\bwears?\b|\bwearing\b/i.test(t)],
+  ['Superkraft (can …)',/\bcan\b/i.test(t)]];
+ if(he&&/\b(he|she|robogull) (have|wear|play|eat|fly|look)\b/i.test(t))H.push(['he / she / RoboGull + Verb','Nach <b>he/she</b> braucht das Verb ein <b>-s</b> (has, wears …). Such die Stelle!']);
+ if(!he&&/\bi (has|is|wears)\b/i.test(t))H.push(['I + Verb','Nach <b>I</b> kommt <b>have / am / wear</b> – ohne -s.']);
+ if(he&&/\bI\b/.test(t))H.push(['I im RoboGull-Text','Du schreibst <b>über</b> RoboGull – also <b>he / his</b>, nicht I / my.']);
+ if(/\b(is|am|are) born\b/i.test(t)||/\bi born\b|\bhe born\b|\bborned\b/i.test(t))H.push(['born','„geboren“ heißt im Text immer <b>was born</b>.']);
+ if(/\bwill\b/i.test(t))H.push(['will','Die Geschichte ist vorbei → <b>simple past</b>, kein „will“.']);
+ if(/\bdid \w+(ed|went|came|ate|had|became)\b/i.test(t))H.push(['did + …','Nach <b>did</b> kommt die Grundform.']);
+ if(/\b(becomed|eated|goed|haved|falled|fighted|spended|leaved)\b/i.test(t))H.push(['unregelmäßiges Verb','Ein unregelmäßiges Verb hat ein falsches -ed. Schau in der Verben-Liste nach.']);
+ if(/\b(becomes|eats) a superhero\b|\bhe (eat|eats) a phone\b|\bwhen he is hungry\b/i.test(t))H.push(['Geschichte','Was <b>früher</b> passiert ist, steht im <b>simple past</b> (became, ate, was).']);
+ if(/\bhairs\b/i.test(t))H.push(['hair','<b>hair</b> (Kopfhaar) hat kein -s.']);
+ if(/\bhair are\b/i.test(t))H.push(['hair','<b>hair</b> ist Einzahl → <b>hair is</b>.']);
+ if(/\b(glasses|braces) is\b|\ba (glasses|braces)\b/i.test(t))H.push(['glasses / braces','glasses und braces sind Plural – ohne „a“, mit <b>are</b>.']);
+ if(/\bi'?m big\b|\bi am big\b/i.test(t))H.push(['groß','Für eine Person: <b>tall</b> (big klingt nach „dick“).']);
+ if(/\btrousers is\b|\bpolice is\b|\beyes is\b|\bfeet is\b/i.test(t))H.push(['Plural','trousers / police / eyes / feet sind Plural → <b>are</b>.']);
+ if(/\bcans\b|\bcan (plays|swims|flies|jumps|runs|climbs|skates|hears|fights)\b/i.test(t))H.push(['can','Nach <b>can</b> kommt die Grundform ohne -s.']);
+ if(/\bfoots\b|\bfeets\b/i.test(t))H.push(['foot','Plural von foot ist <b>feet</b>.']);
+ if(/(^|[.!?]\s+)[a-z]/.test(txt.trim()))H.push(['Satzanfang','Bei dir fängt ein Satz <b>klein</b> an. Satzanfänge schreibt man groß.']);
+ if(/(^|\s)i(\s|'|’)/.test(txt))H.push(['i','<b>I</b> (ich) schreibt man im Englischen immer groß.']);
+ if(txt.trim()&&!/[.!?]$/.test(txt.trim()))H.push(['Satzzeichen','Am Ende fehlt ein Punkt.']);
+ if(/\ba (orange|ear|eye|arm|old|amazing|apple)\b/i.test(t))H.push(['a / an','Vor einem Vokal-Laut steht <b>an</b> (an orange cape, an ear).']);
+ return{checks,H:H.slice(0,5)}}
+function writer(){window.scrollTo(0,0);const tk=TASKS[wTask];
+ app.innerHTML=`<section class="card"><h2>✍️ Schreibwerkstatt</h2>
+ <div class="toggle"><button data-w="robo" class="${wTask==='robo'?'on':''}">RoboGull</button><button data-w="me" class="${wTask==='me'?'on':''}">Superheld</button><button data-w="look" class="${wTask==='look'?'on':''}">Ich selbst</button></div>
+ <p><b>${tk.n}</b></p>${tk.notes}
+ <textarea id="wt" placeholder="Schreib hier deinen Text auf Englisch …">${esc(S.text[wTask]||'')}</textarea>
+ <p class="muted" id="wc"></p>
+ <div class="row"><button class="bigbtn" id="wchk">Text prüfen</button><button class="bigbtn alt" id="wsend">An Papa schicken</button><button class="bigbtn alt" id="wcopy">Kopieren (KI-Schreibcheck)</button></div>
+ <div id="wres"></div></section>`;
+ const ta=$('#wt');const cnt=()=>{const w=ta.value.trim().split(/\s+/).filter(Boolean).length;$('#wc').textContent=`${w} Wörter · gespeichert`};cnt();
+ ta.oninput=()=>{S.text[wTask]=ta.value;save();cnt()};
+ app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{wTask=b.dataset.w;writer()});
+ $('#wchk').onclick=()=>{const v=ta.value.trim();if(v.split(/\s+/).length<8){$('#wres').innerHTML='<div class="fb bad">Schreib zuerst ein paar Sätze (mindestens 8 Wörter).</div>';return}
+  const {checks,H}=analyse(v,tk.he,tk.look);const all=checks.every(c=>c[1]);if(all&&!H.length){S.pts+=30;setScore();save();confetti()}
+  $('#wres').innerHTML=`<div class="fb ${all&&!H.length?'ok':'bad'}"><b class="big">Hast du an alles gedacht?</b><ul class="list check">${checks.map(c=>`<li>${c[1]?'✅':'⬜'} ${c[0]}</li>`).join('')}</ul>
+  ${H.length?`<b class="big">Schau nochmal hin (${H.length}):</b><ul class="list">${H.map(h=>`<li><b>${h[0]}:</b> ${h[1]}</li>`).join('')}</ul><p class="muted">Ich verrate dir die Lösung nicht – verbessere selbst und prüfe nochmal!</p>`:'<p><b>Ich finde keine typischen Fehler. 🔥</b> Lies trotzdem nochmal jedes Wort genau.</p>'}
+  <p class="muted">Der Check findet nicht jeden Fehler. Für eine genaue Rückmeldung: Text kopieren und mit dem KI-Schreibcheck deiner Lehrerin prüfen.</p></div>
+  <button class="bigbtn alt full" id="wmod" style="margin-top:10px">Beispieltext zeigen (erst nach deinem eigenen!)</button><div id="wm"></div>`;
+  $('#wmod').onclick=()=>{$('#wm').innerHTML=`<div class="note">${tk.model} ${sayBtn(tk.model)}</div>`}};
+ $('#wsend').onclick=async()=>{const v=ta.value.trim();if(!v)return;const r=await notify(`✍️ English: ${S.name}s Text (${wTask==='robo'?'RoboGull':'Superheld'})`,v);$('#wres').innerHTML=`<div class="fb ok">${r?'Text an Papa geschickt.':'Wird beim nächsten Mal mit Internet geschickt.'}</div>`};
+ $('#wcopy').onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);$('#wres').innerHTML='<div class="fb ok">Kopiert! Jetzt im KI-Schreibcheck einfügen.</div>'}catch(e){ta.select();$('#wres').innerHTML='<div class="fb bad">Text ist markiert – bitte selbst kopieren.</div>'}};
+}
+
+/* ================= Vokabel-Liste ================= */
+function vocList(){window.scrollTo(0,0);const g={};VOC.forEach(v=>(g[v[3]]=g[v[3]]||[]).push(v));
+ app.innerHTML=`<section class="card"><h2>📚 Alle Wörter Unit 2</h2><p class="muted">✓ = sitzt (2× richtig). Tippe 🔊 zum Anhören.</p>${Object.entries(g).map(([k,a])=>`<h3>${k}</h3><table>${a.map(v=>`<tr><td>${(S.vk[v[0]]||0)>=2?'✓':''}</td><td><b>${esc(v[0])}</b><br><span class="muted">${esc(v[2])}</span></td><td>${esc(v[1])}</td><td>${sayBtn(vBase(v))}</td></tr>`).join('')}</table>`).join('')}
+ <button class="bigbtn full" id="vgo" style="margin-top:12px">Vokabel-Runde starten</button></section>`;
+ $('#vgo').onclick=()=>quiz('voc',T.voc.n,vocabRound(12))}
+
+/* ================= Eltern ================= */
+function eltern(){window.scrollTo(0,0);
+ app.innerHTML=`<section class="card"><h2>Eltern-Bereich</h2>
+ <label>Name des Kindes</label><input id="sn" value="${esc(S.name)}">
+ <label style="display:block;margin-top:10px">Datum der Englisch-Arbeit</label><input id="sd" type="date" value="${esc(S.date)}">
+ <label style="display:block;margin-top:10px">ntfy-Thema für die Nachrichten</label><input id="stp" value="${esc(S.topic)}" autocapitalize="off" spellcheck="false">
+ <p class="muted">Nach jeder Runde geht eine Zusammenfassung an dieses Thema (wie beim 1×1 Champion).</p>
+ <div class="row"><button class="bigbtn" id="ssave">Speichern</button><button class="bigbtn alt" id="stest">Test senden</button></div><p id="sres" class="muted"></p>
+ <h3>Stand</h3><ul class="list">${ORDER.map(k=>`<li>${T[k].n}: ${S.best[k]?stars(S.best[k]):'noch nicht gespielt'}</li>`).join('')}<li>Probearbeit: ${S.best.mix?stars(S.best.mix):'noch nicht gespielt'}</li><li>Vokabeln sicher: ${VOC.filter(v=>(S.vk[v[0]]||0)>=2).length}/${VOC.length} · offene Fehler: ${S.wrong.length} · Warteschlange: ${S.pending.length}</li></ul>
+ <button class="bigbtn alt" id="sreset">Fortschritt zurücksetzen</button></section>`;
+ const sv=()=>{S.name=$('#sn').value.trim()||'Champion';S.topic=$('#stp').value.trim();S.date=$('#sd').value;save();countdown()};
+ $('#ssave').onclick=()=>{sv();$('#sres').textContent='Gespeichert.'};
+ $('#stest').onclick=async()=>{sv();$('#sres').textContent='Sende …';try{await sendNtfy({topic:S.topic,title:'🏀 English-Finale: Test ✅',message:`Test von ${S.name}s Englisch-App.`});$('#sres').textContent='Gesendet!'}catch(e){$('#sres').textContent='Senden klappt hier nicht (in der Claude-Vorschau blockiert – auf Cloudflare geht es).'}};
+ $('#sreset').onclick=()=>{if(confirm('Wirklich alles zurücksetzen?')){const k={name:S.name,topic:S.topic,date:S.date};S=Object.assign({},DEF,k,{best:{},learned:{},wrong:[],pending:[],vk:{},text:{robo:'',me:''}});save();home()}};
+}
+
+window.addEventListener('online',flush);flush();home();
+}
+</script>
+</body>
+</html>

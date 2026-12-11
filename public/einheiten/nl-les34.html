@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1f4b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nederlands-Finale</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ff7a1a'/%3E%3Cpath d='M2 20h36M20 2v36M7 7c7 6 7 20 0 26M33 7c-7 6-7 20 0 26' stroke='%231b1f4b' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22:%22Nederlands-Finale%22,%22short_name%22:%22Nederlands-Finale%22,%22display%22:%22standalone%22,%22start_url%22:%22.%22,%22background_color%22:%22%23fff6ec%22,%22theme_color%22:%22%231b1f4b%22%7D">
+<style>
+:root{--o:#ff7a1a;--n:#1b1f4b;--g:#16a34a;--r:#e53935;--b:#1e88e5;--p:#8b3fe0;--y:#ffd166;--bg:#fff6ec;--accent:#ff7a1a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--n);background:radial-gradient(circle at 50% 120%,#ffd9b3 0,transparent 60%),repeating-linear-gradient(90deg,#f7e3c9 0 38px,#f3dcbf 38px 76px);min-height:100vh}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--n);color:#fff;box-shadow:0 3px 10px #0004;border-bottom:4px solid var(--accent)}
+.logo{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font:800 18px system-ui;padding:0;cursor:pointer;text-align:left}
+.logo svg{animation:spin 6s linear infinite;flex:0 0 34px}@keyframes spin{to{transform:rotate(360deg)}}
+.score{margin-left:auto;background:var(--o);border-radius:99px;padding:4px 12px;font-weight:800;white-space:nowrap}.score:before{content:"🏀 "}
+.cd{font-size:12px;line-height:1.1;text-align:right;cursor:pointer;white-space:nowrap}.cd b{display:block;font-size:14px;color:var(--y)}
+main{max-width:640px;margin:0 auto;padding:14px 12px 80px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 0 #0001,0 8px 24px #0002;margin-bottom:14px;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+h1{font-size:26px;margin:4px 0 6px}h2{font-size:21px;margin:0 0 10px}h3{font-size:17px;margin:14px 0 6px}
+p{line-height:1.45}.muted{color:#666;font-size:14px}
+.q{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:18px;padding:14px;margin-bottom:10px;color:#fff;cursor:pointer;font:inherit;box-shadow:0 5px 0 #0003;transition:transform .1s}
+.q:active{transform:translateY(3px);box-shadow:0 2px 0 #0003}
+.q .nr{flex:0 0 46px;height:46px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-weight:900;font-size:18px}
+.q b{display:block;font-size:18px}.q small{opacity:.9}.q .st{margin-left:auto;font-size:15px;letter-spacing:1px;white-space:nowrap}
+.c1{background:linear-gradient(135deg,#1e88e5,#1565c0)}.c2{background:linear-gradient(135deg,#8b3fe0,#6a1fb8)}.c3{background:linear-gradient(135deg,#16a34a,#0f7a37)}.c4{background:linear-gradient(135deg,#e53935,#b71c1c)}.c5{background:linear-gradient(135deg,#ff7a1a,#e65c00)}.c6{background:linear-gradient(135deg,#1b1f4b,#3b3f7b)}.c7{background:linear-gradient(135deg,#00897b,#00695c)}.c8{background:linear-gradient(135deg,#c28a00,#9a6b00)}
+.bigbtn{display:inline-block;border:0;border-radius:14px;background:var(--o);color:#fff;font:800 17px system-ui;padding:13px 20px;cursor:pointer;box-shadow:0 4px 0 #b84f00;margin:4px 4px 4px 0;min-height:48px}
+.bigbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #b84f00}
+.bigbtn.alt{background:#eef0ff;color:var(--n);box-shadow:0 4px 0 #c9cdf0}.bigbtn.full{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.opt{display:block;width:100%;text-align:left;border:3px solid #e6e8f5;background:#fafbff;border-radius:14px;padding:13px 14px;font:600 17px system-ui;color:var(--n);margin-bottom:8px;cursor:pointer;min-height:50px}
+.opt.ok{border-color:var(--g);background:#e8f8ee}.opt.bad{border-color:var(--r);background:#fdecec;animation:shake .4s}
+.opts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opts2 .opt{text-align:center;font-size:20px}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+input[type=text],input:not([type]),input[type=date],textarea{width:100%;font:600 18px system-ui;padding:12px;border:3px solid #e0e3f3;border-radius:14px;color:var(--n);background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--b)}
+.prompt{font-size:20px;font-weight:700;margin:6px 0 14px;line-height:1.35}
+.kind{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;background:#eef0ff;border-radius:99px;padding:3px 10px;color:#3b3f7b}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--o);transition:width .4s}
+.fb{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.45;animation:pop .3s}
+.fb.ok{background:#e8f8ee;border:2px solid #9fdcb5}.fb.bad{background:#fff3e0;border:2px solid #ffc98e}.fb b.big{font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border-radius:14px;background:#f5f6fc;margin-bottom:10px}
+.chips.ans{background:#fff;border:3px dashed #c9cdf0}
+.chip{border:0;border-radius:12px;background:#fff;box-shadow:0 3px 0 #c9cdf0;padding:9px 13px;font:700 17px system-ui;color:var(--n);cursor:pointer}
+.chips.ans .chip{background:var(--b);color:#fff;box-shadow:0 3px 0 #0d5cab}
+.say{border:0;background:#eef0ff;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;vertical-align:middle;flex:0 0 38px}
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.flip{perspective:600px;height:100px;cursor:pointer;border:0;background:none;padding:0;font:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;text-align:center;padding:8px;font-weight:800;font-size:16px;line-height:1.25}
+.flip .f{background:var(--n);color:#fff}.flip .bk{background:var(--y);color:var(--n);transform:rotateY(180deg);font-size:14px}
+.blk{display:inline-block;border-radius:10px;padding:7px 11px;margin:3px;font-weight:800;font-size:17px;background:#eef0ff;animation:drop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{transform:translateY(-30px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.b-q{background:#d9ecff;color:#0d5cab}.b-o{background:#ffe0c2;color:#b84f00}.b-p{background:#e6dbff;color:#5b21b6}.b-v{background:#d8f5e2;color:#0f7a37}.b-r{background:#f0f0f0}.b-x{background:#fdecec;color:#b71c1c;text-decoration:line-through}
+.hl{background:var(--y);border-radius:6px;padding:0 4px;font-weight:800}
+.wrong{color:var(--r);text-decoration:line-through}.right{color:var(--g);font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #eee;padding:7px 5px;text-align:left;vertical-align:top}th{background:#f5f6fc}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:9px;height:9px;border-radius:50%;background:#ddd}.dots i.on{background:var(--o)}
+.stars{font-size:40px;color:var(--o);letter-spacing:4px;text-align:center}
+.list{padding-left:20px;line-height:1.6}.check li{list-style:none;margin-left:-20px}
+.toggle{display:inline-flex;flex-wrap:wrap;background:#eef0ff;border-radius:22px;padding:4px;margin-bottom:10px}.toggle button{border:0;background:none;border-radius:99px;padding:8px 14px;font:800 15px system-ui;color:var(--n);cursor:pointer}.toggle button.on{background:var(--o);color:#fff}
+.sent{font-size:18px;margin:8px 0;transition:all .3s}
+.hoop{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:70}.hoop span{font-size:90px;animation:dunk .9s ease-in forwards}
+@keyframes dunk{0%{transform:translate(-120px,120px) scale(.6)}50%{transform:translate(0,-80px) scale(1.1)}100%{transform:translate(0,40px) scale(.8);opacity:0}}
+.note{background:#fff8e1;border-left:5px solid var(--y);border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.5}
+.txt{background:#f5f6fc;border-radius:12px;padding:12px 14px;margin:6px 0 12px;line-height:1.6;font-size:16px}
+.steps .stp{display:flex;gap:10px;align-items:flex-start;margin:8px 0;animation:pop .3s}.steps{counter-reset:s}.steps .stp:before{counter-increment:s;content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:900}
+.srt{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #eee}.srt span{flex:1;font-weight:700;font-size:17px}
+.srt button{border:2px solid #dde0f3;background:#fafbff;border-radius:10px;padding:8px 10px;font:700 14px system-ui;color:var(--n);cursor:pointer;min-width:84px}
+.srt button.on{background:var(--b);color:#fff;border-color:var(--b)}.srt button.ok{background:var(--g);color:#fff;border-color:var(--g)}.srt button.bad{background:var(--r);color:#fff;border-color:var(--r)}
+.fig{display:block;margin:0 auto 10px;max-width:100%}
+.mk{background:#fdecec;color:#b71c1c;border-radius:5px;padding:0 3px;font-weight:800}
+.tap{cursor:pointer}
+.lite *{animation:none!important;transition:none!important;box-shadow:none!important}.lite body,body.lite{background:#fbeedd}
+.opt:focus-visible,.bigbtn:focus-visible,.q:focus-visible,.chip:focus-visible{outline:4px solid var(--b);outline-offset:2px}
+.kh{font-size:12px;color:#888;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <button class="logo" id="home" aria-label="Zum Hauptmenü">
+   <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ff7a1a"/><path d="M2 20h36M20 2v36M7 7c7 6 7 20 0 26M33 7c-7 6-7 20 0 26" stroke="#1b1f4b" stroke-width="2" fill="none"/></svg>
+   <span>Nederlands-Finale</span>
+  </button>
+  <div class="score" id="score">0</div>
+  <div class="cd" id="cd"></div>
+</header>
+<main id="app"></main>
+<div class="hoop" id="hoop" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s);const app=$('#app');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[„“"«»]/g,'').replace(/[.!?,;:]+/g,' ').replace(/\s+/g,' ').trim();
+const plain=s=>String(s).replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ');
+let S;
+const flipCards=arr=>`<div class="flipgrid">${arr.map(([a,b])=>`<button class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f">${a}</div><div class="bk">${b}</div></div></button>`).join('')}</div><p class="muted">Tippe auf eine Karte zum Umdrehen.</p>`;
+/* ======= Fach-Daten ======= */
+const FIG={};
+const C={key:'nederlands-finale-les34',app:'Nederlands-Finale',short:'Niederländisch',tag:'netherlands',lang:'nl-NL',date:'2026-12-07',ph:'auf Niederländisch …',
+ labels:[['1','1. Viertel'],['2','2. Viertel'],['3','3. Viertel'],['4','4. Viertel'],['5','Verlängerung'],['6','Verlängerung'],['OT','Overtime']],
+ mixSub:'25 gemischte Aufgaben wie in der Arbeit',
+ normT:w=>({je:'jij',we:'wij',ze:'zij',kun:'kan',kunt:'kan'}[w]||w),
+ intro:()=>`<p>Niederländisch-Arbeit <b>Les 3 + Les 4 – Op school</b>. Spiel die Viertel der Reihe nach. Bei jeder Aufgabe kannst du mit 🔊 hören, wie man es ausspricht.</p>`,
+ plan:d=>d===null||d<0?'':`<b>📅 Dein Spielplan</b><ul class="list"><li><b>Samstag:</b> 1. bis 3. Viertel</li><li><b>Sonntag:</b> 4. Viertel bis Overtime + Probearbeit</li><li><b>Montag früh:</b> Fehler-Training + 1 Vokabel-Runde</li></ul>`};
+
+/* ===== Vokabeln: [nl, de, Tipp, Gruppe, extra, schwer] ===== */
+const VOC=[
+['op school','in der Schule','Ineke is op school.','Les 3'],
+['vanmiddag','heute Nachmittag','Tot vanmiddag! = Bis heute Nachmittag!','Les 3'],
+['dank u wel','vielen Dank','zu Freunden: dank je wel','Les 3',['dank je wel']],
+['weer','wieder','Ik haal jullie weer op.','Les 3'],
+['het schoolplein','der Schulhof','<b>HET</b> schoolplein – nicht de!','Les 3',0,1],
+['de bel gaat','es klingelt, es schellt','De bel gaat! Wij moeten naar het lokaal.','Les 3'],
+['het lokaal','das Klassenzimmer','in het lokaal = im Klassenzimmer','Les 3',['de klas']],
+['werken','arbeiten','Moeder werkt in Lingen.','Les 3'],
+['tot ziens','auf Wiedersehen','Tot ziens, meisjes!','Les 3'],
+['het potlood','der Bleistift','<b>HET</b> potlood','Les 3'],
+['het schetsboek','das Zeichenheft','sch-e-ts-boek (nicht „schrijfboek“)','Les 3',0,1],
+['de liniaal','das Lineal','li-ni-aal – <b>DE</b> liniaal (im Deutschen „das“!)','Les 3',0,1],
+['de leraar','der Lehrer','le-raar','Les 3'],
+['de klas','die Klasse','in de klas = im Klassenzimmer','Les 3'],
+['iedereen','jeder','ie-der-<b>EEN</b> – am Ende zwei e!','Les 3',0,1],
+['de leerling','der Schüler','Mehrzahl: de leerlingen','Les 3'],
+['de leerlingen','die Schüler','leer-lin-gen (mit l und n!)','Les 3',0,1],
+['maar','aber, sondern','geen liniaal, maar een potlood','Les 3'],
+['de tas','die Tasche','Het zit in de tas.','Text Les 3',['de schooltas']],
+['het tekenlokaal','der Zeichenraum','tekenen = zeichnen','Text Les 3'],
+['de schuur','der Schuppen','De fietsen staan in de schuur.','Text Les 3'],
+['het meisje','das Mädchen','Mehrzahl: de meisjes','Text Les 3'],
+['de moeder','die Mutter','Wacht moeder in de auto?','Text Les 3'],
+['op tijd','pünktlich, rechtzeitig','Wij zijn nog op tijd.','Text Les 3'],
+['te laat','zu spät','Ik ben niet te laat.','Text Les 3'],
+['vandaag','heute','Vandaag werken wij met een liniaal.','Text Les 3'],
+['wachten op','warten auf','De leraar wacht op de leerlingen.','Text Les 3'],
+['brengen','bringen','Moeder brengt de meisjes naar school.','Text Les 3'],
+['schiet op!','beeil dich!','Schiet op, Ineke!','Text Les 3'],
+['de fiets','das Fahrrad','fietsen = Rad fahren','Text Les 3'],
+['kijk eens','schau mal','Kijk eens, een nieuwe jongen!','Les 4'],
+['de jongen','der Junge','Mehrzahl: de jongens','Les 4'],
+['die jongen','jener Junge','<b>die</b> = jener/jene (Falle!)','Les 4'],
+['kennen','kennen','Ken jij die jongen?','Les 4'],
+['hem','ihn','Ik ken hem niet.','Les 4'],
+['zeker','sicher(lich)','zek-e<b>r</b> – mit r am Ende!','Les 4',0,1],
+['nieuw','neu','De jongen is nieuw. – de nieuwe jongen','Les 4'],
+['heten','heißen','Hoe heet hij? – Hij heet Wim.','Les 4'],
+['wonen','wohnen','Ik woon in Meppen.','Les 4'],
+['niet ver van school','unweit der Schule','Wim woont niet ver van school.','Les 4'],
+['de vader','der Vater','Zijn vader heeft een baan.','Les 4'],
+['de baan','die Arbeitsstelle','een nieuwe baan','Les 4'],
+['daarom','deshalb, darum','Daarom eet hij thuis.','Les 4'],
+['eten','essen','ik eet – wij eten','Les 4'],
+['thuis','zu Hause','Hij eet thuis.','Les 4'],
+['tussen de middag','in der Mittagspause','Tussen de middag eet ik een boterham.','Les 4'],
+['de boterham','das Butterbrot','<b>DE</b> boterham','Les 4'],
+['de naam','der Name','Wat is jouw naam?','Les 4'],
+['in de buurt','in der Nähe','Hij woont in de buurt.','Les 4'],
+['gaan','gehen','ik ga – hij gaat – wij gaan','Les 4'],
+['te ver weg','zu weit weg','School is te ver weg.','Les 4'],
+['blijven','bleiben','Ik blijf op school.','Les 4'],
+['’s morgens','morgens','mit Apostroph: ’s morgens','Tageszeiten'],
+['’s middags','mittags','’s middags om vier uur','Tageszeiten'],
+['’s avonds','abends','’s avonds eet ik thuis','Tageszeiten'],
+['’s nachts','nachts','’s nachts slaap ik','Tageszeiten'],
+['vanmorgen','heute Morgen','van + morgen zusammen','Tageszeiten'],
+['vanavond','heute Abend','zusammen geschrieben','Tageszeiten',['van avond']],
+['vannacht','heute Nacht','zwei n!','Tageszeiten'],
+['de ochtend','der Morgen, Vormittag','goedemorgen','Tageszeiten'],
+['de middag','der Mittag, Nachmittag','tussen de middag','Tageszeiten'],
+['de avond','der Abend','goedenavond','Tageszeiten'],
+['goedemorgen','guten Morgen','So grüßt man morgens.','Tageszeiten'],
+['goedenavond','guten Abend','','Tageszeiten'],
+['wie','wer','Falle! <b>wie = wer</b>','Fragewörter',0,1],
+['wat','was','<b>wat</b> mit einem a','Fragewörter',0,1],
+['waar','wo','<b>waar</b> mit zwei a','Fragewörter',0,1],
+['hoe','wie','Falle! <b>hoe = wie</b>','Fragewörter',0,1],
+['hoe laat','wie spät, um wie viel Uhr','Hoe laat begint de les?','Fragewörter'],
+['de regering','die Regierung','De regering is in Den Haag.','Den Haag & Amsterdam'],
+['de hoofdstad','die Hauptstadt','Amsterdam is de hoofdstad.','Den Haag & Amsterdam'],
+['de koning','der König','De koning woont in Den Haag.','Den Haag & Amsterdam'],
+['de stad','die Stadt','een oude stad','Den Haag & Amsterdam'],
+['de gracht','die Gracht (Kanal)','veel grachten','Den Haag & Amsterdam'],
+['mooi','schön','die mooie stad','Den Haag & Amsterdam'],
+['oud','alt','een oude stad','Den Haag & Amsterdam'],
+];
+const isNoun=v=>/^(de|het) \S+$/.test(v[0]);
+const vAcc=v=>[v[0],...(v[4]||[])].map(norm);
+function vocabQ(v,mode){const id='v:'+v[0];
+ if(mode==='type'){const n=isNoun(v);return{id,k:'Vokabel',t:'type',p:`Was heißt <b>„${esc(v[1])}“</b> auf Niederländisch?${n?' <span class="muted">(mit de/het)</span>':''}`,a:vAcc(v),show:v[0],tip:v[2],voc:v[0],noun:n?v[0].split(' ')[1]:null}}
+ const others=pick(VOC.filter(x=>x!==v&&x[1]!==v[1]),3).map(x=>x[1]);
+ return{id,k:'Vokabel',t:'mc',p:`Was bedeutet <b>${esc(v[0])}</b>?`,sayP:v[0],o:shuffle([v[1],...others]),a:v[1],tip:v[2],voc:v[0]}}
+function vocabRound(n,pool){const lv=w=>(S.vk[w[0]]||0)-(w[5]?0.5:0);
+ const p=shuffle(pool||VOC).sort((a,b)=>lv(a)-lv(b)).slice(0,n);return shuffle(p).map((v,i)=>vocabQ(v,i%5<3?'type':'mc'))}
+
+/* ===== de / het ===== */
+const DH=[...VOC.filter(isNoun).filter(v=>v[0]!=='de leerlingen').map(v=>v[0].split(' ').reverse()),
+ ['meisjes','de'],['leerlingen','de'],['fietsen','de'],['school','de'],['tijd','de'],['buurt','de'],['auto','de'],['boek','het'],['uur','het'],['jongens','de']];
+const dhWhy=(w,a)=>/s$|en$/.test(w)&&['meisjes','leerlingen','fietsen','jongens'].includes(w)?'Mehrzahl → immer <b>de</b>':/je$/.test(w)?'Verkleinerung auf <b>-je</b> → immer <b>het</b>':a==='het'?'<b>het</b>-Wort – steht auf der het-Liste':'<b>de</b>-Wort (die meisten Wörter sind de)';
+const dhQ=([w,a])=>({id:'dh:'+w,k:'de / het',t:'mc',keep:1,p:`___ ${esc(w)}`,sayP:a+' '+w,o:['de','het'],a,tip:dhWhy(w,a)+(w==='liniaal'?'<br>Falle: <b>de</b> liniaal, obwohl „<i>das</i> Lineal“!':w==='schoolplein'?'<br>Falle: <b>het</b> schoolplein, obwohl „<i>der</i> Schulhof“!':''),sayA:a+' '+w});
+const DHS=[
+['Ik heb ___ schetsboek in mijn tas.','een',['een','en','de','het'],'ein Zeichenheft → <b>een</b>'],
+['Joke heeft een potlood ___ een liniaal.','en',['en','een'],'<b>en</b> = und · <b>een</b> = ein/eine'],
+['___ leraar is al in ___ klas.','De … de',['De … de','Het … het','De … het','Het … de'],'de leraar, de klas'],
+['___ meisje is vandaag niet op de fiets.','Het',['Het','De'],'-je → <b>het</b> meisje'],
+['___ meisjes spelen op ___ schoolplein.','De … het',['De … het','De … de','Het … het','Het … de'],'Mehrzahl → de meisjes; <b>het</b> schoolplein'],
+['___ fietsen staan in ___ schuur.','De … de',['De … de','Het … de','De … het'],'Mehrzahl → de fietsen; de schuur'],
+['De school heeft ___ tekenlokaal.','een',['een','en','de'],'ein Zeichenraum → <b>een</b> (für de und het gleich)'],
+['Wacht ___ moeder in ___ auto?','de … de',['de … de','het … de','de … het'],'de moeder, de auto'],
+['___ potlood en een liniaal zijn in de schooltas.','Het',['Het','De'],'<b>het</b> potlood'],
+['Hij heeft een boek ___ een tas.','en',['en','een'],'und = <b>en</b>'],
+].map(([p,a,o,tip],i)=>({id:'dhs'+i,k:'de / het / een',t:'mc',p,sayP:p.replace(/___/g,'…'),o,a,tip}));
+
+/* ===== besondere Verben ===== */
+const IRV={hebben:['heb','hebt','heeft','hebt/heeft','hebben','hebben','hebben'],zijn:['ben','bent','is','bent','zijn','zijn','zijn'],kunnen:['kan','kan','kan','kan','kunnen','kunnen','kunnen'],mogen:['mag','mag','mag','mag','mogen','mogen','mogen']};
+const PERS=['ik','jij','hij/zij/het','u','wij','jullie','zij (Pl.)'];
+const IRVDE={hebben:'haben',zijn:'sein',kunnen:'können',mogen:'dürfen'};
+function irvQ(){const v=pick(Object.keys(IRV),1)[0],i=Math.floor(Math.random()*7);const f=IRV[v][i];
+ const acc=f.split('/').concat(v==='kunnen'&&(i===1||i===3)?['kunt']:[]);
+ return{id:`irv:${v}:${i}`,k:'hebben · zijn · kunnen · mogen',t:'type',p:`<b>${v}</b> (${IRVDE[v]}) – ${PERS[i]} ___`,a:acc,show:f,sayA:PERS[i].split('/')[0].replace(' (Pl.)','')+' '+f.split('/')[0],tip:`${v}: ik ${IRV[v][0]}, jij ${IRV[v][1]}, hij ${IRV[v][2]}, wij ${IRV[v][4]}`}}
+const IRS=[
+['Ik ___ een boek. (hebben)','heb'],['Jij ___ een potlood. (hebben)','hebt'],['Wij ___ een liniaal. (hebben)','hebben'],['Jullie ___ een auto. (hebben)','hebben'],['Hij ___ een boek en een tas. (hebben)','heeft'],
+['De leraar ___ in het lokaal. (zijn)','is'],['De meisjes ___ in de klas. (zijn)','zijn'],['Moeder ___ in de auto. (zijn)','is'],['Jij ___ in de schuur. (zijn)','bent'],['Ik ___ op school. (zijn)','ben'],
+['___ jij een fiets? (hebben)','heb',['Heb jij …? – Verb vor jij → ohne -t']],['___ jij op tijd? (zijn)','ben',['Ben jij …? – Verb vor jij → ohne -t']],
+['Ineke ___ goed tekenen. (kunnen)','kan'],['Wij ___ niet fietsen. (kunnen)','kunnen'],['___ ik naar huis gaan? (mogen)','mag'],['Jullie ___ vandaag thuis blijven. (mogen)','mogen'],['Hij ___ niet naar het schoolplein. (mogen)','mag'],['Zij (Pl.) ___ op tijd. (zijn)','zijn'],
+].map(([p,a,t],i)=>({id:'irs'+i,k:'hebben · zijn · kunnen · mogen',t:'type',p,a:[a],show:a,sayA:p.replace(/ \(.*\)/,'').replace('___',a),tip:t?t[0]:''}));
+
+/* ===== Regelmäßige Verben + Rechtschreibregeln ===== */
+// [Infinitiv, Silben, Stamm, Regel, deutsch]
+const RV=[['werken','wer-ken','werk',0,'arbeiten'],['fietsen','fiet-sen','fiets',0,'Rad fahren'],['brengen','bren-gen','breng',0,'bringen'],['wachten','wach-ten','wacht',0,'warten'],
+['halen','ha-len','haal',1,'holen'],['wonen','wo-nen','woon',1,'wohnen'],['maken','ma-ken','maak',1,'machen'],['vragen','vra-gen','vraag',1,'fragen'],['heten','he-ten','heet',1,'heißen'],['eten','e-ten','eet',1,'essen'],['kopen','ko-pen','koop',1,'kaufen'],['repareren','re-pa-re-ren','repareer',1,'reparieren'],
+['zitten','zit-ten','zit',2,'sitzen'],['kennen','ken-nen','ken',2,'kennen'],['tellen','tel-len','tel',2,'zählen'],['stoppen','stop-pen','stop',2,'anhalten'],['beginnen','be-gin-nen','begin',2,'beginnen'],['zeggen','zeg-gen','zeg',2,'sagen'],['leggen','leg-gen','leg',2,'legen']];
+const st=v=>v[2],tF=v=>v[2].endsWith('t')?v[2]:v[2]+'t';
+const form=(v,p)=>p===0?st(v):p<4?tF(v):v[0];
+const ruleTxt=v=>v[3]===1?`Regel 1: ${v[1].split('-').slice(-2,-1)[0]} endet mit einem Vokal → verdoppeln: <b>${v[2]}</b>`:v[3]===2?`Regel 2: kein Doppel-Konsonant am Ende: ${v[0].slice(0,-2)} → <b>${v[2]}</b>`:`keine Regel nötig: <b>${v[2]}</b>`;
+const PP=['ik','jij','hij','zij','wij','jullie'],PI=[0,1,2,2,4,5];
+function rvQ(v){const k=Math.floor(Math.random()*6),f=form(v,PI[k]);return{id:`rv:${v[0]}:${k}`,k:'Verbformen & Regeln',t:'type',p:`<b>${v[0]}</b> (${v[4]}) – ${PP[k]} ___`,a:[f],show:f,sayA:PP[k]+' '+f,tip:ruleTxt(v)+(f!==v[0]&&PI[k]>0&&v[2].endsWith('t')?'<br>Stamm endet schon auf t → kein zweites t!':''),
+ chk:g=>{g=norm(g);if(v[3]===2&&g.includes(v[2][v[2].length-1].repeat(2)))return 'Regel 2: Am Wortende nie zwei gleiche Konsonanten!';if(v[3]===0&&/([aeou])\1/.test(g)&&!/([aeou])\1/.test(v[0]))return 'Hier wird kein Vokal verdoppelt – die Silbe endet mit einem Konsonanten.';if(v[3]===2&&/([aeou])\1/.test(g))return 'Nicht verdoppeln! Die Silbe '+v[1].split('-')[0]+' endet mit einem Konsonanten → Regel 2.';return ''}}}
+const VS=[
+['Ik ___ naar school. (fietsen)','fiets'],['Moeder ___ in Lingen. (werken)','werkt'],['___ jij in Meppen? (wonen)','woon','Verb vor jij → das -t verschwindet!'],['Zij ___ de fiets uit de schuur. (halen)','haalt'],['Jij ___ Ineke. (kennen)','kent'],['___ jij Joke? (kennen)','ken','Verb vor jij → das -t verschwindet!'],['U ___ in het tekenlokaal. (zitten)','zit'],
+['Ik ___ een boterham. (eten)','eet'],['Jij ___ een tekening. (maken)','maakt'],['Wim ___ de meisjes. (halen)','haalt'],['Hij ___ Wim. (heten)','heet','Stamm heet endet auf t → kein zweites t'],['Ik ___ om acht uur. (beginnen)','begin'],['Jij ___ in de klas. (zitten)','zit'],
+['Ik ___ niets. (zeggen)','zeg'],['Jij ___ het boek op tafel. (leggen)','legt'],['Zij ___ tot tien. (tellen)','telt'],['De leraar ___ op de leerlingen. (wachten)','wacht'],['Moeder ___ de meisjes naar school. (brengen)','brengt'],
+['___ jij een boterham? (eten)','eet'],['Hoe ___ jij? (heten)','heet'],['Waar ___ jij? (wonen)','woon','Verb vor jij → ohne -t'],['___ jij Ineke? (kennen)','ken','Verb vor jij → ohne -t'],['Wat ___ jij? (vragen)','vraag','Verb vor jij → ohne -t'],
+].map(([p,a,t],i)=>({id:'vs'+i,k:'Verbformen & Regeln',t:'type',p,a:[a],show:a.charAt(0).toUpperCase()===a.charAt(0)?a:a,sayA:p.replace(/ \(.*\)/,'').replace('___',a),tip:t||'',
+ chk:g=>/^(woont|kent|vraagt) /.test(norm(g)+' ')&&t?'Achtung Frage-Regel: Verb vor jij → ohne -t!':''}));
+const RULEMC=[
+{p:'Welche Form ist richtig? <b>tellen</b> – ik …',o:['tel','teel','tell','tellen'],a:'tel',tip:'tel-len: „tel“ endet mit Konsonant → nicht verdoppeln. Regel 2: kein ll am Ende → <b>tel</b>'},
+{p:'Welche Form ist richtig? <b>leggen</b> – jij …',o:['legt','leegt','leggt','leg'],a:'legt',tip:'leg-gen → Regel 2: <b>leg</b> + t = legt'},
+{p:'Welche Form ist richtig? <b>wonen</b> – ik …',o:['woon','won','wonn','wone'],a:'woon',tip:'wo-nen: „wo“ endet mit Vokal → Regel 1: <b>woon</b>'},
+{p:'Welche Form ist richtig? <b>zitten</b> – hij …',o:['zit','zitt','zitte','ziet'],a:'zit',tip:'Regel 2 + Stamm endet auf t → <b>zit</b> (kein zweites t)'},
+{p:'Welche Form ist richtig? <b>vragen</b> – hij …',o:['vraagt','vragt','vraagd','vraag'],a:'vraagt',tip:'vra-gen → Regel 1: vraag + t'},
+{p:'Welche Frage ist richtig?',o:['Woon jij in Meppen?','Woont jij in Meppen?','Wonen jij in Meppen?'],a:'Woon jij in Meppen?',tip:'Verb vor <b>jij</b> → das -t verschwindet.'},
+{p:'Welche Frage ist richtig?',o:['Ken jij Joke?','Kent jij Joke?','Keen jij Joke?'],a:'Ken jij Joke?',tip:'Verb vor jij → ohne -t'},
+{p:'<b>maken</b> – welche Regel brauchst du?',o:['Regel 1: Vokal verdoppeln','Regel 2: Konsonant streichen','keine Regel'],a:'Regel 1: Vokal verdoppeln',tip:'ma-ken: „ma“ endet mit Vokal → <b>maak</b>'},
+{p:'<b>stoppen</b> – welche Regel brauchst du?',o:['Regel 2: Konsonant streichen','Regel 1: Vokal verdoppeln','keine Regel'],a:'Regel 2: Konsonant streichen',tip:'stopp → <b>stop</b>'},
+{p:'<b>werken</b> – welche Regel brauchst du?',o:['keine Regel','Regel 1: Vokal verdoppeln','Regel 2: Konsonant streichen'],a:'keine Regel',tip:'wer-ken: „wer“ endet mit Konsonant und nicht doppelt → <b>werk</b>'},
+{p:'Wie heißt die Form für <b>wij</b> (eten)?',o:['eten','eet','eetten','eeten'],a:'eten',tip:'Mehrzahl (wij, jullie, zij) = Grundform – nichts ändern!'},
+].map((q,i)=>Object.assign({id:'rmc'+i,k:'Verbformen & Regeln',t:'mc'},q));
+
+/* ===== niet / geen ===== */
+const NG=[
+['Ik ben ___ te laat.','niet','vor „te laat“ → nicht = <b>niet</b>'],['Ineke en Joke zijn vandaag ___ op de fiets.','niet','nicht auf dem Rad → <b>niet</b>'],
+['Zij hebben om acht uur ___ biologie, maar tekenen.','geen','kein Bio → <b>geen</b>'],['Hij heeft ___ potlood.','geen','ein Bleistift → kein Bleistift → <b>geen</b>'],
+['Jullie hebben ___ auto.','geen','keine Auto → <b>geen</b>'],['De bel gaat nog ___.','niet','am Ende nach dem Verb → <b>niet</b>'],['De leraar heeft ___ tijd.','geen','keine Zeit → <b>geen</b>'],
+['Ik haal de meisjes vanmiddag ___ op.','niet','nicht abholen → <b>niet</b> (vor „op“)'],['Ik ben ___ op tijd.','niet','nicht pünktlich → <b>niet</b>'],['Zij is ___ op het schoolplein.','niet','vor Ortsangabe → <b>niet</b>'],
+['Hij eet ___ boterham.','geen','kein Butterbrot → <b>geen</b>'],['Hij eet ___ op school.','niet','nicht in der Schule → <b>niet</b>'],['De jongen is ___ nieuw.','niet','vor Adjektiv → <b>niet</b>'],
+['Ik heb ___ fiets.','geen','kein Fahrrad → <b>geen</b>'],['Wim woont ___ ver van school.','niet','nicht weit → <b>niet</b>'],['Ik ken hem ___.','niet','am Satzende → <b>niet</b>'],['Joke heeft ___ liniaal, maar een potlood.','geen','kein Lineal → <b>geen</b>'],['Vandaag werken wij ___.','niet','nicht arbeiten → <b>niet</b>'],
+].map(([p,a,tip],i)=>({id:'ng'+i,k:'niet / geen',t:'mc',keep:1,p,sayP:p.replace('___',a),o:['niet','geen'],a,tip:tip+'<br>Trick: kein → geen · nicht → niet'}));
+const NGO=[
+{p:'Brengt Inekes moeder de meisjes met de fiets?<br><i>Nee, … niet …, maar met de auto.</i>',w:['Nee,','zij','brengt','de meisjes','niet','met de fiets,','maar','met de auto.'],a:'Nee, zij brengt de meisjes niet met de fiets, maar met de auto.'},
+{p:'Zijn de meisjes te laat?',w:['Nee,','zij','zijn','niet','te laat,','maar','op tijd.'],a:'Nee, zij zijn niet te laat, maar op tijd.'},
+{p:'Heeft Ineke een leesboek in de tas?',w:['Nee,','zij','heeft','geen','leesboek','in de tas,','maar','een schetsboek.'],a:'Nee, zij heeft geen leesboek in de tas, maar een schetsboek.',alt:['Nee, zij heeft in de tas geen leesboek, maar een schetsboek.']},
+{p:'Is de leraar op het schoolplein?',w:['Nee,','de leraar','is','niet','op het schoolplein,','maar','in het lokaal.'],a:'Nee, de leraar is niet op het schoolplein, maar in het lokaal.'},
+{p:'Hebben de leerlingen om acht uur biologie?',w:['Nee,','zij','hebben','om acht uur','geen','biologie,','maar','tekenen.'],a:'Nee, zij hebben om acht uur geen biologie, maar tekenen.',alt:['Nee, zij hebben geen biologie om acht uur, maar tekenen.']},
+].map((q,i)=>Object.assign({id:'ngo'+i,k:'niet / geen',t:'order'},q));
+
+/* ===== Fragen & Satzbau ===== */
+const FW=[
+['___ is die nieuwe jongen?','Wie','Person → <b>Wie</b> (= wer)'],['___ heet hij?','Hoe','Hoe heet hij? = Wie heißt er?'],['___ woont Wim? – In de buurt.','Waar','Ort → <b>Waar</b> (= wo)'],
+['___ heeft Ineke in de tas? – Een schetsboek.','Wat','Sache → <b>Wat</b> (= was)'],['___ brengt de meisjes naar school?','Wie','Person → <b>Wie</b>'],['___ is de fiets? – In de schuur.','Waar','Ort → <b>Waar</b>'],
+['___ vinden jullie de Nederlandse les?','Hoe','Wie findet ihr …? → <b>Hoe</b> vinden jullie …'],['Ik weet niet, ___ die leerling woont.','waar','wo → <b>waar</b>'],['Weet jij, ___ die man is?','wie','wer → <b>wie</b>'],
+['___ laat begint de les? – Om acht uur.','Hoe','Uhrzeit → <b>Hoe laat</b>'],['___ is jouw naam?','Wat','Wat is jouw naam? = Wie ist dein Name?'],['___ gaat de bel? – Om acht uur.','Hoe laat','Uhrzeit → <b>Hoe laat</b>'],
+].map(([p,a,tip],i)=>({id:'fw'+i,k:'Fragewörter',t:'mc',p,sayP:p.replace('___',a),o:a.includes(' ')?['Hoe laat','Wat','Waar','Wie']:[a===a.toLowerCase()?'wie':'Wie',a===a.toLowerCase()?'wat':'Wat',a===a.toLowerCase()?'waar':'Waar',a===a.toLowerCase()?'hoe':'Hoe'],a,tip}));
+const FS=[
+['<u>Tom</u> heeft een nieuwe fiets.','Wie heeft een nieuwe fiets?'],['De tas is <u>in het tekenlokaal</u>.','Waar is de tas?'],['Ineke heeft <u>een schetsboek</u> in de tas.','Wat heeft Ineke in de tas?'],
+['Hij heet <u>Wim</u>.','Hoe heet hij?'],['De les begint <u>om acht uur</u>.','Hoe laat begint de les?'],['<u>Moeder</u> brengt de meisjes naar school.','Wie brengt de meisjes naar school?'],
+['Wim woont <u>in de buurt</u>.','Waar woont Wim?'],['De leraar wacht <u>op de leerlingen</u>.','Op wie wacht de leraar?'],
+].map(([ans,a],i)=>({id:'fs'+i,k:'Fragen stellen',t:'order',p:`Antwoord: <i>${ans}</i><br>Stelle die Frage zum <u>unterstrichenen</u> Teil:`,w:a.replace('?',' ?').split(' ').filter(x=>x!=='?').map((x,j,arr)=>j===arr.length-1?x+'?':x),a}));
+const FST=FS.slice(0,7).map((q,i)=>({id:'fst'+i,k:'Fragen stellen',t:'type',diff:1,p:q.p.replace('Stelle die Frage','Schreib die Frage'),a:[q.a],show:q.a,ph:'Vraag: …'}));
+const SB=[
+['Vandaag werken wij met een liniaal.',['Vandaag','werken','wij','met een liniaal.'],'Zeitwort vorne → Verb auf Platz 2, dann wij'],
+['Om vier uur haalt moeder de meisjes op.',['Om vier uur','haalt','moeder','de meisjes','op.'],'„op“ wandert ans Ende (ophalen)'],
+['Daarom eet hij thuis.',['Daarom','eet','hij','thuis.'],'daarom vorne → Verb auf Platz 2'],
+['Heeft Ineke een schetsboek?',['Heeft','Ineke','een schetsboek?'],'Ja/Nein-Frage → Verb vorne'],
+['Woon jij in de buurt?',['Woon','jij','in de buurt?'],'Verb vor jij → ohne -t'],
+['Tussen de middag eet Wim een boterham.',['Tussen de middag','eet','Wim','een boterham.'],'Zeitangabe vorne → Verb auf Platz 2'],
+['De leraar wacht in de klas op de leerlingen.',['De leraar','wacht','in de klas','op de leerlingen.'],'Person – Verb – Rest',['De leraar wacht op de leerlingen in de klas.']],
+['Iedereen is nog op het schoolplein.',['Iedereen','is','nog','op het schoolplein.'],''],
+['Ken jij die nieuwe jongen?',['Ken','jij','die nieuwe jongen?'],'Verb vor jij → ohne -t'],
+['Kijk eens, de jongen is nieuw!',['Kijk eens,','de jongen','is','nieuw!'],''],
+].map(([a,w,tip,alt],i)=>({id:'sb'+i,k:'Satzbau',t:'order',p:'Bilde den Satz:',w,a,alt,tip,sayA:a}));
+
+/* ===== Übersetzen ===== */
+const TR=[
+['Joke hat kein Lineal, sondern einen Bleistift.',['Joke heeft geen liniaal, maar een potlood.']],
+['Wer radelt zur Schule?',['Wie fietst naar school?']],
+['Wer ist auf dem Schulhof?',['Wie is op het schoolplein?']],
+['Der Lehrer wartet im Klassenzimmer auf die Schüler.',['De leraar wacht in het lokaal op de leerlingen.','De leraar wacht in de klas op de leerlingen.','De leraar wacht op de leerlingen in het lokaal.','De leraar wacht op de leerlingen in de klas.']],
+['Ich habe ein Buch, ein Zeichenheft und einen Bleistift in der Tasche.',['Ik heb een boek, een schetsboek en een potlood in de tas.','Ik heb een boek, een schetsboek en een potlood in de schooltas.']],
+['Die Mutter bringt die Mädchen mit dem Auto.',['De moeder brengt de meisjes met de auto.','Moeder brengt de meisjes met de auto.','De moeder brengt de meisjes met de auto naar school.','Moeder brengt de meisjes met de auto naar school.']],
+['Jeder wartet auf dem Schulhof, bis es klingelt.',['Iedereen wacht op het schoolplein tot de bel gaat.']],
+['Der Schüler kommt nicht pünktlich.',['De leerling komt niet op tijd.']],
+['Der neue Junge heißt Wim.',['De nieuwe jongen heet Wim.']],
+['Er wohnt in der Nähe.',['Hij woont in de buurt.']],
+['Kennst du ihn?',['Ken jij hem?']],
+['Wo wohnst du?',['Waar woon jij?']],
+['Wie heißt du?',['Hoe heet jij?']],
+['Ich habe heute Nachmittag keine Zeit.',['Ik heb vanmiddag geen tijd.','Vanmiddag heb ik geen tijd.']],
+['Er wohnt unweit der Schule.',['Hij woont niet ver van school.']],
+['Mittags isst er zu Hause.',['’s Middags eet hij thuis.','Hij eet ’s middags thuis.']],
+['Darf ich nach Hause gehen?',['Mag ik naar huis gaan?']],
+['Wir sind pünktlich.',['Wij zijn op tijd.']],
+['Amsterdam ist die Hauptstadt der Niederlande.',['Amsterdam is de hoofdstad van Nederland.']],
+['Vielen Dank! Auf Wiedersehen!',['Dank u wel! Tot ziens!','Dank je wel! Tot ziens!']],
+].map(([de,a],i)=>({id:'tr'+i,k:'Übersetzen',t:'type',diff:1,p:`Übersetze ins Niederländische:<br><b>${esc(de)}</b>`,a,show:a[0],ph:'Nederlands …'}));
+
+/* ===== Lesen & Landeskunde ===== */
+const TXT={
+haag:{h:'Den Haag en Amsterdam',t:'Nederland heeft twee belangrijke steden. Amsterdam is de hoofdstad van Nederland. Het is een oude stad met veel grachten. De huizen zijn gebouwd op palen. De regering is niet in Amsterdam, maar in Den Haag. Daar is het Binnenhof. De koning woont ook in Den Haag. Den Haag ligt aan de Noordzee.',
+ de:'Die Niederlande haben zwei wichtige Städte. Amsterdam ist die Hauptstadt der Niederlande. Es ist eine alte Stadt mit vielen Grachten. Die Häuser sind auf Pfählen gebaut. Die Regierung ist nicht in Amsterdam, sondern in Den Haag. Dort ist das Binnenhof. Der König wohnt auch in Den Haag. Den Haag liegt an der Nordsee.',
+ q:[['Wat is de hoofdstad van Nederland?',['Amsterdam','Den Haag','Rotterdam','Lingen'],'Amsterdam'],['Waar is de regering?',['in Den Haag','in Amsterdam','in Brussel'],'in Den Haag'],['Waar woont de koning?',['in Den Haag','in Amsterdam','in Utrecht'],'in Den Haag'],
+  ['Wat heeft Amsterdam veel?',['grachten','bergen','pyramides'],'grachten'],['Waarop is Amsterdam gebouwd?',['op palen','op zand','op een berg'],'op palen'],['Waar ligt Den Haag?',['aan de Noordzee','aan de Rijn','in de bergen'],'aan de Noordzee'],['Hoe heet het gebouw van de regering?',['het Binnenhof','het Rijksmuseum','het Paleis op de Dam'],'het Binnenhof'],['Is Den Haag de hoofdstad?',['Nee, Amsterdam is de hoofdstad.','Ja, Den Haag is de hoofdstad.'],'Nee, Amsterdam is de hoofdstad.']]},
+school:{h:'Op school',t:'Het is acht uur. Moeder brengt Ineke en Joke met de auto naar school. De meisjes zijn niet te laat: iedereen is nog op het schoolplein. Dan gaat de bel. De meisjes gaan naar het tekenlokaal. Vandaag werken zij met een potlood en een liniaal. Ineke heeft ook een schetsboek in de tas. De leraar is al in de klas. Hij wacht op de leerlingen. Om vier uur haalt moeder de meisjes weer op.',
+ de:'Es ist acht Uhr. Die Mutter bringt Ineke und Joke mit dem Auto zur Schule. Die Mädchen sind nicht zu spät: Alle sind noch auf dem Schulhof. Dann klingelt es. Die Mädchen gehen in den Zeichenraum. Heute arbeiten sie mit einem Bleistift und einem Lineal. Ineke hat auch ein Zeichenheft in der Tasche. Der Lehrer ist schon in der Klasse. Er wartet auf die Schüler. Um vier Uhr holt die Mutter die Mädchen wieder ab.',
+ q:[['Wie brengt de meisjes naar school?',['moeder','vader','de leraar'],'moeder'],['Hoe gaan de meisjes naar school?',['met de auto','met de fiets','te voet'],'met de auto'],['Zijn de meisjes te laat?',['Nee, zij zijn op tijd.','Ja, zij zijn te laat.'],'Nee, zij zijn op tijd.'],['Waar is iedereen?',['op het schoolplein','in de klas','thuis'],'op het schoolplein'],
+  ['Waar gaan de meisjes naartoe?',['naar het tekenlokaal','naar de schuur','naar huis'],'naar het tekenlokaal'],['Wat heeft Ineke in de tas?',['een schetsboek','een boterham','een fiets'],'een schetsboek'],['Waar is de leraar?',['in de klas','op het schoolplein','in de auto'],'in de klas'],['Hoe laat haalt moeder de meisjes op?',['om vier uur','om acht uur','om twaalf uur'],'om vier uur']]},
+wim:{h:'De nieuwe jongen',t:'Kijk eens, daar is een nieuwe jongen in de klas! Hij heet Wim. Wim woont in de buurt, niet ver van school. Zijn vader heeft een nieuwe baan in Meppen. Daarom wonen zij nu hier. Tussen de middag gaat Wim niet naar huis. Hij blijft op school en eet een boterham. ’s Avonds eet hij thuis.',
+ de:'Schau mal, da ist ein neuer Junge in der Klasse! Er heißt Wim. Wim wohnt in der Nähe, unweit der Schule. Sein Vater hat eine neue Arbeitsstelle in Meppen. Deshalb wohnen sie jetzt hier. In der Mittagspause geht Wim nicht nach Hause. Er bleibt in der Schule und isst ein Butterbrot. Abends isst er zu Hause.',
+ q:[['Hoe heet de nieuwe jongen?',['Wim','Tom','Joke'],'Wim'],['Waar woont Wim?',['in de buurt','te ver weg','in Amsterdam'],'in de buurt'],['Waarom woont Wim nu hier?',['Zijn vader heeft een nieuwe baan.','Zijn moeder is lerares.','Hij heeft een nieuwe fiets.'],'Zijn vader heeft een nieuwe baan.'],
+  ['Gaat Wim tussen de middag naar huis?',['Nee, hij blijft op school.','Ja, hij eet thuis.'],'Nee, hij blijft op school.'],['Wat eet Wim tussen de middag?',['een boterham','een pizza','niets'],'een boterham'],['Wanneer eet Wim thuis?',['’s avonds','’s morgens','tussen de middag'],'’s avonds']]}};
+const readQ=(key,n)=>{const T0=TXT[key];return pick(T0.q,n).map(([p,o,a],i)=>({id:`rd:${key}:${p}`,k:'Leseverstehen',t:'mc',text:`<b>${T0.h}</b><br>${T0.t}`,p,sayP:p,o,a,tip:''}))};
+const LK=[
+{p:'Was ist die Hauptstadt der Niederlande?',o:['Amsterdam','Den Haag','Rotterdam'],a:'Amsterdam',tip:'Hauptstadt = <b>Amsterdam</b>, Regierung = <b>Den Haag</b>'},
+{p:'Wo sitzt die niederländische Regierung?',o:['in Den Haag','in Amsterdam','in Utrecht'],a:'in Den Haag',tip:'im <b>Binnenhof</b> in Den Haag'},
+{p:'Wo wohnt der König?',o:['in Den Haag','in Amsterdam','in Groningen'],a:'in Den Haag'},
+{p:'Woran liegt Den Haag?',o:['an der Nordsee','am Rhein','an der Ostsee'],a:'an der Nordsee'},
+{p:'Worauf ist Amsterdam gebaut?',o:['auf Pfählen','auf Felsen','auf einem Berg'],a:'auf Pfählen',tip:'„is gebouwd op palen“'},
+{p:'Was hat Amsterdam besonders viele?',o:['Grachten','Berge','Burgen'],a:'Grachten',tip:'de gracht = Kanal in der Stadt'},
+{p:'„Amsterdam, die mooie stad, is gebouwd op …“',o:['palen','zand','stenen'],a:'palen',tip:'aus dem alten Lied'},
+{p:'Wie heißt das Regierungsgebäude in Den Haag?',o:['Binnenhof','Rijksmuseum','Dom'],a:'Binnenhof'},
+].map((q,i)=>Object.assign({id:'lk'+i,k:'Landeskunde',t:'mc'},q));
+const GR=[
+{p:'Wie bedankt man sich auf Niederländisch?',o:['Dank u wel!','Tot ziens!','Goedemorgen!','Schiet op!'],a:'Dank u wel!',sayA:'Dank u wel'},
+{p:'Was sagt man zum Abschied?',o:['Tot ziens!','Dank u wel!','Goedemorgen!','Kijk eens!'],a:'Tot ziens!'},
+{p:'Wie begrüßt man sich morgens?',o:['Goedemorgen!','Goedenavond!','Tot ziens!','Dag, mam!'],a:'Goedemorgen!'},
+].map((q,i)=>Object.assign({id:'gr'+i,k:'Grüßen & Danken',t:'mc'},q));
+
+/* ===== Erklär-Slides ===== */
+const VERBTAB=v=>`<table>${PERS.map((p,i)=>`<tr><td>${p}</td><td><b>${typeof v==='string'?IRV[v][i]:form(v,i)}</b></td></tr>`).join('')}</table>`;
+const T={
+voc:{n:'Vokabeln Les 3 + 4',s:'inkl. Tageszeiten & Fragewörter',c:'c1',learn:[
+ {h:'So lernst du die Wörter',html:()=>{const g={};VOC.forEach(v=>g[v[3]]=(g[v[3]]||0)+1);const known=VOC.filter(v=>(S.vk[v[0]]||0)>=2).length;
+  return `<p>Für die Arbeit brauchst du <b>${VOC.length} Wörter</b>:</p><ul class="list">${Object.entries(g).map(([k,n])=>`<li><b>${k}:</b> ${n}</li>`).join('')}</ul>
+  <div class="note">Zuerst kommen die Wörter, die du <b>noch nicht sicher</b> kannst – und die, die in deinen Vokabeltests falsch waren.<br>Nomen schreibst du <b>immer mit de/het</b>.</div>
+  <p>Schon sicher: <b>${known} von ${VOC.length}</b></p><div class="bar"><i style="width:${Math.round(known/VOC.length*100)}%"></i></div>`}},
+ {h:'Deine Stolperwörter aus den Tests',html:()=>`<p>Diese Wörter waren in Vokabeltest 5 und 6 falsch. Tippe zum Umdrehen:</p>`+flipCards([['Lineal','<b>de liniaal</b><br>li-ni-aal'],['jeder','<b>iedereen</b><br>ie-der-een'],['Zeichenheft','<b>het schetsboek</b><br>sch-e-ts'],['die Schüler','<b>de leerlingen</b><br>leer-lin-gen'],['sicher','<b>zeker</b><br>mit r!'],['Schulhof','<b>HET</b> schoolplein'],['was','<b>wat</b> (ein a)'],['wo','<b>waar</b> (zwei a)'],['wer','<b>wie</b> 😮'],['wie','<b>hoe</b> 😮']])},
+ {h:'Die Tageszeiten',html:()=>`<svg id="sky" viewBox="0 0 300 130" class="fig" width="100%"><rect id="skyb" width="300" height="130" rx="14" fill="#8ecae6"/><path d="M0 110 Q150 95 300 110 V130 H0Z" fill="#6aa84f"/><circle id="sun" cx="40" cy="90" r="16" fill="#ffd166"/></svg>
+  <div class="toggle" id="tz">${['morgen','middag','avond','nacht'].map((x,i)=>`<button data-i="${i}" class="${i?'':'on'}">${x}</button>`).join('')}</div><div id="tzt"></div>`,
+  init(){const D=[['de ochtend / de morgen','’s morgens','morgens','vanmorgen','heute Morgen','goedemorgen',40,85,'#8ecae6','#ffd166'],['de middag','’s middags','mittags / nachmittags','vanmiddag','heute Nachmittag','goedemiddag',150,30,'#5fb4e6','#ffd166'],['de avond','’s avonds','abends','vanavond','heute Abend','goedenavond',255,85,'#f4a261','#ff7a1a'],['de nacht','’s nachts','nachts','vannacht','heute Nacht','goedenacht',150,30,'#1b1f4b','#f1f1f1']];
+   const draw=i=>{const d=D[i];$('#sun').setAttribute('cx',d[6]);$('#sun').setAttribute('cy',d[7]);$('#skyb').setAttribute('fill',d[8]);$('#sun').setAttribute('fill',d[9]);
+    $('#tzt').innerHTML=`<table><tr><td>Nomen</td><td><b>${d[0]}</b></td></tr><tr><td>${d[2]}</td><td><b>${d[1]}</b> ${sayBtn(d[1])}</td></tr><tr><td>${d[4]}</td><td><b>${d[3]}</b> ${sayBtn(d[3])}</td></tr><tr><td>Gruß</td><td><b>${d[5]}</b></td></tr></table><div class="note"><b>’s</b> + Tageszeit + <b>s</b> = regelmäßig (immer)<br><b>van</b> + Tageszeit = heute (zusammen geschrieben!)</div>`};
+   document.querySelectorAll('#tz button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tz button').forEach(x=>x.classList.toggle('on',x===b));draw(+b.dataset.i)});
+   $('#sun').style.transition='all .8s';$('#skyb').style.transition='fill .8s';draw(0)}},
+ {h:'Fragewörter – Achtung Falle!',html:()=>`<table><tr><th>NL</th><th>DE</th><th>Beispiel</th></tr><tr><td><b>wie</b> ${sayBtn('wie')}</td><td>wer</td><td>Wie is die jongen?</td></tr><tr><td><b>wat</b> ${sayBtn('wat')}</td><td>was</td><td>Wat heeft Ineke?</td></tr><tr><td><b>waar</b> ${sayBtn('waar')}</td><td>wo</td><td>Waar woont Wim?</td></tr><tr><td><b>hoe</b> ${sayBtn('hoe')}</td><td>wie</td><td>Hoe heet hij?</td></tr><tr><td><b>hoe laat</b></td><td>wie spät</td><td>Hoe laat is het?</td></tr></table><div class="note">Eselsbrücke: Das niederländische <b>wie</b> fragt nach <b>wer</b>. Das deutsche „wie“ heißt <b>hoe</b>.</div>`},
+ ],quiz:()=>vocabRound(14)},
+dehet:{n:'de · het · een',s:'Artikel – und en ≠ een',c:'c2',learn:[
+ {h:'Die 3 Artikel-Regeln',html:()=>`<div class="steps"><div class="stp"><div><b>Mehrzahl → immer de</b><br>de meisjes, de leerlingen, de fietsen</div></div><div class="stp"><div><b>Verkleinerung auf -je → immer het</b><br>het meisje</div></div><div class="stp"><div><b>Alles andere: lernen!</b> Die meisten Wörter sind <b>de</b>.<br>Merk dir einfach die wenigen <b>het</b>-Wörter.</div></div></div><div class="note">Der deutsche Artikel hilft <b>nicht</b>: <i>das</i> Lineal = <b>de</b> liniaal, <i>der</i> Schulhof = <b>het</b> schoolplein.</div>`},
+ {h:'Deine het-Liste',html:()=>`<p>Diese Wörter aus Les 3 + 4 haben <b>het</b>. Alle anderen Nomen haben <b>de</b>!</p><p>${['het schoolplein','het lokaal','het tekenlokaal','het potlood','het schetsboek','het boek','het meisje','het uur'].map(w=>`<span class="blk b-o">${w}</span>`).join('')}</p><p>${sayBtn('het schoolplein, het lokaal, het tekenlokaal, het potlood, het schetsboek, het boek, het meisje, het uur')} alle anhören</p><h3>Fallen</h3>${flipCards([['___ liniaal','<b>de</b> liniaal'],['___ schoolplein','<b>het</b> schoolplein'],['___ meisje','<b>het</b> meisje'],['___ meisjes','<b>de</b> meisjes'],['___ boterham','<b>de</b> boterham'],['___ potlood','<b>het</b> potlood']])}`},
+ {h:'een oder en?',html:()=>`<p class="sent">Joke heeft <span class="hl">een</span> potlood <span class="hl" style="background:#d9ecff">en</span> <span class="hl">een</span> liniaal. ${sayBtn('Joke heeft een potlood en een liniaal.')}</p><table><tr><td><b>een</b> (zwei e)</td><td>ein / eine – für de- <i>und</i> het-Wörter</td></tr><tr><td><b>en</b> (ein e)</td><td>und</td></tr></table><div class="note">Merke: <b>een</b> = <b>ein</b> → beide haben ein „ei“-Gefühl und sind länger. <b>en</b> = <b>und</b> – kurz.</div>`},
+ ],quiz:()=>shuffle([...pick(DH,8).map(dhQ),...pick(DHS,4)])},
+irv:{n:'hebben · zijn · kunnen · mogen',s:'die 4 besonderen Verben',c:'c3',learn:[
+ {h:'Die 4 besonderen Verben',html:()=>`<div class="toggle" id="vt">${Object.keys(IRV).map((v,i)=>`<button data-v="${v}" class="${i?'':'on'}">${v}</button>`).join('')}</div><div id="vtab"></div>`,
+  init(){const draw=v=>{$('#vtab').innerHTML=`<p><b>${v}</b> = ${IRVDE[v]} ${sayBtn(PERS.map((p,i)=>p.split('/')[0].replace(' (Pl.)','')+' '+IRV[v][i].split('/')[0]).join(', '))}</p>`+VERBTAB(v)+(v==='mogen'?'<div class="note">mogen = <b>dürfen</b> (und mögen)</div>':v==='kunnen'?'<div class="note">ik, jij, hij, u: alle <b>kan</b> (jij/u kunt geht auch)</div>':v==='zijn'?'<div class="note">hij/zij/het <b>is</b> – ganz anders als ben/bent!</div>':'<div class="note">hij/zij/het <b>heeft</b> – mit ee und f!</div>')};
+   draw('hebben');document.querySelectorAll('#vt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#vt button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.v)})}},
+ {h:'Frage: Verb vor jij → ohne -t',html:()=>`<div id="fq"></div><button class="bigbtn" id="fqb">Frage bilden</button>`,
+  init(){const ex=[['Jij','hebt','een fiets.','Heb'],['Jij','bent','op tijd.','Ben']];let on=false;const draw=()=>{$('#fq').innerHTML=ex.map(e=>on?`<p class="sent"><span class="blk b-v">${e[3]}<span class="b-x" style="background:none">t</span></span><span class="blk b-p">jij</span><span class="blk b-r">${e[2].replace('.','?')}</span></p>`:`<p class="sent"><span class="blk b-p">${e[0]}</span><span class="blk b-v">${e[1]}</span><span class="blk b-r">${e[2]}</span></p>`).join('')+(on?'<div class="note">Steht das Verb <b>vor jij</b>, verschwindet das <b>-t</b>: Heb jij …? Ben jij …?</div>':'')};draw();$('#fqb').onclick=()=>{on=!on;draw();$('#fqb').textContent=on?'Nochmal':'Frage bilden'}}},
+ {h:'Karten zum Üben',html:()=>flipCards([['hij … (hebben)','heeft'],['jij … (zijn)','bent'],['hij … (zijn)','is'],['wij … (kunnen)','kunnen'],['ik … (mogen)','mag'],['u … (hebben)','hebt / heeft'],['… jij? (hebben)','Heb jij?'],['zij Pl. … (zijn)','zijn']])},
+ ],quiz:()=>shuffle([...Array(5)].map(irvQ).concat(pick(IRS,7)))},
+rv:{n:'Verben & Rechtschreibregeln',s:'Regel 1 + 2 · Verbformen eintragen',c:'c4',learn:[
+ {h:'So bildest du die Formen',html:()=>`<table><tr><th>Person</th><th>Form</th><th>werken</th></tr><tr><td>ik</td><td>Stamm</td><td><b>werk</b></td></tr><tr><td>jij · hij · zij · het · u</td><td>Stamm + t</td><td><b>werkt</b></td></tr><tr><td>wij · jullie · zij (Pl.)</td><td>Grundform</td><td><b>werken</b></td></tr></table><div class="note">Stamm = Grundform ohne <b>-en</b>. Danach prüfst du die <b>Rechtschreibregeln 1 + 2</b>.</div>`},
+ {h:'Regel 1: Vokal verdoppeln',html:()=>`<p>Tippe ein Verb an:</p><div class="toggle" id="r1">${RV.filter(v=>v[3]===1).slice(0,6).map((v,i)=>`<button data-v="${v[0]}" class="${i?'':'on'}">${v[0]}</button>`).join('')}</div><div id="r1o" class="steps"></div>`,
+  init(){const draw=n=>{const v=RV.find(x=>x[0]===n),sy=v[1].split('-'),pen=sy[sy.length-2];$('#r1o').innerHTML=`<div class="stp"><div>In Silben trennen: <b>${sy.join(' | ')}</b></div></div><div class="stp"><div>Endet die vorletzte Silbe <span class="hl">${pen}</span> mit <b>einem Vokal</b>? → <b>Ja!</b></div></div><div class="stp"><div>Vokal verdoppeln: ik <b>${v[2]}</b>, jij <b>${tF(v)}</b> ${sayBtn('ik '+v[2]+', jij '+tF(v))}<br><span class="muted">wij ${v[0]} – Mehrzahl bleibt Grundform</span></div></div>`};
+   draw('halen');document.querySelectorAll('#r1 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#r1 button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.v)})}},
+ {h:'Regel 2: kein Doppel-Konsonant am Ende',html:()=>`<p>Tippe ein Verb an:</p><div class="toggle" id="r2">${RV.filter(v=>v[3]===2).map((v,i)=>`<button data-v="${v[0]}" class="${i?'':'on'}">${v[0]}</button>`).join('')}</div><div id="r2o"></div>`,
+  init(){const draw=n=>{const v=RV.find(x=>x[0]===n),raw=v[0].slice(0,-2);$('#r2o').innerHTML=`<p class="sent">${v[0]} – <b>en</b> → <span class="blk b-x">${raw}</span> → <span class="blk b-v">${v[2]}</span></p><p class="sent">ik <b>${v[2]}</b> · jij <b>${tF(v)}</b> · wij <b>${v[0]}</b> ${sayBtn('ik '+v[2]+', jij '+tF(v)+', wij '+v[0])}</p><div class="note">Ein niederländisches Wort endet <b>nie</b> mit zwei gleichen Konsonanten. Aber <b>nicht</b> den Vokal verdoppeln: <span class="wrong">ik teel</span> → <span class="right">ik tel</span></div>`};
+   draw('zitten');document.querySelectorAll('#r2 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#r2 button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.v)})}},
+ {h:'Deine typischen Fehler',html:()=>`<table><tr><td class="wrong">ik teel</td><td class="right">ik tel</td><td>Regel 2, nicht Regel 1</td></tr><tr><td class="wrong">jij leegt</td><td class="right">jij legt</td><td>leg-gen → leg</td></tr><tr><td class="wrong">Woont jij in Meppen?</td><td class="right">Woon jij in Meppen?</td><td>Verb vor jij → kein t</td></tr><tr><td class="wrong">hij heett</td><td class="right">hij heet</td><td>Stamm endet auf t</td></tr><tr><td class="wrong">wij woonen</td><td class="right">wij wonen</td><td>Mehrzahl = Grundform</td></tr></table>`},
+ ],quiz:()=>shuffle([...pick(RV,4).map(rvQ),...pick(VS,5),...pick(RULEMC,3)])},
+ng:{n:'niet oder geen?',s:'nicht / kein · Nee, …, maar …',c:'c5',learn:[
+ {h:'Der Trick: Deutsch hilft!',html:()=>`<table><tr><th>Deutsch</th><th>Niederländisch</th></tr><tr><td><b>kein</b> / keine</td><td><b>geen</b></td></tr><tr><td><b>nicht</b></td><td><b>niet</b></td></tr></table><div id="ngd"></div><button class="bigbtn" id="ngb">Verneinen</button>`,
+  init(){const ex=[['Ik heb <span class="hl">een</span> potlood.','Ik heb <span class="hl">geen</span> potlood.'],['Ik ben op tijd.','Ik ben <span class="hl">niet</span> op tijd.'],['De leraar heeft tijd.','De leraar heeft <span class="hl">geen</span> tijd.'],['Hij eet op school.','Hij eet <span class="hl">niet</span> op school.']];let on=false;
+   const d=()=>{$('#ngd').innerHTML=ex.map(e=>`<p class="sent">${on?e[1]:e[0]}</p>`).join('')+(on?'<div class="note"><b>een</b> + Nomen oder Nomen ohne Artikel → <b>geen</b><br>Alles andere → <b>niet</b></div>':'')};d();$('#ngb').onclick=()=>{on=!on;d();$('#ngb').textContent=on?'Zurück':'Verneinen'}}},
+ {h:'Wo steht niet?',html:()=>`<ul class="list"><li>vor einem Adjektiv: <i>De jongen is <b>niet</b> nieuw.</i></li><li>vor Orts- und Zeitangaben: <i><b>niet</b> op school, <b>niet</b> op tijd, <b>niet</b> te laat</i></li><li>am Satzende: <i>De bel gaat nog <b>niet</b>. Ik ken hem <b>niet</b>.</i></li><li>vor dem abgetrennten Teil: <i>Ik haal de meisjes <b>niet</b> op.</i></li></ul>`},
+ {h:'Nee, …, maar …',html:()=>`<p>So beantwortest du Fragen mit „nein, sondern“:</p><p class="sent">❓ Heeft Ineke een leesboek in de tas?</p><p class="sent">💬 Nee, zij heeft <span class="hl">geen</span> leesboek in de tas, <b>maar</b> een schetsboek. ${sayBtn('Nee, zij heeft geen leesboek in de tas, maar een schetsboek.')}</p><p class="sent">❓ Zijn de meisjes te laat?</p><p class="sent">💬 Nee, zij zijn <span class="hl">niet</span> te laat, <b>maar</b> op tijd.</p><div class="note"><b>maar</b> = aber / sondern</div>`},
+ ],quiz:()=>shuffle([...pick(NG,8),...pick(NGO,2)])},
+fr:{n:'Fragen & Satzbau',s:'wie · wat · waar · hoe · Wortstellung',c:'c7',learn:[
+ {h:'Frage zum unterstrichenen Teil',html:()=>`<div id="fs"></div><button class="bigbtn" id="fsb">Frage zeigen</button>`,
+  init(){const ex=[['<u>Tom</u> heeft een nieuwe fiets.','Person → <b>Wie</b>','Wie heeft een nieuwe fiets?'],['De tas is <u>in het tekenlokaal</u>.','Ort → <b>Waar</b>','Waar is de tas?'],['Ineke heeft <u>een schetsboek</u>.','Sache → <b>Wat</b>','Wat heeft Ineke?'],['Hij heet <u>Wim</u>.','Name → <b>Hoe</b>','Hoe heet hij?'],['De les begint <u>om acht uur</u>.','Uhrzeit → <b>Hoe laat</b>','Hoe laat begint de les?']];let i=0,a=false;
+   const d=()=>{$('#fs').innerHTML=ex.slice(0,i+1).map((e,j)=>`<p class="sent">💬 ${e[0]}</p>${j<i||a?`<p class="sent">${e[1]}: <b>${e[2]}</b> ${sayBtn(e[2])}</p>`:''}`).join('')};d();
+   $('#fsb').onclick=()=>{if(!a)a=true;else if(i<ex.length-1){i++;a=false}d();$('#fsb').textContent=a?(i<ex.length-1?'Nächstes Beispiel':'Fertig ✓'):'Frage zeigen'}}},
+ {h:'Verb auf Platz 2',html:()=>`<div id="v2"></div><button class="bigbtn" id="v2b">Zeitwort nach vorne</button>`,
+  init(){let on=false;const d=()=>{$('#v2').innerHTML=on?`<span class="blk b-q">Vandaag</span><span class="blk b-v">werken</span><span class="blk b-p">wij</span><span class="blk b-r">met een liniaal.</span>${sayBtn('Vandaag werken wij met een liniaal.')}<div class="note">Was auch vorne steht – das <b>Verb bleibt auf Platz 2</b>. Die Person rutscht dahinter.<br>Genauso: <i>Daarom <b>eet</b> hij thuis. Om vier uur <b>haalt</b> moeder de meisjes op.</i></div>`:`<span class="blk b-p">Wij</span><span class="blk b-v">werken</span><span class="blk b-q">vandaag</span><span class="blk b-r">met een liniaal.</span>`};d();$('#v2b').onclick=()=>{on=!on;d();$('#v2b').textContent=on?'Zurück':'Zeitwort nach vorne'}}},
+ {h:'Ja/Nein-Fragen',html:()=>`<p class="sent"><span class="blk b-p">Ineke</span><span class="blk b-v">heeft</span><span class="blk b-r">een schetsboek.</span></p><p class="sent"><span class="blk b-v">Heeft</span><span class="blk b-p">Ineke</span><span class="blk b-r">een schetsboek?</span> ${sayBtn('Heeft Ineke een schetsboek?')}</p><div class="note">Ja/Nein-Frage → <b>Verb nach vorne</b>.<br>Bei <b>jij</b>: das -t fällt weg → <i>Woon jij …? Ken jij …?</i></div>`},
+ ],quiz:()=>shuffle([...pick(FW,4),...pick(FS,3),...pick(SB,3)])},
+lk:{n:'Den Haag & Amsterdam',s:'Landeskunde · Leseverstehen',c:'c8',learn:[
+ {h:'Zwei wichtige Städte',html:()=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="note" style="border-color:#1e88e5;background:#e8f2ff"><b>🏛️ Den Haag</b><ul class="list" style="padding-left:16px"><li>Sitz der <b>Regierung</b> (de regering)</li><li>im <b>Binnenhof</b></li><li>der <b>König</b> wohnt hier</li><li>liegt an der <b>Nordsee</b></li></ul></div><div class="note" style="border-color:#ff7a1a;background:#fff1e4"><b>🚤 Amsterdam</b><ul class="list" style="padding-left:16px"><li><b>Hauptstadt</b> (de hoofdstad)</li><li>alte Stadt</li><li>viele <b>Grachten</b></li><li>auf <b>Pfählen</b> gebaut</li></ul></div></div><div class="note">Falle: Den Haag ist <b>nicht</b> die Hauptstadt – auch wenn dort die Regierung sitzt!</div>`},
+ {h:'Der Text zum Lernen',html:()=>`<div class="txt">${TXT.haag.t} ${sayBtn(TXT.haag.t)}</div><button class="bigbtn alt" id="dt">Deutsche Übersetzung zeigen</button><div id="dtt"></div>`,init(){$('#dt').onclick=()=>{$('#dtt').innerHTML=`<div class="note">${TXT.haag.de}</div>`}}},
+ {h:'Das alte Lied',html:()=>`<div class="txt"><i>Amsterdam, die mooie stad,<br>is gebouwd op palen.<br>Als die stad eens ommeviel,<br>wie zal dat betalen?</i> ${sayBtn('Amsterdam, die mooie stad, is gebouwd op palen. Als die stad eens ommeviel, wie zal dat betalen?')}</div><p class="muted">Amsterdam, die schöne Stadt, ist auf Pfählen gebaut. Wenn die Stadt mal umfiele, wer würde das bezahlen?</p><div class="note">Aussprache-Tipp aus Les 3: <b>o</b> und <b>a</b> genau unterscheiden – stad, palen, op, potlood.</div>`},
+ {h:'Tipps fürs Leseverstehen',html:()=>`<ol class="list"><li>Erst die <b>Frage</b> lesen, dann im Text suchen.</li><li>Das Fragewort verrät, was gesucht ist: <b>wie</b> → Person, <b>waar</b> → Ort, <b>wat</b> → Sache, <b>hoe laat</b> → Uhrzeit.</li><li>Antworte mit Wörtern aus der Frage:<br><i>Waar woont de koning? → <b>De koning woont</b> in Den Haag.</i></li></ol>`},
+ ],quiz:()=>shuffle([...pick(LK,4),...readQ('haag',3),...readQ('school',2),...readQ('wim',2)])},
+};
+C.ORDER=['voc','dehet','irv','rv','ng','fr','lk'];
+C.mix=()=>shuffle([...vocabRound(6),...pick(DH,2).map(dhQ),...pick(DHS,1),irvQ(),...pick(IRS,1),...pick(VS,2),rvQ(pick(RV,1)[0]),...pick(NG,2),...pick(NGO,1),...pick(FW,2),...pick(FS,1),...pick(SB,1),...pick(TR,1),...readQ(pick(['school','wim'],1)[0],2),...pick(LK,1),...pick(GR,1)]);
+C.extra=[
+ {ic:'🔤',n:'Übersetzen',s:'Sätze Deutsch → Niederländisch',c:'c4',k:'tr',go:()=>quiz('tr','Übersetzen',pick(TR,8))},
+ {ic:'📖',n:'Lese-Training',s:'3 Texte mit Fragen',c:'c3',k:'read',go:()=>quiz('read','Lese-Training',[...readQ('school',4),...readQ('wim',3),...readQ('haag',3)])},
+ {ic:'❓',n:'Fragen schreiben',s:'Frage zum unterstrichenen Teil',c:'c7',k:'fst',go:()=>quiz('fst','Fragen schreiben',shuffle(FST).concat(pick(GR,2)))},
+ {ic:'📚',n:'Vokabel-Liste',s:()=>`alle ${VOC.length} Wörter zum Durchsehen`,c:'c1',go:()=>wordList('📚 Alle Wörter Les 3 + 4',VOC,()=>quiz('voc',T.voc.n,vocabRound(14)),1)},
+];
+
+/* ======= Kern ======= */
+const KEY=C.key;
+const DEF={name:'Mathilda',topic:'einmaleins-z2n9h8a9snob',date:'',pts:0,best:{},learned:{},wrong:[],pending:[],vk:{}};
+try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},DEF)}
+if(!S.date&&C.date)S.date=C.date;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const setScore=()=>{$('#score').textContent=S.pts};
+
+let voice=null;
+function loadVoice(){const v=speechSynthesis.getVoices();const l=C.lang.slice(0,2);voice=v.find(x=>x.lang.replace('_','-').toLowerCase()===C.lang.toLowerCase())||v.find(x=>x.lang.toLowerCase().startsWith(l))||null}
+if('speechSynthesis' in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(t).replace(/[◄►✗✓→]/g,' '));u.lang=C.lang;if(voice)u.voice=voice;u.rate=.9;speechSynthesis.speak(u)}
+const sayBtn=t=>`<button class="say" data-say="${esc(plain(t))}" aria-label="Vorlesen">🔊</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say)}});
+
+function countdown(){const el=$('#cd');if(!S.date){el.innerHTML='Arbeit<b>Datum?</b>';return}
+ const t=new Date();t.setHours(0,0,0,0);const [y,m,d]=S.date.split('-').map(Number);const D=new Date(y,m-1,d);const n=Math.round((D-t)/864e5);
+ const lab=D.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'});
+ el.innerHTML=n>1?`Arbeit ${lab}<b>noch ${n} Tage</b>`:n===1?`Arbeit<b>morgen!</b>`:n===0?`Arbeit<b>heute!</b>`:`Arbeit<b>geschafft</b>`}
+$('#cd').onclick=()=>eltern();
+function daysLeft(){if(!S.date)return null;const t=new Date();t.setHours(0,0,0,0);const [y,m,d]=S.date.split('-').map(Number);return Math.round((new Date(y,m-1,d)-t)/864e5)}
+
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const LBL=C.labels;
+function home(){window.scrollTo(0,0);countdown();setScore();
+ app.innerHTML=`<section class="card"><h1>Hi ${esc(S.name)}! 🏀</h1>${C.intro()}</section>
+ ${C.plan?`<section class="card" style="padding:14px 18px">${C.plan(daysLeft())}</section>`:''}
+ ${C.ORDER.map((k,i)=>`<button class="q ${T[k].c}" data-t="${k}"><span class="nr">${LBL[i][0]}</span><span><small>${LBL[i][1]}</small><b>${T[k].n}</b><small>${T[k].s}</small></span><span class="st">${S.best[k]?stars(S.best[k]):''}${S.learned[k]&&!S.best[k]?'📖':''}</span></button>`).join('')}
+ <button class="q c6" data-x="mix"><span class="nr">🏆</span><span><small>Endspiel</small><b>Probearbeit</b><small>${C.mixSub}</small></span><span class="st">${S.best.mix?stars(S.best.mix):''}</span></button>
+ ${(C.extra||[]).map((x,i)=>`<button class="q ${x.c}" data-e="${i}"><span class="nr">${x.ic}</span><span><small>Trainingshalle</small><b>${x.n}</b><small>${typeof x.s==='function'?x.s():x.s}</small></span><span class="st">${x.k&&S.best[x.k]?stars(S.best[x.k]):''}</span></button>`).join('')}
+ <button class="q c2" data-x="wrong"><span class="nr">🔁</span><span><small>Trainingshalle</small><b>Fehler-Training</b><small>${S.wrong.length?S.wrong.length+' Aufgaben zum Wiederholen':'noch keine Fehler'}</small></span></button>
+ <p style="text-align:center"><button class="chip" id="eltern" style="min-height:36px;padding:4px 12px">Eltern</button></p>`;
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>learn(b.dataset.t,0));
+ app.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>C.extra[+b.dataset.e].go());
+ app.querySelector('[data-x=mix]').onclick=()=>quiz('mix','Endspiel: Probearbeit',C.mix());
+ app.querySelector('[data-x=wrong]').onclick=()=>{if(!S.wrong.length){app.querySelector('[data-x=wrong] small').textContent='Super – keine offenen Fehler! 🎉';return}quiz('wrong','Fehler-Training',shuffle(S.wrong).slice(0,12))};
+ $('#eltern').onclick=()=>eltern();
+}
+$('#home').onclick=()=>home();
+
+function learn(k,i){window.scrollTo(0,0);if('speechSynthesis' in window)speechSynthesis.cancel();const t=T[k],sl=t.learn[i];
+ app.innerHTML=`<section class="card"><span class="kind">Erklärung ${i+1}/${t.learn.length} · ${t.n}</span><h2 style="margin-top:8px">${sl.h}</h2>${sl.html()}
+ <div class="dots">${t.learn.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
+ <div class="row">${i>0?'<button class="bigbtn alt" id="lb">Zurück</button>':''}${i<t.learn.length-1?'<button class="bigbtn" id="ln">Weiter</button>':'<button class="bigbtn" id="lq">Los geht’s – Fragen! 🏀</button>'}${i===0&&S.learned[k]?'<button class="bigbtn alt" id="ls">Gleich zu den Fragen</button>':''}</div></section>`;
+ if(sl.init)sl.init();
+ if($('#lb'))$('#lb').onclick=()=>learn(k,i-1);if($('#ln'))$('#ln').onclick=()=>learn(k,i+1);
+ const start=()=>{S.learned[k]=1;save();quiz(k,t.n,t.quiz())};if($('#lq'))$('#lq').onclick=start;if($('#ls'))$('#ls').onclick=start;
+}
+
+function lcsMark(tgt,giv){const n=tgt.length,m=giv.length,L=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=tgt[i]===giv[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const hit=Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(tgt[i]===giv[j]){hit[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return{hit,score:L[0][0]}}
+const NT=s=>{const t=norm(s).split(' ').filter(Boolean);return C.normT?t.map(C.normT):t};
+function isRight(q,given){if(q.t==='type'){if(q.diff){const g=NT(given).join(' ');return q.a.some(a=>NT(a).join(' ')===g)}return q.a.map(norm).includes(norm(given))}
+ if(q.t==='order'){const g=norm(given);return [q.a,...(q.alt||[])].some(a=>norm(a)===g)}return false}
+function close(a,b){if(Math.abs(a.length-b.length)>1||b.length<4)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{d++;if(d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}return d+(a.length-i)+(b.length-j)<=1}
+
+function quiz(key,title,qs){let i=0,ok=0;const res=[];
+ const show=()=>{window.scrollTo(0,0);const q=qs[i];let body='';
+  if(q.t==='mc'){const o=q.keep?q.o:shuffle(q.o);body=`<div class="${o.length===2&&o.every(x=>x.length<8)?'opts2':''}">${o.map(x=>`<button class="opt">${esc(x)}</button>`).join('')}</div>`}
+  else if(q.t==='type')body=`<input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(q.ph||C.ph)}"><div class="row" style="margin-top:10px"><button class="bigbtn" id="chk">Prüfen</button></div>`;
+  else if(q.t==='sort')body=`<div id="srt">${q.items.map(([it],j)=>`<div class="srt" data-j="${j}"><span>${esc(it)}</span>${q.bins.map((b,k)=>`<button data-k="${k}">${esc(b)}</button>`).join('')}</div>`).join('')}</div><button class="bigbtn" id="chk" style="margin-top:10px">Prüfen</button>`;
+  else body=`<div class="chips ans" id="ans"></div><div class="chips" id="pool">${shuffle(q.w.map((w,j)=>[w,j])).map(([w,j])=>`<button class="chip" data-j="${j}">${esc(w)}</button>`).join('')}</div><button class="bigbtn" id="chk">Prüfen</button>`;
+  if(document.body.classList.contains('lite')&&q.t==='mc')setTimeout(()=>{const f=app.querySelector('.opt');if(f)f.focus()},50);
+  const fig=q.svg?(typeof q.svg==='string'?q.svg:FIG[q.svg[0]](...q.svg.slice(1))):'';
+  app.innerHTML=`<section class="card"><span class="kind">${esc(q.k)}</span> <span class="muted">${title} · ${i+1}/${qs.length}</span><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  ${fig}${q.text?`<div class="txt">${q.text} ${C.lang!=='de-DE'?sayBtn(q.text):''}</div>`:''}<div class="prompt">${q.p} ${q.sayP?sayBtn(q.sayP):''}</div>${body}<div id="fb"></div></section>`;
+  const done=(right,given,extra)=>{
+   if(right){ok++;S.pts+=10;setScore();dunk()}
+   if(q.voc){S.vk[q.voc]=right?Math.min(3,(S.vk[q.voc]||0)+1):0}
+   res.push({q,right,given});
+   const w=S.wrong.findIndex(x=>x.id===q.id);if(right&&w>=0&&key==='wrong')S.wrong.splice(w,1);if(!right&&w<0)S.wrong.push(q);save();
+   const corr=q.t==='mc'?q.a:q.t==='type'?q.show:q.t==='sort'?'':q.a;
+   let hint='';
+   if(!right&&q.t==='type'&&given){
+    if(q.noun&&norm(given)===norm(q.noun))hint='<br><i>Das Wort stimmt – aber der <b>Artikel</b> fehlt! Lerne Nomen immer mit de/het.</i>';
+    else if(q.noun&&norm(given).endsWith(' '+norm(q.noun)))hint='<br><i>Das Wort stimmt – aber der <b>Artikel</b> ist falsch!</i>';
+    else if(q.diff){const tg=q.a.map(a=>NT(a)).map(t=>[t,lcsMark(t,NT(given))]).sort((x,y)=>y[1].score-x[1].score)[0];const raw=norm(tg[0].join(' ')).split(' ');
+     hint=`<br><i>Hier steckt der Fehler (gelb):</i><br><span style="font-size:18px">${raw.map((w,j)=>tg[1].hit[j]?esc(w):`<span class="hl">${esc(w)}</span>`).join(' ')}</span>`}
+    else if(close(norm(given),norm(q.show)))hint='<br><i>Fast! Nur ein Buchstabe falsch – schau genau hin.</i>';
+    else if(q.chk){const h=q.chk(given);if(h)hint='<br><i>'+h+'</i>'}}
+   $('#fb').innerHTML=`<div class="fb ${right?'ok':'bad'}"><b class="big">${right?'✅ Treffer!':'❌ Daneben.'}</b>${corr?`${right?'':' Richtig ist:'}<br><b style="font-size:19px">${esc(corr)}</b>${C.lang!=='de-DE'||q.sayA?' '+sayBtn(q.sayA||corr):''}`:''}${extra||''}${q.tip?`<br>${q.tip}`:''}${hint}</div>
+   <button class="bigbtn full" id="nx" style="margin-top:12px">${i<qs.length-1?'Weiter':'Ergebnis'}</button>`;
+   $('#nx').onclick=()=>{i++;i<qs.length?show():result(key,title,ok,qs.length,res)};$('#nx').focus();
+  };
+  if(q.t==='mc')app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if($('#nx'))return;const r=b.textContent===q.a;b.classList.add(r?'ok':'bad');if(!r)app.querySelectorAll('.opt').forEach(x=>{if(x.textContent===q.a)x.classList.add('ok')});app.querySelectorAll('.opt').forEach(x=>x.disabled=true);done(r,b.textContent)});
+  else if(q.t==='type'){const inp=$('#inp');inp.focus();const go=()=>{if($('#nx')||!inp.value.trim())return;inp.disabled=true;$('#chk').remove();done(isRight(q,inp.value),inp.value)};$('#chk').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
+  else if(q.t==='sort'){const sel={};app.querySelectorAll('.srt').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{if($('#nx'))return;sel[r.dataset.j]=+b.dataset.k;r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+   $('#chk').onclick=()=>{if($('#nx'))return;if(Object.keys(sel).length<q.items.length){$('#fb').innerHTML='<div class="fb bad">Ordne erst alle zu!</div>';return}$('#chk').remove();let bad=[];
+    app.querySelectorAll('.srt').forEach(r=>{const j=+r.dataset.j,want=q.items[j][1],got=sel[j];r.querySelectorAll('button').forEach(b=>{const k=+b.dataset.k;b.classList.remove('on');if(k===want)b.classList.add('ok');else if(k===got)b.classList.add('bad')});if(got!==want)bad.push(q.items[j][0])});
+    done(!bad.length,bad.join(', '),bad.length?`<br>Falsch zugeordnet: <b>${esc(bad.join(', '))}</b> (grün = richtig)`:'<br>Alles richtig sortiert!')}}
+  else{const ans=$('#ans'),pool=$('#pool');app.querySelectorAll('#pool .chip').forEach(c=>c.onclick=()=>{if($('#nx'))return;(c.parentNode===pool?ans:pool).append(c)});
+   $('#chk').onclick=()=>{if($('#nx'))return;const g=[...ans.children].map(c=>c.textContent).join(' ');if(!g)return;$('#chk').remove();done(isRight(q,g),g)}}
+  if(q.init)q.init();
+ };show()}
+function dunk(){const h=$('#hoop');h.innerHTML='<span>🏀</span>';h.hidden=false;setTimeout(()=>h.hidden=true,900)}
+
+function result(key,title,ok,n,res){window.scrollTo(0,0);const pct=ok/n;const st=pct>=.9?5:pct>=.75?4:pct>=.6?3:pct>=.4?2:1;
+ if(key!=='wrong'&&(!S.best[key]||st>S.best[key]))S.best[key]=st;S.pts+=st*5;save();setScore();
+ const bad=res.filter(r=>!r.right);
+ const byK={};res.forEach(r=>{const k=r.q.k;byK[k]=byK[k]||[0,0];byK[k][1]++;if(r.right)byK[k][0]++});
+ const strong=Object.entries(byK).filter(([k,v])=>v[0]/v[1]>=.75).map(([k])=>k),weak=Object.entries(byK).filter(([k,v])=>v[0]/v[1]<.75).map(([k])=>k);
+ const ans=q=>q.t==='type'?q.show:q.t==='sort'?'(Zuordnung)':q.a;
+ const msg=`${S.name}: ${title}\n${ok}/${n} richtig (${stars(st)})\n`+(strong.length?`✅ Klappt gut: ${strong.join(', ')}\n`:'')+(weak.length?`⚠️ Hakt noch: ${weak.join(', ')}\n`:'')+(bad.length?`\nFehler:\n`+bad.slice(0,8).map(r=>`• ${plain(r.q.p).slice(0,70)} → ${ans(r.q)}${r.given?` (sie: ${String(r.given).slice(0,40)})`:''}`).join('\n'):'\nKeine Fehler! 🎉');
+ app.innerHTML=`<section class="card" style="text-align:center"><h2>${title}</h2><div class="stars">${stars(st)}</div><p style="font-size:22px;font-weight:800">${ok} von ${n} richtig</p>
+ <p>${st>=4?'Wahnsinn, das sitzt! 🔥':st>=3?'Gut gemacht – ein paar Würfe gingen daneben.':'Weiter üben – jeder Profi hat mal klein angefangen! 💪'}</p>
+ ${bad.length?`<div style="text-align:left"><h3>Das üben wir nochmal:</h3><ul class="list">${bad.map(r=>`<li>${esc(plain(r.q.p))} → <b>${esc(ans(r.q))}</b></li>`).join('')}</ul></div>`:''}
+ <p class="muted" id="nt">Nachricht an Papa wird gesendet …</p>
+ <div class="row" style="justify-content:center">${T[key]?`<button class="bigbtn alt" id="again">Nochmal</button>`:''}<button class="bigbtn" id="menu">Zum Menü</button></div></section>`;
+ if(st>=4)confetti();
+ $('#menu').onclick=()=>home();if($('#again'))$('#again').onclick=()=>quiz(key,title,T[key].quiz());
+ notify(`🏀 ${C.short}: ${title} ${stars(st)}`,msg).then(r=>{$('#nt').textContent=r?'Nachricht an Papa gesendet.':'Nachricht wird beim nächsten Mal mit Internet gesendet.'});
+}
+async function sendNtfy(p){const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(p)});if(!r.ok)throw 0}
+async function notify(title,message){if(!S.topic)return false;const p={topic:S.topic,title,message,tags:['basketball',C.tag],priority:3};
+ try{await sendNtfy(p);flush();return true}catch(e){S.pending.push(p);S.pending=S.pending.slice(-10);save();return false}}
+async function flush(){for(const p of S.pending.slice()){try{await sendNtfy(p);S.pending.shift();save()}catch(e){break}}}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60';document.body.append(c);
+ const w=c.width=innerWidth,h=c.height=innerHeight,x=c.getContext('2d');const ps=[...Array(120)].map(()=>({x:Math.random()*w,y:-20-Math.random()*h*.5,v:2+Math.random()*4,r:4+Math.random()*6,c:['#ff7a1a','#16a34a','#1e88e5','#8b3fe0','#e53935','#ffd166'][Math.floor(Math.random()*6)],a:Math.random()*6}));let f=0;
+ if(document.body.classList.contains('lite')){c.remove();return}const go=()=>{x.clearRect(0,0,w,h);ps.forEach(p=>{p.y+=p.v;p.a+=.1;x.fillStyle=p.c;x.beginPath();x.ellipse(p.x+Math.sin(p.a)*8,p.y,p.r,p.r*.6,p.a,0,7);x.fill()});if(++f<160)requestAnimationFrame(go);else c.remove()};go()}
+
+function eltern(){window.scrollTo(0,0);
+ app.innerHTML=`<section class="card"><h2>Eltern-Bereich</h2>
+ <label>Name des Kindes</label><input id="sn" value="${esc(S.name)}">
+ <label style="display:block;margin-top:10px">Datum der ${C.short}-Arbeit</label><input id="sd" type="date" value="${esc(S.date)}">
+ <label style="display:block;margin-top:10px">ntfy-Thema für die Nachrichten</label><input id="stp" value="${esc(S.topic)}" autocapitalize="off" spellcheck="false">
+ <p class="muted">Nach jeder Runde geht eine Zusammenfassung an dieses Thema (wie beim 1×1 Champion).</p>
+ <div class="row"><button class="bigbtn" id="ssave">Speichern</button><button class="bigbtn alt" id="stest">Test senden</button></div><p id="sres" class="muted"></p>
+ <h3>Stand</h3><ul class="list">${C.ORDER.map(k=>`<li>${T[k].n}: ${S.best[k]?stars(S.best[k]):'noch nicht gespielt'}</li>`).join('')}<li>Probearbeit: ${S.best.mix?stars(S.best.mix):'noch nicht gespielt'}</li><li>offene Fehler: ${S.wrong.length} · Warteschlange: ${S.pending.length}</li></ul>
+ <button class="bigbtn alt" id="sreset">Fortschritt zurücksetzen</button></section>`;
+ const sv=()=>{S.name=$('#sn').value.trim()||'Champion';S.topic=$('#stp').value.trim();S.date=$('#sd').value;save();countdown()};
+ $('#ssave').onclick=()=>{sv();$('#sres').textContent='Gespeichert.'};
+ $('#stest').onclick=async()=>{sv();$('#sres').textContent='Sende …';try{await sendNtfy({topic:S.topic,title:`🏀 ${C.app}: Test ✅`,message:`Test von ${S.name}s ${C.short}-App.`});$('#sres').textContent='Gesendet!'}catch(e){$('#sres').textContent='Senden klappt hier nicht (in der Claude-Vorschau blockiert – auf Cloudflare geht es).'}};
+ $('#sreset').onclick=()=>{if(confirm('Wirklich alles zurücksetzen?')){const k={name:S.name,topic:S.topic,date:S.date};S=Object.assign({},DEF,k,{best:{},learned:{},wrong:[],pending:[],vk:{}});save();home()}};
+}
+function wordList(title,VOC,quizFn,lang){window.scrollTo(0,0);const g={};VOC.forEach(v=>(g[v[3]]=g[v[3]]||[]).push(v));
+ app.innerHTML=`<section class="card"><h2>${title}</h2><p class="muted">✓ = sitzt (2× richtig).${lang?' Tippe 🔊 zum Anhören.':''}</p>${Object.entries(g).map(([k,a])=>`<h3>${k}</h3><table>${a.map(v=>`<tr><td>${(S.vk[v[0]]||0)>=2?'✓':''}</td><td><b>${esc(v[0])}</b>${v[2]?`<br><span class="muted">${v[2]}</span>`:''}</td><td>${esc(v[1])}</td>${lang?`<td>${sayBtn(v[0])}</td>`:''}</tr>`).join('')}</table>`).join('')}
+ <button class="bigbtn full" id="vgo" style="margin-top:12px">Runde starten</button></section>`;
+ $('#vgo').onclick=quizFn}
+/* Raspberry Pi / langsame Geräte: Spar-Modus */
+const LITE=/[?&]lite/.test(location.search)||/armv[67]l/i.test(navigator.userAgent)||/Linux arm/i.test(navigator.platform||'')||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2);
+if(LITE)document.body.classList.add('lite');
+/* Tastatur & Controller: 1–4 wählt Antwort, Enter = Prüfen / Weiter, Esc = Menü */
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.key!=='Escape')return;
+ if(e.key==='Escape'){home();return}
+ const n=parseInt(e.key,10);const opts=[...app.querySelectorAll('.opt:not([disabled])')];
+ if(n>=1&&n<=opts.length){opts[n-1].click();return}
+ if(e.key==='Enter'||e.key===' '){const b=$('#nx')||$('#chk')||$('#lq')||$('#ln');if(b&&document.activeElement===document.body){e.preventDefault();b.click()}}});
+window.addEventListener('online',flush);flush();home();
+}
+</script>
+</body>
+</html>
