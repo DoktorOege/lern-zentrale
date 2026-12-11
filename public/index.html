@@ -11,7 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Music&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Lern-Zentrale">
 <style>
 :root{--o:#ff7a1a;--n:#1b1f4b;--g:#16a34a;--r:#e53935;--b:#1e88e5;--p:#8b3fe0;--y:#ffd166;--bg:#fff6ec;--accent:#ff7a1a}
 *{box-sizing:border-box}
@@ -231,6 +232,8 @@ main{position:relative}header{position:sticky;top:0;z-index:20}
 
 .flag{width:78px;height:auto;display:inline-block;border-radius:6px;box-shadow:0 3px 0 #0003}.flag.sm{width:40px;vertical-align:-4px;margin-right:4px}
 
+.inst{display:flex;align-items:center;gap:12px}.inst img{border-radius:14px;box-shadow:0 3px 0 #0002}
+
 </style>
 </head>
 <body>
@@ -345,7 +348,8 @@ function home(){
  screen(`<div class="card hero"><div style="flex:1"><h1>Hi ${esc(D.cfg.name||'Champion')}! 💖</h1><p class="muted" style="margin:0">Was trainierst du heute? Tipp auf ein Fach – die neueste Einheit steht immer oben.</p></div>
   <svg class="court" viewBox="0 0 120 120" aria-hidden="true"><rect x="40" y="4" width="70" height="44" rx="5" fill="#fff" stroke="#ff3d9a" stroke-width="3"/><rect x="62" y="20" width="26" height="18" fill="none" stroke="#ff3d9a" stroke-width="2.5"/><g class="net"><path d="M44 34h32l-5 26H49z" fill="none" stroke="#7b2ff7" stroke-width="2" stroke-dasharray="3 2"/><path d="M48 34l6 26M56 34l3 26M64 34l-3 26M72 34l-6 26" stroke="#b9a3f5" stroke-width="1.5"/></g><rect x="40" y="31" width="40" height="5" rx="2.5" fill="#ff7a1a"/><g class="ball"><circle cx="60" cy="24" r="11" fill="#ff7a1a"/><path d="M49 24h22M60 13v22M52 16c5 4 5 12 0 16M68 16c-5 4-5 12 0 16" stroke="#2a1250" stroke-width="1.4" fill="none"/></g></svg></div>
   <div class="card lvlcard"><span class="em">${L.e}</span><div style="flex:1"><b>Level: ${L.n}</b> <span class="muted">· ${totalStars()} ⭐</span><div class="lvlbar"><i style="width:${pr}%"></i></div><span class="mini">${L.next?`Noch ${L.next-totalStars()} ⭐ bis ${LV[L.i+1][2]} ${LV[L.i+1][1]}`:'Du bist MVP! 👑'}</span></div></div>
-  <div class="tiles">${tiles}</div>`,{refresh:home,gear:true});
+  <div class="tiles">${tiles}</div>${installCard()}`,{refresh:home,gear:true});
+ if($('#inst'))$('#inst').onclick=async()=>{if(!instEvt)return;instEvt.prompt();await instEvt.userChoice.catch(()=>{});instEvt=null;home()};
  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>subject(b.dataset.s));
 }
 
