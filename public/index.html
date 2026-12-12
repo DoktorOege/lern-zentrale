@@ -278,6 +278,16 @@ textarea{font-family:inherit}
 .bx{display:inline-grid;place-items:center;min-width:56px;height:56px;border:3px solid #2a1250;border-radius:12px;font-size:24px;font-weight:900;background:#fff}
 .tester{display:flex;gap:8px;align-items:center}.tester input{max-width:180px;font-size:22px;font-weight:800;text-align:center}
 .stp>span{flex:1}
+.merke{background:linear-gradient(135deg,#fff0f8,#f3ecff);border:3px dashed #ff8fc7;border-radius:16px;padding:12px 14px;margin:12px 0;font-size:17px;line-height:1.5}
+.story{background:#eef6ff;border-left:6px solid #4f8bff;border-radius:12px;padding:12px 14px;margin:8px 0 12px;font-size:17px;line-height:1.5}
+.balls{margin:8px 0}.grp{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:10px;background:#f3fbf6;margin:4px 0;font-size:20px;letter-spacing:1px}.grp.rest{background:#fdecec}.grp .gl{flex:0 0 62px;font-size:12px;font-weight:800;color:#7b2ff7;letter-spacing:0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.cmp>div{border-radius:14px;padding:10px;text-align:center;line-height:1.45}.cmp .ok{background:#e8f8ee;border:2px solid #9fdcb5}.cmp .no{background:#fdecec;border:2px solid #f3b0b0}.cmp .big{font-size:22px;margin:4px 0}
+.bign{font-size:26px;font-weight:900;letter-spacing:2px}.bign b{color:#ff3d9a;background:#fff0f8;border-radius:6px;padding:0 2px}
+.rules>div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f1e4ee}
+.quick{background:#fffbea;border:2px solid #ffd166;border-radius:14px;padding:10px 12px;margin-top:12px}.qo{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.qo button{flex:1;min-width:90px;border:3px solid #f6d4e7;background:#fff;border-radius:12px;padding:10px;font-family:inherit;font-weight:800;font-size:16px;color:var(--n);cursor:pointer}.qo button.ok{background:#16a34a;color:#fff;border-color:#16a34a}.qo button.bad{background:#e53935;color:#fff;border-color:#e53935}.qx{margin-top:8px;font-weight:600}
+.tiles{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px 0}.tiles span{display:inline-grid;place-items:center;width:46px;height:52px;border-radius:12px;background:linear-gradient(135deg,#ff3d9a,#7b2ff7);color:#fff;font-size:26px;font-weight:900}.tiles i{font-style:normal;font-weight:900;font-size:22px}
+.frlab{font-size:28px;line-height:1.3}.frlab .lt{font-size:14px;font-weight:800;color:#7b2ff7}.frlab .bar2{border-top:4px solid #2a1250;width:100%;margin:4px 0}.frlab .mini{display:block;font-size:13px}
+.pk{color:#ff3d9a}
 </style>
 </head>
 <body>
@@ -297,7 +307,7 @@ textarea{font-family:inherit}
 <script src="inhalte.js"></script>
 <script>
 {
-const APP_VERSION='2026-12-12.1';
+const APP_VERSION='2026-12-12.2';
 const SYNC_DEFAULT='mathilda-aab5c0b2';
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -797,11 +807,7 @@ const nameQ=(clef,lo,hi,accs=[0])=>()=>{const dn=lo+Math.floor(Math.random()*(hi
 const factQ=list=>()=>{const f=pick1(list);const arr=shuffle(f.o.map((x,i)=>({x,r:i===0})));return {l:f.l||f.p.replace(/<[^>]+>/g,'').slice(0,40),p:f.p,fig:f.fig||'',o:arr.map(x=>x.x),a:arr.findIndex(x=>x.r),ex:f.ex||''}};
 
 const MU={
- system:{n:'Das Notensystem',slides:[
-  {h:'5 Linien, 4 Zwischenräume 🎼',html:()=>`<p>Noten stehen auf einem <b>Notensystem</b> aus <b>5 Linien</b>. Gezählt wird <b>von unten nach oben</b>. Dazwischen liegen <b>4 Zwischenräume</b>.</p>${staffSVG({clef:'none',nums:1,notes:[{dn:30,c:'#ff3d9a',lab:'Linie 1'},{dn:33,c:'#7b2ff7',lab:'Zwischenraum'},{dn:38,c:'#ff3d9a',lab:'Linie 5'}]})}<p class="mini">Eine Note sitzt entweder <b>auf</b> einer Linie (die Linie geht mitten durch) oder <b>in</b> einem Zwischenraum.</p>`},
-  {h:'Der Violinschlüssel 🎻',html:()=>`<p>Ganz vorne steht der <b>Violinschlüssel</b>. Er kringelt sich um die <b>2. Linie</b> – dort liegt das <b>g'</b>. Deshalb heißt er auch <b>G-Schlüssel</b>.</p>${staffSVG({clef:'g',nums:1,notes:[{dn:32,c:'#ff3d9a',lab:"g'"}]})}${playBtn([67])}`},
-  {h:'Hoch und tief ⬆️⬇️',html:()=>`<p>Je <b>höher</b> eine Note im System steht, desto <b>höher</b> klingt sie. Hör mal: von c' bis c''.</p>${staffSVG({clef:'g',w:330,notes:[28,29,30,31,32,33,34,35].map(dn=>({dn,lab:nName(dn)}))})}${playBtn([28,29,30,31,32,33,34,35].map(d=>midiOf(d)))}`},
-  {h:'Hilfslinien ➖',html:()=>`<p>Reichen die 5 Linien nicht, bekommt die Note eine kleine <b>Hilfslinie</b>. Das <b>c'</b> steht auf einer Hilfslinie <b>unter</b> dem System, das <b>a''</b> auf einer Hilfslinie <b>darüber</b>.</p>${staffSVG({clef:'g',notes:[{dn:28,c:'#ff3d9a',lab:"c'"},{dn:40,c:'#7b2ff7',lab:"a''"}]})}`}],
+ system:{n:'Das Notensystem',slides:[],
   gen:()=>pick1([
    factQ([{p:'Wie viele Linien hat ein Notensystem?',o:['5','4','6','7']},{p:'Wie zählt man die Linien?',o:['von unten nach oben','von oben nach unten','von links nach rechts']},{p:'Um welche Linie kringelt sich der Violinschlüssel?',o:['um die 2. Linie','um die 1. Linie','um die 3. Linie','um die 4. Linie'],ex:"Dort liegt das g'."},{p:'Wie nennt man den Violinschlüssel noch?',o:['G-Schlüssel','F-Schlüssel','C-Schlüssel']},{p:'Wie viele Zwischenräume gibt es?',o:['4','5','3']},{p:'Wo steht das c\'?',o:['auf einer Hilfslinie unter dem System','auf der 1. Linie','im 1. Zwischenraum'] }]),
    ()=>{const a=28+Math.floor(Math.random()*12);let b=a;while(b===a)b=28+Math.floor(Math.random()*12);return {l:`${nName(a)} / ${nName(b)}`,p:'Welche Note klingt <b>höher</b>?',fig:staffSVG({clef:'g',notes:[{dn:a,lab:'A'},{dn:b,lab:'B'}]}),m:[midiOf(a),midiOf(b)],o:['Note A','Note B'],a:b>a?1:0,ex:`Die höhere Note steht weiter oben: ${nName(Math.max(a,b))}.`}},
@@ -950,25 +956,7 @@ function numFor(d,yes){for(let g=0;g<80;g++){let n=ri(100,2999);if(yes)n-=n%d;el
 const kuerzSteps=(z,n)=>{const out=[];let a=z,b=n;for(const p of [2,3,5,7,11,13]){while(a%p===0&&b%p===0){a/=p;b/=p;out.push([p,a,b])}}return out};
 
 const MA={
- teiler:{n:'Teiler & Vielfache',slides:[
-  {h:'Teiler – es geht glatt auf ✂️',html:()=>`<p>Eine Zahl ist ein <b>Teiler</b> einer anderen Zahl, wenn die Division <b>ohne Rest</b> aufgeht.</p>
-   <div class="steps"><div class="stp"><span>54 : 6 = 9 Rest <b>0</b> → <b>6 ist Teiler von 54</b> ✅</span></div><div class="stp"><span>54 : 5 = 10 Rest <b>4</b> → 5 ist <b>kein</b> Teiler von 54 ❌</span></div></div>
-   <div class="note">Kurz geschrieben: <b>6 | 54</b> heißt „6 ist Teiler von 54“ · <b>5 ∤ 54</b> heißt „5 ist kein Teiler von 54“</div>
-   <p><b>Probier's aus:</b> Ist die Zahl ein Teiler von <b>24</b>?</p><div class="pick" id="tt">${[1,2,3,4,5,6,7,8,9,10,11,12].map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div><p class="prompt" id="to" style="text-align:center">Tippe eine Zahl an 👆</p>`,
-   init:()=>app.querySelectorAll('#tt button').forEach(b=>b.onclick=()=>{const v=+b.dataset.v,r=24%v;b.classList.add(r?'bad':'ok');$('#to').innerHTML=`24 : ${v} = ${Math.floor(24/v)} Rest ${r} → ${r?`${v} ∤ 24 ❌`:`<b>${v} | 24</b> ✅`}`;if(!r&&!LITE)popText('Teiler! ✅')})},
-  {h:'Vielfache – die Mal-Reihe 🔁',html:()=>`<p>Die <b>Vielfachen</b> einer Zahl sind die Ergebnisse ihrer Mal-Reihe: 1 · 6, 2 · 6, 3 · 6 …</p>
-   <div class="note">Vielfache von 6: <b>6, 12, 18, 24, 30, 36 …</b> – es geht immer weiter, es gibt <b>unendlich viele</b>!</div>
-   <p>Spring auf dem Zahlenstrahl in 6er-Schritten:</p><div id="nl">${nlSVG(6,0)}</div><p class="prompt" id="jo" style="text-align:center">&nbsp;</p>
-   <div style="text-align:center"><button class="bigbtn" id="jp">Springen 🏀</button><button class="bigbtn alt" id="jr">Nochmal</button></div>`,
-   init:()=>{let j=0;$('#jp').onclick=()=>{if(j>=10)return;j++;$('#nl').innerHTML=nlSVG(6,j);$('#jo').innerHTML=`${j} · 6 = <b>${j*6}</b>`};$('#jr').onclick=()=>{j=0;$('#nl').innerHTML=nlSVG(6,0);$('#jo').innerHTML='&nbsp;'}}},
-  {h:'Teiler ⇄ Vielfaches 🔄',html:()=>`<p>Teiler und Vielfache gehören zusammen – nur von der anderen Seite aus gesehen:</p>
-   <div class="tv"><span class="bx">6</span><div><span>ist Teiler von ➜</span><span>⬅ ist Vielfaches von</span></div><span class="bx">54</span></div>
-   <p style="text-align:center">denn 6 · 9 = 54 und 54 : 6 = 9</p>
-   <table class="zt"><tr><td><b>Teiler von 12</b></td><td>1, 2, 3, 4, 6, 12<br><span class="mini">nie größer als 12 · nur wenige</span></td></tr><tr><td><b>Vielfache von 12</b></td><td>12, 24, 36, 48, 60 …<br><span class="mini">nie kleiner als 12 · unendlich viele</span></td></tr></table>
-   <div class="note">⚠️ <b>Nicht verwechseln!</b> Teiler sind <b>klein</b> (≤ Zahl), Vielfache sind <b>groß</b> (≥ Zahl). Die Zahl selbst ist beides: 12 ist Teiler <b>und</b> Vielfaches von 12.</div>`},
-  {h:'Alle Teiler finden – Teilerpaare 🤝',html:()=>`<p>Suche Teiler immer als <b>Paar</b>: Welche zwei Zahlen ergeben malgenommen <b>36</b>? Fang bei 1 an und zähle hoch.</p><div class="steps" id="tp"></div><div style="text-align:center"><button class="bigbtn" id="tpn">Nächste Zahl testen ➜</button></div><div class="note" id="tpr" hidden></div>`,
-   init:()=>{const n=36;let i=0;$('#tpn').onclick=()=>{i++;const r=n%i;$('#tp').insertAdjacentHTML('beforeend',`<div class="stp"><span>${r?`36 : ${i} = ${Math.floor(n/i)} Rest ${r} → kein Teiler`:`${i} · ${n/i} = 36 → Teilerpaar <b>${i} und ${n/i}</b>${i*i===n?' – das Paar trifft sich!':''}`}</span></div>`);
-    if(i*i>=n){$('#tpn').remove();const t=$('#tpr');t.hidden=false;t.innerHTML=`Ab hier wiederholen sich die Paare → <b>fertig!</b><br>Teiler von 36: <b>${divsOf(n).join(', ')}</b><br><span class="mini">Tipp: 1 und die Zahl selbst sind immer Teiler.</span>`;if(!LITE)confetti(25)}}}}],
+ teiler:{n:'Teiler & Vielfache',slides:[],
   gen:()=>pick1([
    ()=>{const d=ri(2,12),yes=Math.random()<.5,n=yes?d*ri(3,12):d*ri(3,12)+ri(1,d-1),r=n%d;return YN(`${d} Teiler von ${n}?`,`Ist <b>${d}</b> ein Teiler von <b>${n}</b>?`,!r,`${n} : ${d} = ${Math.floor(n/d)} Rest ${r} → ${r?`${d} ist <b>kein</b> Teiler von ${n} (${d} ∤ ${n})`:`<b>${d} ist Teiler von ${n}</b> (${d} | ${n})`}`)},
    ()=>{const d=ri(2,12),yes=Math.random()<.5,n=yes?d*ri(2,12):d*ri(2,12)+ri(1,d-1),r=n%d;const q=MCq(`${d} ? ${n}`,`Welches Zeichen passt?<span class="big" style="display:block;margin-top:6px">${d} ☐ ${n}</span>`,yes?'|':'∤',[yes?'∤':'|'],`${n} : ${d} = ${Math.floor(n/d)} Rest ${r} → <b>${d} ${r?'∤':'|'} ${n}</b> (${r?'ist kein Teiler von':'ist Teiler von'})`);q.o=['|','∤'];q.a=r?1:0;return q},
@@ -986,20 +974,7 @@ const MA={
    ()=>{const n=pick1([9,10,12,13,15,16,17,18,20,21,25,28]),ds=divsOf(n);return NUM(`Anzahl Teiler von ${n}`,`Wie viele Teiler hat <b>${n}</b>?`,ds.length,`Teilerpaare: ${tPairs(n).map(([a,b])=>`${a} · ${b}`).join(', ')} → Teiler: ${ds.join(', ')} → <b>${ds.length} Teiler</b>${ds.length===2?' (nur 1 und sich selbst – eine <b>Primzahl</b>)':''}`)}
   ])()},
 
- regeln:{n:'Teilbarkeitsregeln',slides:[
-  {h:'Endstellen-Regeln: 2, 5 und 10 👀',html:()=>`<p>Bei diesen Regeln schaust du nur auf die <b>letzte Ziffer</b>:</p>
-   <table class="zt"><tr><td><b class="pn">2</b></td><td>letzte Ziffer ist <b>gerade</b>: 0, 2, 4, 6, 8<br><span class="mini">1 34<b>6</b> ✅ · 1 66<b>5</b> ❌</span></td></tr>
-   <tr><td><b class="pn">5</b></td><td>letzte Ziffer ist <b>0 oder 5</b><br><span class="mini">1 66<b>5</b> ✅ · 55<b>8</b> ❌</span></td></tr>
-   <tr><td><b class="pn">10</b></td><td>letzte Ziffer ist <b>0</b><br><span class="mini">1 99<b>0</b> ✅ · 32<b>5</b> ❌</span></td></tr></table>`},
-  {h:'Die 4er-Regel: die letzten ZWEI 🔍',html:()=>`<p>Eine Zahl ist durch <b>4</b> teilbar, wenn die <b>letzten zwei Ziffern</b> eine durch 4 teilbare Zahl bilden.</p>
-   <div class="steps"><div class="stp"><span>3<b>48</b> → 48 : 4 = 12 Rest 0 → <b>durch 4 teilbar</b> ✅</span></div><div class="stp"><span>2<b>34</b> → 34 : 4 = 8 Rest 2 → nicht durch 4 teilbar ❌</span></div><div class="stp"><span>1 4<b>04</b> → 04 = 4 → durch 4 teilbar ✅</span></div></div>
-   <div class="note">⚠️ <b>Falle:</b> Eine 4 am Ende reicht nicht! 2<b>34</b> endet auf 4, ist aber <b>nicht</b> durch 4 teilbar. Immer die letzten <b>zwei</b> Ziffern prüfen.</div>`},
-  {h:'Quersumme: Regeln für 3 und 9 ➕',html:()=>`<p>Die <b>Quersumme</b> ist die Summe aller Ziffern.</p>
-   <div class="steps"><div class="stp"><span>1665 → 1 + 6 + 6 + 5 = <b>18</b></span></div><div class="stp"><span>18 ist durch 3 <b>und</b> durch 9 teilbar → 1665 auch ✅✅</span></div></div>
-   <div class="steps"><div class="stp"><span>532 → 5 + 3 + 2 = <b>10</b> → weder durch 3 noch durch 9 ❌</span></div></div>
-   <div class="note"><b>Durch 3:</b> Quersumme durch 3 teilbar.<br><b>Durch 9:</b> Quersumme durch 9 teilbar.<br><span class="mini">Was durch 9 teilbar ist, ist automatisch auch durch 3 teilbar.</span></div>`},
-  {h:'Teste selbst! 🧪',html:()=>`<p>Gib eine Zahl ein und sieh, durch welche Zahlen sie teilbar ist:</p><div class="tester"><input id="tn" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="1890"><button class="bigbtn" id="tb">Prüfen 🔍</button></div><div id="tr"></div><div class="note"><b>Kombi-Regeln:</b> durch 6 = durch 2 <b>und</b> durch 3 · durch 12 = durch 3 <b>und</b> durch 4 · „durch 3, aber nicht durch 2“ = Quersumme passt und letzte Ziffer <b>ungerade</b>.</div>`,
-   init:()=>{const run=()=>{const n=parseInt($('#tn').value,10);if(!(n>0))return;$('#tr').innerHTML=[2,3,4,5,9,10].map(d=>`<div class="fb ${n%d?'bad':'ok'}" style="margin-top:6px;padding:8px 12px"><b>durch ${d}:</b> ${why(n,d)}</div>`).join('')};$('#tb').onclick=run;$('#tn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();run()}};run()}}],
+ regeln:{n:'Teilbarkeitsregeln',slides:[],
   gen:()=>pick1([
    ()=>{const d=pick1([2,3,4,4,4,5,9,9,3,10]),yes=Math.random()<.5,n=numFor(d,yes);return YN(`${n} durch ${d}?`,`Ist <b>${n}</b> durch <b>${d}</b> teilbar?`,yes,why(n,d))},
    ()=>{const d=pick1([4,9,3,4]),yes=Math.random()<.5,n=numFor(d,yes);return YN(`${n} durch ${d}?`,`Ist <b>${n}</b> durch <b>${d}</b> teilbar?`,yes,why(n,d))},
@@ -1017,21 +992,7 @@ const MA={
    ()=>{for(;;){const a=ri(1,9),b=ri(0,9),s=a+b;if(s%9===0)continue;const x=(9-s%9)%9;return NUM(`${a}_${b} durch 9`,`Welche Ziffer musst du einsetzen, damit die Zahl durch <b>9</b> teilbar ist?<span class="big" style="display:block;margin-top:6px">${a} ☐ ${b}</span>`,x,`Quersumme: ${a} + ☐ + ${b} = ${s} + ☐. Die nächste Zahl der 9er-Reihe ist ${s+x} → ☐ = <b>${x}</b> (${a}${x}${b}: ${a} + ${x} + ${b} = ${s+x} ✅)`)}}
   ])()},
 
- brd:{n:'Brüche darstellen',slides:[
-  {h:'Zähler & Nenner 🍕',html:()=>`<div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">${circSVG(8,new Set([0,1,2,3,4]))}<span style="font-size:52px">${fr(5,8)}</span></div>
-   <table class="zt"><tr><td><b>Zähler</b><br><span class="mini">oben</span></td><td>gibt an, <b>wie viele Teile</b> betrachtet (gefärbt) werden → 5</td></tr><tr><td><b>Nenner</b><br><span class="mini">unten</span></td><td>gibt an, in <b>wie viele gleich große Teile</b> das Ganze geteilt wurde → 8</td></tr></table>
-   <div class="note">Lies den Bruchstrich als „<b>von</b>“: ${fr(5,8)} = 5 <b>von</b> 8 Teilen = „fünf Achtel“</div>`},
-  {h:'Bau dir einen Bruch 🎨',html:()=>`<div id="bk" style="text-align:center"></div><div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center"><div><div class="mini"><b>Zähler</b> (oben)</div><button class="bigbtn alt" id="zm">−</button><button class="bigbtn alt" id="zp">+</button></div><div><div class="mini"><b>Nenner</b> (unten)</div><button class="bigbtn alt" id="nm">−</button><button class="bigbtn alt" id="np">+</button></div></div><div class="toggle" id="fm" style="display:flex;justify-content:center"><button data-f="c" class="on">⭕ Kreis</button><button data-f="r">▭ Streifen</button></div>`,
-   init:()=>{let n=4,z=3,f='c';const draw=()=>{$('#bk').innerHTML=`${f==='c'?circSVG(n,new Set([...Array(z).keys()])):gridSVG(1,n,new Set([...Array(z).keys()]),{w:300,h:80})}<div style="font-size:44px;margin:4px 0">${fr(z,n)}</div><p class="prompt">${z} von ${n} gleich großen Teilen = „${z===1?'ein':ZW[z]} ${z===1?NS[n]:NP[n]}“</p>`};
-    $('#np').onclick=()=>{if(n<12){n++;draw()}};$('#nm').onclick=()=>{if(n>2){n--;if(z>n)z=n;draw()}};$('#zp').onclick=()=>{if(z<n){z++;draw()}};$('#zm').onclick=()=>{if(z>0){z--;draw()}};
-    app.querySelectorAll('#fm button').forEach(b=>b.onclick=()=>{f=b.dataset.f;app.querySelectorAll('#fm button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw()}},
-  {h:'Alle Teile gleich groß! ⚖️',html:()=>`<p>Ein Bruch funktioniert nur, wenn das Ganze in <b>gleich große</b> Teile geteilt ist.</p>
-   <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;text-align:center"><div><svg viewBox="0 0 124 124" width="120"><rect x="2" y="2" width="60" height="120" fill="#fff" stroke="${ML}" stroke-width="2.5"/><rect x="62" y="2" width="60" height="60" fill="#fff" stroke="${ML}" stroke-width="2.5"/><rect x="62" y="62" width="60" height="60" fill="${MC1}" stroke="${ML}" stroke-width="2.5"/></svg><br><b>${fr(1,3)}? Nein ❌</b><br><span class="mini">Die Teile sind ungleich</span></div>
-   <div><svg viewBox="0 0 124 124" width="120"><rect x="2" y="2" width="60" height="120" fill="#fff" stroke="${ML}" stroke-width="2.5"/><line x1="2" x2="62" y1="62" y2="62" stroke="${MC2}" stroke-width="3" stroke-dasharray="6 4"/><rect x="62" y="2" width="60" height="60" fill="#fff" stroke="${ML}" stroke-width="2.5"/><rect x="62" y="62" width="60" height="60" fill="${MC1}" stroke="${ML}" stroke-width="2.5"/></svg><br><b>${fr(1,4)} ✅</b><br><span class="mini">erst gleich groß einteilen</span></div></div>
-   <div class="note">Tipp: Teile die Figur zuerst in <b>gleich große</b> Flächen ein – dann zählen!</div>`},
-  {h:'Passt nicht genau? Rechne! 🧮',html:()=>`<p>Du sollst ${fr(2,3)} färben, aber das Rechteck hat <b>12 Kästchen</b>:</p>
-   <div class="steps"><div class="stp"><span>12 : 3 = <b>4</b> → ${fr(1,3)} sind 4 Kästchen</span></div><div class="stp"><span>2 · 4 = <b>8</b> → für ${fr(2,3)} färbst du 8 Kästchen</span></div></div>${gridSVG(3,4,new Set([0,1,2,3,4,5,6,7]),{w:200,h:150})}
-   <div class="note">Rechteck 6 cm × 4 cm = <b>24 Kästchen</b> (je 1 cm²). Für ${fr(5,6)}: 24 : 6 = 4 → 5 · 4 = <b>20 Kästchen</b>.</div>`}],
+ brd:{n:'Brüche darstellen',slides:[],
   gen:()=>pick1([
    ()=>{const circ=Math.random()<.4;let n,r,c;if(circ)n=pick1([3,4,5,6,8,10,12]);else{[r,c]=pick1([[1,5],[2,3],[2,4],[3,3],[2,5],[3,4],[4,4],[2,6],[3,5],[4,5],[1,7],[2,7]]);n=r*c}
     const k=ri(1,n-1),on=randSet(n,k,Math.random()<.5),white=Math.random()<.3,z=white?n-k:k;
@@ -1081,22 +1042,7 @@ const MA={
     const j=ri(2,3),z=ri(1,N-1),p=z*j,q=N*j;return NUM(`${p}/${q} auf Nenner ${N}`,`Kürze auf den Nenner <b>${N}</b>. Wie heißt der Zähler?`,z,`${q} : ${N} = <b>${j}</b> → kürzen mit ${j}: ${p} : ${j} = <b>${z}</b> → ${fr(z,N)}`,`<div class="big">${fr(p,q)} = ${fr('?',N)}</div>`)}
   ])()}},
 
- ggt:{n:'Primzahlen, ggT & kgV',slides:[
-  {h:'Primzahlen – nur 2 Teiler 💎',html:()=>`<p>Eine <b>Primzahl</b> hat <b>genau zwei Teiler</b>: die 1 und sich selbst.</p>
-   <div class="note">Primzahlen bis 50: <b>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47</b><br><span class="mini">1 ist <b>keine</b> Primzahl (nur ein Teiler). 2 ist die einzige gerade Primzahl.</span></div>
-   <p><b>Probier's aus:</b> Ist die Zahl eine Primzahl?</p><div class="pick" id="pz">${[7,9,11,15,17,21,23,27,29,33,39,41].map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div><p class="prompt" id="po" style="text-align:center">Tippe eine Zahl an 👆</p>`,
-   init:()=>app.querySelectorAll('#pz button').forEach(b=>b.onclick=()=>{const v=+b.dataset.v,d=divsOf(v);b.classList.add(d.length===2?'ok':'bad');$('#po').innerHTML=`Teiler von ${v}: ${d.join(', ')} → ${d.length===2?'<b>Primzahl</b> 💎':'keine Primzahl ('+(d.length)+' Teiler)'}`})},
-  {h:'ggT – größter gemeinsamer Teiler 🤝',html:()=>`<p>Schreib die Teiler beider Zahlen auf und such den <b>größten, der in beiden Listen</b> steht.</p>
-   <table class="zt"><tr><td><b>24</b></td><td>1, 2, 3, 4, <b style="color:#ff3d9a">6</b>, 8, 12, 24</td></tr><tr><td><b>30</b></td><td>1, 2, 3, 5, <b style="color:#ff3d9a">6</b>, 10, 15, 30</td></tr></table>
-   <p style="text-align:center" class="prompt">ggT(24, 30) = <b>6</b></p>
-   <div class="note">Ist der ggT = 1, heißen die Zahlen <b>teilerfremd</b> (z. B. 25 und 32).<br>Brauchst du beim <b>Kürzen</b>: ${fr(24,30)} gekürzt mit dem ggT 6 = ${fr(4,5)} – in einem Schritt fertig!</div>`},
-  {h:'kgV – kleinstes gemeinsames Vielfaches 🏊',html:()=>`<p>Schreib die Vielfachen beider Zahlen auf und such die <b>kleinste Zahl, die in beiden Reihen</b> vorkommt.</p>
-   <table class="zt"><tr><td><b>6</b></td><td>6, 12, <b style="color:#ff3d9a">18</b>, 24, 30, 36 …</td></tr><tr><td><b>9</b></td><td>9, <b style="color:#ff3d9a">18</b>, 27, 36 …</td></tr></table>
-   <p style="text-align:center" class="prompt">kgV(6, 9) = <b>18</b></p>
-   <div class="note">Tipp: Schreib die Reihe der <b>größeren</b> Zahl auf und prüf, welche Zahl durch die kleinere teilbar ist.</div>`},
-  {h:'Sachaufgaben: ggT oder kgV? 🤔',html:()=>`<div class="steps"><div class="stp"><span><b>Gruppen:</b> 27 Kinder sollen gleich große Gruppen bilden. Möglich sind die <b>Teiler</b> von 27: 1, 3, 9, 27 Kinder. Vierergruppen gehen nicht (27 : 4 = 6 Rest 3).</span></div>
-   <div class="stp"><span><b>Zusammen am Rand:</b> Lina braucht 30 s pro Bahn, Eda 25 s. Gleichzeitig am Beckenrand nach dem <b>kgV(30, 25) = 150 s</b>. Lina: 150 : 30 = 5 Bahnen, Eda: 150 : 25 = 6 Bahnen.</span></div></div>
-   <div class="note"><b>„Gleichzeitig / wieder zusammen / wann wieder“</b> → kgV<br><b>„möglichst groß / gleich große Stücke / aufteilen“</b> → ggT bzw. Teiler</div>`}],
+ ggt:{n:'Primzahlen, ggT & kgV',slides:[],
   gen:()=>pick1([
    ()=>{const pool=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,1,9,15,21,22,25,27,33,34,38,39,49,51,57,63,87,91],pr=x=>divsOf(x).length===2;const items=shuffle(pool).slice(0,9).sort((a,b)=>a-b);if(!items.some(pr))items[0]=13;
     const r=items.filter(pr);return PICK(`Primzahlen in ${items.join(',')}`,`Tippe alle <b>Primzahlen</b> an.`,items,r,items.map(x=>`${x}: ${pr(x)?'nur 1 und '+x+' → Primzahl 💎':x===1?'nur ein Teiler → keine Primzahl':'z. B. teilbar durch '+divsOf(x)[1]+' → keine Primzahl'}`).join('<br>'))},
@@ -1120,6 +1066,122 @@ const MA={
   {h:'Spickzettel 2: Brüche 📋',html:()=>`<ul class="list"><li>${fr(5,8)}: <b>Zähler</b> 5 (wie viele Teile), <b>Nenner</b> 8 (in wie viele gleich große Teile)</li><li>Teile müssen <b>gleich groß</b> sein.</li><li>Passt nicht? 12 Kästchen, ${fr(2,3)}: 12 : 3 = 4, 2 · 4 = 8 Kästchen</li><li><b>Erweitern</b> (verfeinern): oben und unten <b>· gleiche Zahl</b> → ${fr(2,5)} = ${fr(4,10)}</li><li><b>Kürzen</b> (vergröbern): oben und unten <b>: gleiche Zahl</b> → ${fr(8,12)} = ${fr(2,3)}</li><li>Der Wert bleibt immer gleich!</li></ul>`}],
   gen:()=>pick1([MA.teiler,MA.regeln,MA.ggt,MA.brd,MA.ek]).gen()}
 };
+/* ===== Mathe: einfache Erklärseiten (eine Idee pro Seite) ===== */
+const ballsHTML=(n,k)=>{const per=Math.floor(n/k),rest=n%k;let h='';for(let i=0;i<k;i++)h+=`<div class="grp"><span class="gl">${k===1?'1 Kind':'Kind '+(i+1)}</span><span>${'🏀'.repeat(per)}</span></div>`;if(rest)h+=`<div class="grp rest"><span class="gl">übrig</span><span>${'🏀'.repeat(rest)}</span></div>`;return h};
+const hiNum=(n,k)=>{const s=String(n);return `<span class="bign">${s.slice(0,s.length-k)}<b>${s.slice(-k)}</b></span>`};
+const merke=t=>`<div class="merke">🧠 <b>Merke:</b> ${t}</div>`;
+const story=t=>`<div class="story">${t}</div>`;
+const S123=arr=>`<div class="steps">${arr.map(t=>`<div class="stp"><span>${t}</span></div>`).join('')}</div>`;
+const quick=(id,q,opts,right,ex)=>`<div class="quick"><b>Kurz testen:</b> ${q}<div class="qo" id="${id}">${opts.map((o,i)=>`<button data-r="${i===right?1:0}">${o}</button>`).join('')}</div><div class="qx" id="${id}x" hidden>${ex}</div></div>`;
+const quickInit=id=>{const box=$('#'+id);if(!box)return;box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.r==='1';b.classList.add(ok?'ok':'bad');if(ok){box.querySelectorAll('button').forEach(x=>x.disabled=true);$('#'+id+'x').hidden=false;if(!LITE)popText('Richtig! ⭐')}else popText('Nochmal! 💪',1)})};
+
+const MA_SLIDES={
+ teiler:[
+  {h:'Was ist ein Teiler? 🏀',html:()=>`${story('Du hast <b>12 Basketbälle</b> und willst sie <b>gerecht</b> an Kinder verteilen. Jedes Kind soll gleich viele bekommen.')}
+   <p><b>Wie viele Kinder?</b> Tippe an:</p><div class="toggle" id="kk">${[1,2,3,4,5,6].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>
+   <div id="kb" class="balls"></div><p class="prompt" id="kt" style="text-align:center">&nbsp;</p>
+   ${merke('Geht es <b>genau auf</b> (nichts bleibt übrig), ist die Zahl ein <b>Teiler</b>.')}`,
+   init:()=>{const set=k=>{app.querySelectorAll('#kk button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));$('#kb').innerHTML=ballsHTML(12,k);const r=12%k;
+    $('#kt').innerHTML=r?`${r===1?'1 Ball bleibt':r+' Bälle bleiben'} übrig ❌ → ${k} ist <b>kein</b> Teiler von 12`:`Jedes Kind bekommt ${12/k} – nichts übrig ✅ → <b>${k} ist ein Teiler von 12</b>`};
+    app.querySelectorAll('#kk button').forEach(b=>b.onclick=()=>set(+b.dataset.k));set(3)}},
+  {h:'So prüfst du es mit Rechnen 🧮',html:()=>`<p>Du musst keine Bälle malen. <b>Teile einfach</b> und schau auf den <b>Rest</b>:</p>
+   <div class="cmp"><div class="ok"><div class="big">12 : 4 = 3</div>Rest <b>0</b><br>✅ 4 ist Teiler von 12</div><div class="no"><div class="big">12 : 5 = 2</div>Rest <b>2</b><br>❌ 5 ist kein Teiler</div></div>
+   ${merke('Rest 0 → Teiler. Rest nicht 0 → kein Teiler.')}
+   ${quick('q1','Ist 3 ein Teiler von 15?',['Ja','Nein'],0,'15 : 3 = 5 Rest 0 → <b>Ja</b> ✅')}`,init:()=>quickInit('q1')},
+  {h:'Alle Teiler finden 🤝',html:()=>`<p>Teiler kommen immer <b>zu zweit</b>: Welche zwei Zahlen ergeben <b>mal genommen 12</b>?</p>
+   <p>Tippe so lange, bis du fertig bist:</p><div class="steps" id="tp"></div><div style="text-align:center"><button class="bigbtn" id="tpn">Nächstes Paar ➜</button></div><div class="merke" id="tpr" hidden></div>`,
+   init:()=>{const P=[[1,12],[2,6],[3,4]],X=[];let i=0;$('#tpn').onclick=()=>{if(i<P.length){const [a,b]=P[i++];$('#tp').insertAdjacentHTML('beforeend',`<div class="stp"><span><b>${a} · ${b} = 12</b> → Teiler <b>${a}</b> und <b>${b}</b></span></div>`)}
+    if(i===P.length){$('#tpn').remove();$('#tpr').hidden=false;$('#tpr').innerHTML=`🧠 <b>Fertig!</b> Danach (4 · 3) wiederholt es sich nur.<br>Teiler von 12: <b>1, 2, 3, 4, 6, 12</b><br><span class="mini">1 und die Zahl selbst sind <b>immer</b> dabei.</span>`;if(!LITE)confetti(20)}}}},
+  {h:'Was sind Vielfache? 🔁',html:()=>`${story('Vielfache sind ganz einfach die <b>Mal-Reihe</b> einer Zahl.')}
+   <p>Die Vielfachen von <b>3</b> – hüpf mit dem Ball:</p><div id="nl">${nlSVG(3,0)}</div><p class="prompt" id="jo" style="text-align:center">&nbsp;</p>
+   <div style="text-align:center"><button class="bigbtn" id="jp">Hüpfen 🏀</button></div>
+   ${merke('Vielfache von 3: <b>3, 6, 9, 12, 15 …</b> – immer + 3. Es geht unendlich weiter.')}`,
+   init:()=>{let j=0;$('#jp').onclick=()=>{if(j>=10)j=0;j++;$('#nl').innerHTML=nlSVG(3,j);$('#jo').innerHTML=`${j} · 3 = <b>${j*3}</b>`}}},
+  {h:'Teiler oder Vielfache? 🤔',html:()=>`<p>Das wird oft verwechselt! Schau dir die <b>12</b> an:</p>
+   <div class="cmp"><div class="ok"><b>Teiler von 12</b><div class="big">1, 2, 3, 4, 6, 12</div>alle <b>kleiner</b> (oder gleich)</div><div class="ok" style="background:#f2ecff;border-color:#c9b4ff"><b>Vielfache von 12</b><div class="big">12, 24, 36, 48 …</div>alle <b>größer</b> (oder gleich)</div></div>
+   ${merke('<b>Teiler</b> = die Zahl wird <b>kleiner</b> geteilt. <b>Vielfache</b> = die Zahl wird <b>größer</b> (mal 1, mal 2, mal 3 …).')}
+   ${quick('q2','Welche Liste sind die <b>Vielfachen von 6</b>?',['1, 2, 3, 6','6, 12, 18, 24'],1,'Vielfache = Mal-Reihe: 6, 12, 18, 24 … ✅')}`,init:()=>quickInit('q2')},
+  {h:'Die Zeichen | und ∤ ✏️',html:()=>`<p>In Mathe gibt es eine Abkürzung:</p>
+   <div class="cmp"><div class="ok"><div class="big">4 | 12</div>„4 <b>ist Teiler</b> von 12“</div><div class="no"><div class="big">5 ∤ 12</div>„5 ist <b>kein</b> Teiler von 12“</div></div>
+   ${merke('Strich = <b>ist Teiler</b>. Durchgestrichener Strich = <b>ist kein Teiler</b>.')}`}],
+
+ regeln:[
+  {h:'Warum Teilbarkeitsregeln? ⚡',html:()=>`${story('Ist <b>1.348</b> durch 4 teilbar? Das auszurechnen dauert lange. Mit einem <b>Trick</b> siehst du es in 2 Sekunden!')}
+   <p>Es gibt 3 Arten von Tricks:</p><div class="steps"><div class="stp"><span>Nur auf die <b>letzte Ziffer</b> schauen → 2, 5, 10</span></div><div class="stp"><span>Auf die <b>letzten zwei Ziffern</b> schauen → 4</span></div><div class="stp"><span>Alle Ziffern <b>zusammenzählen</b> → 3, 9</span></div></div>`},
+  {h:'Trick 1: die letzte Ziffer 👀',html:()=>`<div class="rules">
+   <div><b class="pn">2</b><span>letzte Ziffer <b>gerade</b> (0, 2, 4, 6, 8)</span>${hiNum(1346,1)} ✅</div>
+   <div><b class="pn">5</b><span>letzte Ziffer <b>0 oder 5</b></span>${hiNum(1665,1)} ✅</div>
+   <div><b class="pn">10</b><span>letzte Ziffer <b>0</b></span>${hiNum(1990,1)} ✅</div></div>
+   ${quick('q3','Ist <b>735</b> durch 5 teilbar?',['Ja','Nein'],0,'Letzte Ziffer <b>5</b> → ja ✅')}`,init:()=>quickInit('q3')},
+  {h:'Trick 2: die letzten ZWEI Ziffern (4) 🔍',html:()=>`<p>Bei der <b>4</b> schaust du auf die <b>letzten zwei</b> Ziffern. Ist diese kleine Zahl in der 4er-Reihe?</p>
+   <div class="cmp"><div class="ok">${hiNum(348,2)}<br>48 = 12 · 4 ✅<br>durch 4 teilbar</div><div class="no">${hiNum(234,2)}<br>34 ist nicht in der 4er-Reihe ❌</div></div>
+   <p class="mini" style="text-align:center">4er-Reihe: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48 …</p>
+   ${merke('Bei 4 immer die letzten <b>zwei</b> Ziffern prüfen – eine 4 am Ende reicht <b>nicht</b>!')}`},
+  {h:'Was ist die Quersumme? ➕',html:()=>`<p>Die <b>Quersumme</b> bekommst du, wenn du alle Ziffern einer Zahl <b>zusammenzählst</b>.</p>
+   <div style="text-align:center"><div class="tiles" id="qt">${[1,6,6,5].map(d=>`<span>${d}</span>`).join('<i>+</i>')}</div><button class="bigbtn" id="qb">Zusammenzählen ➕</button><p class="prompt" id="qr">&nbsp;</p></div>
+   ${merke('Quersumme von 1665 = 1 + 6 + 6 + 5 = <b>18</b>')}`,
+   init:()=>{$('#qb').onclick=()=>{$('#qr').innerHTML='1 + 6 + 6 + 5 = <b style="font-size:30px">18</b> 🎉';$('#qb').remove()}}},
+  {h:'Trick 3: Quersumme für 3 und 9 🎯',html:()=>`<p>Rechne die Quersumme aus. Ist sie in der <b>3er-Reihe</b> → durch 3 teilbar. Ist sie in der <b>9er-Reihe</b> → durch 9 teilbar.</p>
+   ${S123(['1665 → Quersumme <b>18</b>','18 ist in der 3er-Reihe ✅ und in der 9er-Reihe ✅','→ 1665 ist durch <b>3</b> und durch <b>9</b> teilbar'])}
+   ${quick('q4','Quersumme von 532 ist 10. Durch 3 teilbar?',['Ja','Nein'],1,'10 ist nicht in der 3er-Reihe (9, 12 …) → <b>nein</b> ❌')}`,init:()=>quickInit('q4')},
+  {h:'Teste selbst! 🧪',html:()=>`<p>Gib irgendeine Zahl ein – die App zeigt dir alle Tricks:</p><div class="tester"><input id="tn" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="1890"><button class="bigbtn" id="tb">Prüfen 🔍</button></div><div id="tr"></div>
+   ${merke('Durch 6 = durch 2 <b>und</b> durch 3 gleichzeitig.')}`,
+   init:()=>{const run=()=>{const n=parseInt($('#tn').value,10);if(!(n>0))return;$('#tr').innerHTML=[2,3,4,5,9,10].map(d=>`<div class="fb ${n%d?'bad':'ok'}" style="margin-top:6px;padding:8px 12px"><b>durch ${d}:</b> ${why(n,d)}</div>`).join('')};$('#tb').onclick=run;$('#tn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();run()}};run()}}],
+
+ ggt:[
+  {h:'Primzahlen 💎',html:()=>`${story('Versuch mal, <b>7 Bälle</b> gerecht zu verteilen: Es geht nur an <b>1 Kind</b> (alle 7) oder an <b>7 Kinder</b> (je 1). Sonst bleibt immer was übrig.')}
+   ${merke('Eine <b>Primzahl</b> hat genau <b>zwei</b> Teiler: die 1 und sich selbst.')}
+   <p class="mini">Primzahlen: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47 … · Die 1 ist <b>keine</b> Primzahl.</p>
+   <p><b>Probier's aus:</b> Primzahl oder nicht?</p><div class="pick" id="pz">${[7,9,11,15,17,21,23,27].map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div><p class="prompt" id="po" style="text-align:center">&nbsp;</p>`,
+   init:()=>app.querySelectorAll('#pz button').forEach(b=>b.onclick=()=>{const v=+b.dataset.v,d=divsOf(v);b.classList.add(d.length===2?'ok':'bad');$('#po').innerHTML=`Teiler von ${v}: ${d.join(', ')} → ${d.length===2?'<b>Primzahl</b> 💎':'keine Primzahl'}`})},
+  {h:'ggT = größter gemeinsamer Teiler 🤝',html:()=>`${story('Du hast <b>12 rote</b> und <b>18 blaue</b> Bälle. Du willst sie in <b>möglichst große</b> gleiche Gruppen packen – in jeder Gruppe nur eine Farbe.')}
+   ${S123(['Teiler von 12: 1, 2, 3, 4, <b class="pk">6</b>, 12','Teiler von 18: 1, 2, 3, <b class="pk">6</b>, 9, 18','Die <b>größte</b> Zahl, die in <b>beiden</b> Listen steht: <b class="pk">6</b>'])}
+   ${merke('ggT(12, 18) = <b>6</b> → Gruppen mit je 6 Bällen.')}`},
+  {h:'Teilerfremd & Kürzen mit dem ggT ✂️',html:()=>`<p>Ist der ggT <b>1</b>, nennt man die Zahlen <b>teilerfremd</b>. Beispiel: 8 und 15 haben nur die 1 gemeinsam.</p>
+   <p>Mit dem ggT kannst du einen Bruch <b>in einem Schritt</b> kürzen:</p>
+   <div style="text-align:center;font-size:26px">${fr(12,18)} = ${fr('12 : 6','18 : 6')} = ${fr(2,3)}</div>
+   ${merke('teilerfremd = ggT ist 1')}`},
+  {h:'kgV = kleinstes gemeinsames Vielfaches 🏊',html:()=>`${story('Lina schwimmt eine Bahn in <b>6</b> Sekunden, Eda in <b>9</b> Sekunden. Wann sind beide <b>gleichzeitig</b> am Rand?')}
+   ${S123(['Vielfache von 6: 6, 12, <b class="pk">18</b>, 24, 30, 36 …','Vielfache von 9: 9, <b class="pk">18</b>, 27, 36 …','Die <b>kleinste</b> Zahl, die in <b>beiden</b> Reihen steht: <b class="pk">18</b>'])}
+   ${merke('kgV(6, 9) = <b>18</b> → nach 18 Sekunden sind beide am Rand.')}`},
+  {h:'ggT oder kgV? 🤔',html:()=>`<div class="cmp"><div class="ok"><b>ggT</b> (Teiler)<br><span class="mini">„aufteilen“, „möglichst große Gruppen/Stücke“</span></div><div class="ok" style="background:#f2ecff;border-color:#c9b4ff"><b>kgV</b> (Vielfache)<br><span class="mini">„gleichzeitig“, „wann wieder zusammen“</span></div></div>
+   ${quick('q5','„27 Kinder sollen gleich große Gruppen bilden. Welche Größen gehen?“ – Was brauchst du?',['die Teiler von 27','die Vielfachen von 27'],0,'Aufteilen → <b>Teiler</b>: 1, 3, 9, 27. Vierergruppen gehen nicht.')}`,init:()=>quickInit('q5')}],
+
+ brd:[
+  {h:'Was ist ein Bruch? 🍕',html:()=>`${story('Eine Pizza wird in <b>8 gleich große</b> Stücke geschnitten. Du isst <b>5</b> davon.')}
+   <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">${circSVG(8,new Set([0,1,2,3,4]))}<div class="frlab"><div><span class="lt">Zähler →</span> <b>5</b> <span class="mini">so viele hast du</span></div><div class="bar2"></div><div><span class="lt">Nenner →</span> <b>8</b> <span class="mini">so viele Stücke gibt es</span></div></div></div>
+   ${merke('Lies den Bruchstrich als „<b>von</b>“: 5 <b>von</b> 8 Stücken = „fünf Achtel“.')}`},
+  {h:'Bau dir einen Bruch 🎨',html:()=>`<div id="bk" style="text-align:center"></div><div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center"><div><div class="mini"><b>Zähler</b> (oben)</div><button class="bigbtn alt" id="zm">−</button><button class="bigbtn alt" id="zp">+</button></div><div><div class="mini"><b>Nenner</b> (unten)</div><button class="bigbtn alt" id="nm">−</button><button class="bigbtn alt" id="np">+</button></div></div>`,
+   init:()=>{let n=4,z=3;const draw=()=>{$('#bk').innerHTML=`${circSVG(n,new Set([...Array(z).keys()]))}<div style="font-size:44px;margin:4px 0">${fr(z,n)}</div><p class="prompt">${z} von ${n} Stücken = „${z===1?'ein':ZW[z]} ${z===1?NS[n]:NP[n]}“</p>`};
+    $('#np').onclick=()=>{if(n<12){n++;draw()}};$('#nm').onclick=()=>{if(n>2){n--;if(z>n)z=n;draw()}};$('#zp').onclick=()=>{if(z<n){z++;draw()}};$('#zm').onclick=()=>{if(z>0){z--;draw()}};draw()}},
+  {h:'Die Stücke müssen gleich groß sein ⚖️',html:()=>`<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;text-align:center"><div><svg viewBox="0 0 124 124" width="120"><rect x="2" y="2" width="60" height="120" fill="#fff" stroke="${ML}" stroke-width="2.5"/><rect x="62" y="2" width="60" height="60" fill="#fff" stroke="${ML}" stroke-width="2.5"/><rect x="62" y="62" width="60" height="60" fill="${MC1}" stroke="${ML}" stroke-width="2.5"/></svg><br><b>3 Stücke – aber ungleich!</b><br>Das ist <b>nicht</b> ${fr(1,3)} ❌</div>
+   <div><svg viewBox="0 0 124 124" width="120"><rect x="2" y="2" width="60" height="120" fill="#fff" stroke="${ML}" stroke-width="2.5"/><line x1="2" x2="62" y1="62" y2="62" stroke="${MC2}" stroke-width="3" stroke-dasharray="6 4"/><rect x="62" y="2" width="60" height="60" fill="#fff" stroke="${ML}" stroke-width="2.5"/><rect x="62" y="62" width="60" height="60" fill="${MC1}" stroke="${ML}" stroke-width="2.5"/></svg><br><b>Linie ergänzt: 4 gleiche Stücke</b><br>Das ist ${fr(1,4)} ✅</div></div>
+   ${merke('Erst <b>gleich große</b> Stücke machen, dann zählen.')}`},
+  {h:'Färben, wenn es nicht genau passt 🧮',html:()=>`${story(`Du sollst ${fr(2,3)} färben. Das Rechteck hat aber <b>12 Kästchen</b>.`)}
+   ${S123(['Wie viele Kästchen sind <b>ein</b> Drittel? 12 : 3 = <b>4</b>','Du brauchst <b>zwei</b> Drittel: 2 · 4 = <b>8</b>','Also <b>8 Kästchen</b> färben'])}${gridSVG(3,4,new Set([0,1,2,3,4,5,6,7]),{w:200,h:150})}
+   ${merke('Kästchen : Nenner · Zähler')}`}],
+
+ ek:[
+  {h:'Gleich viel Pizza – andere Zahlen 🍕',html:()=>`${story(`Du isst ${fr(1,2)} Pizza. Dein Freund schneidet seine Pizza in 4 Stücke und isst ${fr(2,4)}. Wer hat mehr?`)}
+   <div style="display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap">${circSVG(2,new Set([0]))}<span style="font-size:30px">${fr(1,2)} = ${fr(2,4)}</span>${circSVG(4,new Set([0,1]))}</div>
+   ${merke('Beide gleich viel! Die Stücke sind nur anders geschnitten.')}`},
+  {h:'Erweitern = feiner schneiden 🔍',html:()=>`<p>Schneide jedes Stück noch einmal durch. Es gibt <b>mehr Stücke</b>, aber die Fläche bleibt gleich.</p><div id="ev" style="text-align:center"></div><div style="text-align:center"><button class="bigbtn" id="e2">Jedes Stück halbieren ✂️</button><button class="bigbtn alt" id="e0">Von vorne</button></div>
+   ${merke('Erweitern: <b>oben und unten mit derselben Zahl mal</b> rechnen.')}`,
+   init:()=>{let k=1;const d=()=>{$('#ev').innerHTML=`${colSVG(k,5,2)}<div class="prompt" style="font-size:24px">${k>1?`${fr(2,5)} = ${fr(`2 · ${k}`,`5 · ${k}`)} = ${fr(2*k,5*k)}`:fr(2,5)}</div>`;$('#e2').disabled=k>=4};$('#e2').onclick=()=>{if(k<4){k*=2;d()}};$('#e0').onclick=()=>{k=1;d()};d()}},
+  {h:'Kürzen = gröber schneiden ✂️',html:()=>`<p>Fasse Stücke wieder zusammen. Es gibt <b>weniger Stücke</b>, aber die Fläche bleibt gleich.</p><div id="kv" style="text-align:center"></div><div style="text-align:center"><button class="bigbtn" id="k2">Stücke zusammenfassen</button><button class="bigbtn alt" id="k0">Von vorne</button></div>
+   ${merke('Kürzen: <b>oben und unten durch dieselbe Zahl</b> teilen. Geht nur, wenn <b>beide</b> Zahlen durch sie teilbar sind.')}`,
+   init:()=>{let r=4;const d=()=>{$('#kv').innerHTML=`${colSVG(r,3,2)}<div class="prompt" style="font-size:24px">${r===4?fr(8,12):r===2?`${fr(8,12)} = ${fr('8 : 2','12 : 2')} = ${fr(4,6)}`:`${fr(4,6)} = ${fr('4 : 2','6 : 2')} = ${fr(2,3)} 🎉`}</div>`;$('#k2').disabled=r===1};$('#k2').onclick=()=>{if(r>1){r/=2;d()}};$('#k0').onclick=()=>{r=4;d()};d()}},
+  {h:'Den Platzhalter finden 🕵️',html:()=>`<div style="text-align:center;font-size:30px">${fr(3,4)} = ${fr('?',20)}</div>
+   ${S123(['Schau zuerst, wo <b>beide</b> Zahlen stehen: unten 4 → 20','Womit wurde gerechnet? 4 · <b>5</b> = 20','Dasselbe oben: 3 · <b>5</b> = <b>15</b> → ' + fr(15,20)])}
+   ${quick('q6',`${fr(2,3)} = ${fr('?',12)}`,['6','8','9'],1,'3 · 4 = 12, also 2 · 4 = <b>8</b> ✅')}`,init:()=>quickInit('q6')},
+  {h:'Auf einen bestimmten Nenner 🎯',html:()=>`<p>Aufgabe: Bringe ${fr(2,7)} auf den Nenner <b>42</b>.</p>
+   ${S123(['Wie oft passt 7 in 42? 42 : 7 = <b>6</b>','Oben und unten mal 6: 2 · 6 = 12','Ergebnis: ' + fr(12,42)])}
+   <p>Geht auch rückwärts (kürzen): ${fr(20,84)} auf Nenner 42 → 84 : 42 = <b>2</b> → 20 : 2 = 10 → ${fr(10,42)}</p>
+   ${merke('Immer zuerst den <b>Nenner</b> anschauen, dann dasselbe beim <b>Zähler</b> machen.')}`}],
+
+ mix:null
+};
+for(const k in MA_SLIDES)if(MA_SLIDES[k])MA[k].slides=MA_SLIDES[k];
 const TQ=t=>MU[t]||MA[t];
 BUILTIN.push(
  {id:'ma-ka-2b-ggt',subj:'ma',name:'3 · Primzahlen, ggT & kgV',date:'2026-12-12',kind:'quiz',topic:'ggt',ic:'💎',ord:203},
