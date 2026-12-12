@@ -285,9 +285,29 @@ textarea{font-family:inherit}
 .bign{font-size:26px;font-weight:900;letter-spacing:2px}.bign b{color:#ff3d9a;background:#fff0f8;border-radius:6px;padding:0 2px}
 .rules>div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f1e4ee}
 .quick{background:#fffbea;border:2px solid #ffd166;border-radius:14px;padding:10px 12px;margin-top:12px}.qo{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.qo button{flex:1;min-width:90px;border:3px solid #f6d4e7;background:#fff;border-radius:12px;padding:10px;font-family:inherit;font-weight:800;font-size:16px;color:var(--n);cursor:pointer}.qo button.ok{background:#16a34a;color:#fff;border-color:#16a34a}.qo button.bad{background:#e53935;color:#fff;border-color:#e53935}.qx{margin-top:8px;font-weight:600}
-.tiles{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px 0}.tiles span{display:inline-grid;place-items:center;width:46px;height:52px;border-radius:12px;background:linear-gradient(135deg,#ff3d9a,#7b2ff7);color:#fff;font-size:26px;font-weight:900}.tiles i{font-style:normal;font-weight:900;font-size:22px}
+.ntiles{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px 0}.ntiles span{display:inline-grid;place-items:center;width:46px;height:52px;border-radius:12px;background:linear-gradient(135deg,#ff3d9a,#7b2ff7);color:#fff;font-size:26px;font-weight:900}.ntiles i{font-style:normal;font-weight:900;font-size:22px}
 .frlab{font-size:28px;line-height:1.3}.frlab .lt{font-size:14px;font-weight:800;color:#7b2ff7}.frlab .bar2{border-top:4px solid #2a1250;width:100%;margin:4px 0}.frlab .mini{display:block;font-size:13px}
 .pk{color:#ff3d9a}
+
+/* ===== Fach-Karten mit Auswertung ===== */
+#app .tiles{display:grid;grid-template-columns:1fr;gap:16px;margin:6px 0 18px;padding-bottom:70px}
+@media (min-width:640px){#app .tiles{grid-template-columns:1fr 1fr}.fk .ic{flex-basis:60px;width:60px;height:60px;font-size:38px}.fk .ic .flag{width:48px}#app .fk .fh b{font-size:22px}}
+#app .tiles .fk{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:16px 16px 16px 14px;text-align:left;width:100%}
+.fk .ic{flex:0 0 72px;width:72px;height:72px;display:grid;place-items:center;background:#ffffff2e;border-radius:20px;font-size:44px}
+.fk .ic .flag{width:58px}
+.fk .fi{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.fk .fh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+#app .fk .fh b{font-size:24px;line-height:1.1;white-space:nowrap}
+.fk .fs{flex:0 0 auto;background:#fff;color:var(--n);border-radius:99px;padding:2px 10px;font-weight:800;font-size:15px;box-shadow:0 2px 0 #0002}
+.fk .fm{font-size:14px;font-weight:600;opacity:.95}
+.fk .fbar{height:12px;border-radius:99px;background:#ffffff40;overflow:hidden}
+.fk .fbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd166,#fff3c4);box-shadow:0 0 8px #ffd16699}
+.fk .ft{display:inline-block;align-self:flex-start;max-width:100%;background:#00000026;border-radius:10px;padding:4px 9px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fk .fa{flex:0 0 auto;font-size:30px;font-weight:900;opacity:.85;margin-left:2px}
+.fk .new{top:8px;right:12px}
+@media (min-width:1200px) and (min-height:600px){#app .tiles .fk{padding:18px}}
+.shead .fbar{height:12px;border-radius:99px;background:#ffffff40;overflow:hidden;margin-top:10px}.shead .fbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd166,#fff3c4)}
+.shead .sst{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.shead .sst span{background:#ffffff2e;border-radius:10px;padding:4px 9px;font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -307,7 +327,7 @@ textarea{font-family:inherit}
 <script src="inhalte.js"></script>
 <script>
 {
-const APP_VERSION='2026-12-12.2';
+const APP_VERSION='2026-12-12.3';
 const SYNC_DEFAULT='mathilda-aab5c0b2';
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -430,12 +450,26 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(cur.r
 addEventListener('appinstalled',()=>{instEvt=null;confetti(60);toast('Lern-Zentrale ist installiert 🎉');if(cur.refresh===home)home()});
 function installCard(){if(standalone()||LITE)return '';if(!instEvt&&!isIOS)return '';
  return `<div class="card inst"><img src="icon-192.png" alt="" width="56" height="56"><div style="flex:1"><b>Als App installieren</b><br><span class="mini">${isIOS&&!instEvt?'Tippe unten auf <b>Teilen ⬆️</b> und dann auf <b>„Zum Home-Bildschirm“</b>.':'Dann startet die Lern-Zentrale wie eine richtige App vom Startbildschirm.'}</span></div>${instEvt?'<button class="bigbtn" id="inst">📲 Installieren</button>':''}</div>`}
+/* ===== Auswertung pro Fach ===== */
+function subjStats(s){const us=unitsOf(s);let stars=0,done=0,last=0,weak=null;
+ us.forEach(u=>{const p=P(u.id);stars+=p.best||0;if(p.best)done++;if(p.runs&&(p.ts||0)>last)last=p.ts;
+  if(p.best&&p.best<=3&&(!weak||p.best<P(weak.id).best))weak=u});
+ const max=us.length*5;return {us,n:us.length,stars,max,done,pct:max?Math.round(stars/max*100):0,avg:done?stars/done:0,last,weak}}
+function agoTxt(ts){if(!ts)return '';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(ts).setHours(0,0,0,0))/864e5);return d<=0?'heute':d===1?'gestern':`vor ${d} Tagen`}
+function tipTxt(st){if(!st.done)return st.n?'🚀 Noch nicht geübt – los geht\'s!':'Noch keine Einheiten';
+ if(st.weak)return `💪 Üben: ${esc(st.weak.name)} (${P(st.weak.id).best}★)`;
+ if(st.done<st.n)return `🆕 Noch ${st.n-st.done} Einheit${st.n-st.done===1?'':'en'} offen`;
+ return '🏆 Alles geschafft – stark!'}
 /* ===== Startbildschirm ===== */
 let greeted=false;
 function home(){setTimeout(()=>{checkMessages();if(!greeted&&!document.getElementById('buddy')){greeted=true;buddy('mathilda',pickL('hi'))}},900);
  const subs=Object.keys(SUBJ).filter(isActive);
- const tiles=subs.map(s=>{const us=unitsOf(s),S=SUBJ[s],newest=us[0];const isNew=newest&&newest.date>=new Date(Date.now()-7*864e5).toISOString().slice(0,10)&&!P(newest.id).runs;
-  return `<button class="tile ${S.c}" data-s="${s}">${isNew?'<span class="new">NEU</span>':''}<span class="ic">${tileIc(s)}</span><b>${S.n}</b><small>${us.length} Lerneinheit${us.length===1?'':'en'}</small></button>`}).join('');
+ const tiles=subs.map(s=>{const S=SUBJ[s],st=subjStats(s),us=st.us,newest=us[0];const isNew=newest&&newest.date>=new Date(Date.now()-7*864e5).toISOString().slice(0,10)&&!P(newest.id).runs;
+  return `<button class="tile fk ${S.c}" data-s="${s}" aria-label="${S.n}"><span class="ic">${tileIc(s)}</span>
+   <span class="fi"><span class="fh"><b>${S.n}</b><span class="fs">⭐ ${st.stars}</span></span>
+   <span class="fm">${st.done} von ${st.n} Einheit${st.n===1?'':'en'} geschafft${st.done?` · Ø ${st.avg.toFixed(1).replace('.',',')}★`:''}${st.last?` · ${agoTxt(st.last)}`:''}</span>
+   <span class="fbar"><i style="width:${st.pct}%"></i></span>
+   <span class="ft">${isNew?`🆕 Neu: ${esc(newest.name)}`:tipTxt(st)}</span></span><span class="fa">›</span></button>`}).join('');
  const L=level(totalStars()),pr=L.next?Math.round((totalStars()-L.from)/(L.next-L.from)*100):100;
  screen(`<div class="card hero"><div style="flex:1"><h1>Hi ${esc(D.cfg.name||'Champion')}! 💖</h1><p class="muted" style="margin:0">Was trainierst du heute? Tipp auf ein Fach – die neueste Einheit steht immer oben.</p></div>
   <img class="hoopimg" src="img/hoop.svg" alt=""></div>
@@ -451,7 +485,9 @@ function subject(s){if(Math.random()<.3)setTimeout(()=>buddy('mathilda',pickL('s
  const row=(u,i)=>{const p=P(u.id);const n=u.kind==='voc'?`${u.words.length} Wörter`:u.kind==='quiz'?`Erklärung + ${TQ(u.topic).count||12} Aufgaben`:u.kind==='app'?(u.subj==='mu'?'Extra-App':'Großes Prüfungstraining'):'20 Aufgaben mit Rechenweg';
   return `<button class="unit ${i===0?'top':''}" data-u="${esc(u.id)}"><span class="ui">${u.ic||KIND_IC[u.kind]||'📘'}</span><span><b>${esc(u.name)}${i===0?'<span class="badge">NEUESTE</span>':''}</b><small>${n} · ${fmtD(u.date)}${p.runs?` · ${p.runs}× geübt`:''}</small></span><span class="st">${starStr(p.best)}</span></button>`};
  const nh=Math.max(3,us.filter(u=>us[0]&&u.date===us[0].date).length),head=us.slice(0,nh),rest=us.slice(nh);
- screen(`<div class="card ${S.c}" style="color:#fff"><h1>${FLAG[s]?FLAG[s].replace('class="flag"','class="flag sm"'):S.ic} ${S.n}</h1><p style="margin:0;opacity:.9">${us.length} Lerneinheiten · ${us.reduce((a,u)=>a+(P(u.id).best||0),0)} ⭐ gesammelt</p></div>
+ const st=subjStats(s);
+ screen(`<div class="card shead ${S.c}" style="color:#fff"><h1>${FLAG[s]?FLAG[s].replace('class="flag"','class="flag sm"'):S.ic} ${S.n}</h1><p style="margin:0;opacity:.9">${us.length} Lerneinheiten · ${st.stars} von ${st.max} ⭐ gesammelt (${st.pct}&nbsp;%)</p><div class="fbar"><i style="width:${st.pct}%"></i></div>
+  <div class="sst"><span>✅ ${st.done}/${st.n} geschafft</span>${st.done?`<span>Ø ${st.avg.toFixed(1).replace('.',',')} ★</span>`:''}${st.last?`<span>🕒 zuletzt ${agoTxt(st.last)}</span>`:''}${st.weak?`<span>💪 Üben: ${esc(st.weak.name)}</span>`:''}</div></div>
   ${S.voc?`<button class="bigbtn alt full" id="photo">📷 Neue Vokabeln per Foto anlegen</button>`:''}
   ${us.length?`<div class="sec">Aktuell</div>${head.map(row).join('')}${rest.length?`<div class="sec">Ältere Einheiten</div>${rest.map((u,i)=>row(u,i+nh)).join('')}`:''}`:`<div class="card"><p>Hier gibt es noch keine Lerneinheiten.</p></div>`}`,{back:home,refresh:()=>subject(s),gear:true});
  app.querySelectorAll('.unit').forEach(b=>b.onclick=()=>openUnit(b.dataset.u));
@@ -1118,7 +1154,7 @@ const MA_SLIDES={
    <p class="mini" style="text-align:center">4er-Reihe: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48 …</p>
    ${merke('Bei 4 immer die letzten <b>zwei</b> Ziffern prüfen – eine 4 am Ende reicht <b>nicht</b>!')}`},
   {h:'Was ist die Quersumme? ➕',html:()=>`<p>Die <b>Quersumme</b> bekommst du, wenn du alle Ziffern einer Zahl <b>zusammenzählst</b>.</p>
-   <div style="text-align:center"><div class="tiles" id="qt">${[1,6,6,5].map(d=>`<span>${d}</span>`).join('<i>+</i>')}</div><button class="bigbtn" id="qb">Zusammenzählen ➕</button><p class="prompt" id="qr">&nbsp;</p></div>
+   <div style="text-align:center"><div class="ntiles" id="qt">${[1,6,6,5].map(d=>`<span>${d}</span>`).join('<i>+</i>')}</div><button class="bigbtn" id="qb">Zusammenzählen ➕</button><p class="prompt" id="qr">&nbsp;</p></div>
    ${merke('Quersumme von 1665 = 1 + 6 + 6 + 5 = <b>18</b>')}`,
    init:()=>{$('#qb').onclick=()=>{$('#qr').innerHTML='1 + 6 + 6 + 5 = <b style="font-size:30px">18</b> 🎉';$('#qb').remove()}}},
   {h:'Trick 3: Quersumme für 3 und 9 🎯',html:()=>`<p>Rechne die Quersumme aus. Ist sie in der <b>3er-Reihe</b> → durch 3 teilbar. Ist sie in der <b>9er-Reihe</b> → durch 9 teilbar.</p>
